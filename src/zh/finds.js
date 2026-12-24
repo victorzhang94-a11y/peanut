@@ -1,0 +1,23 @@
+export const FOUND = { today: '今天新发现{n}个，一共发现{m}/{of}个。', far: '一共发现{m}/{of}个。', only: '今天发现{n}个。',
+  all: '{of}个全找到了。Peanut想找你谈谈。', card: '已发现{m}/{of}个' };
+export const TEASE = {
+  thing: '你还没试过{name}。',
+  'first:find': '有些日子，会有人在公园丢玩具。',
+  'first:friends': '公园里有只狗想交朋友，先让它们闻一闻。',
+  'first:lazy': '公园里有个地方，最适合什么都不干。',
+  'first:longWay': '回家还有条更远的路。她肯定投赞成票。',
+  'first:bench': '你还没在公园里坐下来过。',
+  moment: '多陪她待一会儿，会有好事发生。',
+  trick: '她还不会{name}。',
+  badge: '玩Peanut时：{what}。',
+  'badge:friend': '玩Peanut时：隔壁那只狗叫的时候，喜欢有个伴。',
+  'badge:feeder': '玩Peanut时：有些日子，早饭得动动脑筋才吃得到。',
+  'badge:rug': '玩Peanut时：除了草地，还有更不该去的地方。',
+  'badge:sand': '玩Peanut时：除了草地，还有更不该去的地方。',
+  hers: '玩Peanut时：有些事，要等人心情好才会发生。',
+  chain: '玩Peanut时：让人忙起来，别的东西就没人看着了。',
+  secret: 'Peanut埋了样东西。她的鼻子知道在哪。',
+  lying: '地上有个小东西。低头看看。',
+  boss: '后面那条街有个穿睡袍的男人，从来没输过。',
+  visitor: '三点来的客人，你还没见全。',
+};

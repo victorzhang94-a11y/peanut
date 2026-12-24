@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peanut's Day: credits</title>
+<style>
+  html, body { margin: 0; background: #1b2430; color: #fff; font: 500 14px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { padding: calc(16px + env(safe-area-inset-top)) 16px 32px; max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.65; margin: 18px 0 6px; }
+  p { margin: 0 0 12px; opacity: 0.8; }
+  a { color: #9be7c4; overflow-wrap: anywhere; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 13px; }
+  li b { font-weight: 700; }
+  .k { opacity: 0.6; }
+</style>
+</head>
+<body>
+<h1 data-w="h1">Credits</h1>
+<p data-w="sounds">Most of the game's sounds (Peanut, the people, the animals, the house and its things, the street and the park) are real
+recordings from <a data-k="freesound" href="https://freesound.org/">Freesound</a>, each released under
+<a data-k="cc0" href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons 0</a> (public domain) by the people below.
+Thank you. Each was cut to a short clip, made mono, faded in and out, levelled and saved as AAC. The rest are made in
+code.</p>
+<div id="list"></div>
+<h2 data-w="modelsHead">Models</h2>
+<p data-w="models">Peanut is a free model from <a data-k="sketchfab" href="https://sketchfab.com/">Sketchfab</a>, reshaped and repainted as her in Blender.
+Thank you.</p>
+<ul>
+  <li><b>MAXDESIGN</b> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> ·
+    "Dog animated", <a href="https://sketchfab.com/3d-models/21b7336c58a442578ab88fc47233ef11" rel="noopener">sketchfab.com/3d-models/21b7336c58a442578ab88fc47233ef11</a>
+    <span class="k">(peanut.glb<span data-w="modelNote">, reshaped and repainted as Peanut</span>)</span></li>
+</ul>
+<h2 data-w="musicHead">Music</h2>
+<p data-w="music">The Boss fights to a cut of this free track from Pixabay. Thank you.</p>
+<ul>
+  <li><b>TheMediaGuy</b> · <a href="https://pixabay.com/en/service/license/" rel="noopener">Pixabay Content License</a> ·
+    "Arcade Boss Funk Type Beat" <span class="k">(boss.m4a)<span data-w="musicNote">, cut into loops</span></span></li>
+</ul>
+<p style="margin-top:20px"><a data-w="back" href="index.html">Back to the game</a></p>
+<pre id="credits" style="display:none"></pre>
+<script type="module">
+// (Language Switch) In Chinese (?lang=zh, else the language kept on this phone: lang.js pickLang, as the game's page) the
+// page's own words are zh/credits.js CREDITS: each [data-w] element's text swapped, its links ([data-k]) kept where its
+// {placeholder} is. The rows themselves (who made each recording, its licence, its file) are the credits' data, as they are.
+import { RECORDINGS, LICENCES } from './src/recordings.js?v=e8f617c';
+import { pickLang } from './src/lang.js?v=e8f617c';
+import { CREDITS } from './src/zh/credits.js?v=e8f617c';
+let store = null;
+try { store = localStorage; } catch { /* no storage: nothing kept */ }
+const params = new URLSearchParams(location.search), zh = pickLang(params, store) === 'zh';
+if (zh) {
+  document.documentElement.lang = 'zh-Hans';
+  document.title = CREDITS.title;
+  for (const e of document.querySelectorAll('[data-w]')) {
+    const links = {};
+    for (const a of e.querySelectorAll('a[data-k]')) links[a.dataset.k] = a;
+    e.replaceChildren(...CREDITS[e.dataset.w].split(/(\{\w+\})/).filter(Boolean).map(t => (/^\{\w+\}$/.test(t) && links[t.slice(1, -1)]) || t));
+  }
+  if (params.get('lang') === 'zh') document.querySelector('[data-w="back"]').href = 'index.html?lang=zh';
+  const note = document.querySelector('[data-w="modelNote"]');   // (the file in its own ( ), the Chinese note after it)
+  note.className = 'k'; note.parentNode.after(' ', note);
+}
+const list = document.getElementById('list'), el = (tag, text) => { const e = document.createElement(tag); if (text) e.textContent = text; return e; };
+let n = 0;
+for (const name in RECORDINGS) {
+  list.append(el('h2', name));
+  const ul = el('ul');
+  const r = RECORDINGS[name];
+  for (const [kind, rows] of [['take', r.takes], ['spare', r.spares]]) rows.forEach(([file, , by, url, licence], i) => {
+    const li = el('li'), a = el('a', url.replace(/^https:\/\//, '')), l = el('a', licence);
+    a.href = url; a.rel = 'noopener'; l.href = LICENCES[licence]; l.rel = 'noopener';
+    li.append(el('b', by), ' · ', l, ' · ', a, ' ', el('span', `(${file}${kind === 'spare' && !zh ? ', a spare' : ''})`));
+    li.lastChild.className = 'k';
+    if (kind === 'spare' && zh) { li.append(' ', el('span', CREDITS.spare)); li.lastChild.className = 'k'; }
+    ul.append(li); n++;
+  });
+  list.append(ul);
+}
+document.getElementById('credits').textContent = JSON.stringify({ files: n });
+</script>
+</body>
+</html>

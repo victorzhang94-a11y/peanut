@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Peanut's Day</title>
+<link rel="icon" href="data:,">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js?v=e8f617c"}}</script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1a1a; touch-action: none; }
+  #game { position: fixed; inset: 0; }
+  #game canvas { display: block; width: 100%; height: 100%; }
+  /* Android cancels a drag the browser could scroll or zoom: the game takes every touch itself. */
+  #game canvas, #hud { touch-action: none; }
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  /* The error pill: top left, under the status, step and message lines, clear of the buttons; touches go through it. */
+  #oops { position: fixed; left: 12px; top: calc(116px + env(safe-area-inset-top)); max-width: calc(100% - 24px);
+    z-index: 30; box-sizing: border-box; padding: 4px 9px; border-radius: 9px; pointer-events: none;
+    background: rgba(150, 24, 24, 0.82); color: #fff; font: 600 11px/1.35 ui-monospace, Menlo, monospace;
+    overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+    animation: oops-in 0.25s ease-out; }
+  @keyframes oops-in { from { opacity: 0; } }
+  /* (Ready for friends) The loading screen: the game's name and three paws that take turns, from the first byte till main.js
+     draws its first frame (loading.js dropLoading); under the error pill, so a file that won't load still shows why. */
+  #loading { position: fixed; inset: 0; z-index: 25; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; background: #1a1a1a; color: #fff; font: 800 26px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  #loading .paws { font-size: 22px; letter-spacing: 10px; }
+  #loading .paws span { opacity: 0.2; animation: paw 1.2s infinite; }
+  #loading .paws span:nth-child(2) { animation-delay: 0.4s; }
+  #loading .paws span:nth-child(3) { animation-delay: 0.8s; }
+  @keyframes paw { 0%, 60%, 100% { opacity: 0.2; } 30% { opacity: 1; } }
+</style>
+<script>
+// Errors on the phone (there's no console there): the first one, and how many other kinds there have been, in a
+// small pill that stays. A classic script, before the module, so a module that fails to load or parse (a typo, a 404,
+// an old browser) shows text too instead of a blank page. window.__oops(error) reports one (main.js reports a frame
+// that threw); window.__errors keeps each different message once, for ?selftest. The pill's text is written only when
+// it changes, so a frame that throws the same error every frame doesn't write the page every frame.
+window.__errors = [];
+(function () {
+  var kinds = {}, nKinds = 0, first = '', pill = null, shown = '';
+  function at(stack) { var m = /([\w.-]+\.js):(\d+)/.exec(stack || ''); return m ? ' (' + m[1] + ':' + m[2] + ')' : ''; }
+  window.__oops = function (e) {
+    var msg = e && e.message ? e.message + at(e.stack) : String(e);
+    if (!kinds[msg]) { kinds[msg] = 1; nKinds++; window.__errors.push(msg); if (!first) first = msg; }
+    var text = '\u26a0 ' + first + (nKinds > 1 ? '  (+' + (nKinds - 1) + ' other)' : '');
+    if (text === shown) return;
+    if (!pill) {
+      pill = document.createElement('div');
+      pill.id = 'oops';
+      (document.body || document.documentElement).appendChild(pill);
+    }
+    pill.textContent = shown = text;
+  };
+  window.addEventListener('error', function (e) {
+    var t = e.target, src = t && t !== window && (t.src || t.href);
+    if (src) {                                      // a file that didn't load (for a module: it, or one it imports)
+      var name = src.split('/').pop();
+      if (t.tagName === 'SCRIPT') {                // (2026-12-20) a phone's patchy network: reload once (at most once a minute)
+        try {
+          var last = +sessionStorage.getItem('peanutRetry') || 0;
+          if (Date.now() - last > 60000) { sessionStorage.setItem('peanutRetry', String(Date.now())); location.reload(); return; }
+        } catch (_) { /* no storage: show the pill */ }
+      }
+      window.__oops(t.tagName === 'SCRIPT' ? "couldn't load " + name.split('?')[0] + ' or a file it imports' : "couldn't load " + name);
+      return;
+    }
+    var where = e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '';
+    window.__oops((e.error && e.error.message || e.message || 'error') + where);
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) { window.__oops(e.reason || 'unhandled rejection'); });
+})();
+</script>
+</head>
+<body>
+<div id="loading"><div class="name">Peanut's Day</div><div class="paws"><span>🐾</span><span>🐾</span><span>🐾</span></div></div><!-- (Ready for friends) till the first frame: loading.js -->
+<div id="game"></div>
+<div id="hud"></div><!-- the buttons, status, message and edge arrows: hud.js createHud fills it -->
+<script type="module">
+// (Language Switch) The language, before main.js's modules run (module scripts run in order): ?lang=en|zh, else the
+// one kept on this phone (the start card's English / 中文), else English. lang.js reads globalThis.PEANUT_LANG.
+import { pickLang } from './src/lang.js?v=e8f617c';
+import { START } from './src/zh/cards.js?v=e8f617c';
+let store = null;
+try { store = localStorage; } catch { /* no storage: nothing kept */ }
+const l = globalThis.PEANUT_LANG = pickLang(new URLSearchParams(location.search), store);
+document.documentElement.lang = l === 'zh' ? 'zh-Hans' : 'en';
+if (l === 'zh') { document.title = START.title; const n = document.querySelector('#loading .name'); if (n) n.textContent = START.title; }
+</script>
+<script type="module" src="src/main.js?v=e8f617c"></script>
+</body>
+</html>
