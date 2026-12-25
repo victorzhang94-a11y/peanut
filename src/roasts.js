@@ -1,8 +1,8 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { roomAt } from './game.js?v=e8f617c';
-import { bagsHeld } from './poo.js?v=e8f617c';
-import { createSpeech, hearer, speak, nag, stepSpeech, frenzied } from './speech.js?v=e8f617c';
-import { ROASTS, THEIRS } from './ownerwords.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { roomAt } from './game.js?v=49f6089';
+import { bagsHeld } from './poo.js?v=49f6089';
+import { createSpeech, hearer, speak, nag, stepSpeech, frenzied } from './speech.js?v=49f6089';
+import { ROASTS, THEIRS } from './ownerwords.js?v=49f6089';
 
 export const ROAST_KINDS = ['swim', 'drip', 'coffee', 'stove', 'tap'];
 export const ROAST_ICONS = { stove: '🔥', tap: '🚰' };
@@ -15,7 +15,7 @@ const secsFor = th => (th ? Math.max(TUNE.speech.for, th.t || 0) : 0);
 const muddy = game => !!game.jobs && !!game.jobs.muddy;
 const tookLunch = game => !!game.ownerDay && !!game.ownerDay.cook && !!game.ownerDay.cook.taken;
 const herReach = game => { const o = game.owner, d = game.dog; return Math.hypot(o.x - d.x, o.z - d.z) <= (o.r || TUNE.body.r) + (d.r || TUNE.body.r) + TUNE.ladder.bowl + EPS; };
-const missed = game => { const w = game.work; return !!w && !!w.over && !!w.over.meeting && w.stats.meetingLate >= Math.round(TUNE.work.meeting[1] * 60); };
+const missed = game => { const w = game.work; return !!w && !w.moved && !!w.over && !!w.over.meeting && w.stats.meetingLate >= Math.round(TUNE.work.meeting[1] * 60); };
 
 export function createRoasts(game, S = createSpeech()) {
   if (game.asPeanut || !game.helper || !game.ownerDayOn) return null;

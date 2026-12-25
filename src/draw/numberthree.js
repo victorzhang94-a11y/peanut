@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import { box, rectBox, flat, blob, post, strip } from './batch.js?v=e8f617c';
-import { windowOn, doorOn, GLASS } from './details.js?v=e8f617c';
-import { vary, front, pick, gable, pane } from './housebits.js?v=e8f617c';
-import { paintedOn } from './painted.js?v=e8f617c';
-import { laneStill } from './dodgylane.js?v=e8f617c';
-import { VERANDAH } from '../farstreet.js?v=e8f617c';
-import { DODGY } from '../dodgywords.js?v=e8f617c';
+import { box, rectBox, flat, blob, post, strip } from './batch.js?v=49f6089';
+import { windowOn, doorOn, GLASS } from './details.js?v=49f6089';
+import { vary, front, pick, gable, pane } from './housebits.js?v=49f6089';
+import { paintedOn } from './painted.js?v=49f6089';
+import { laneStill } from './dodgylane.js?v=49f6089';
+import { VERANDAH } from '../farstreet.js?v=49f6089';
+import { DODGY } from '../dodgywords.js?v=49f6089';
 
 const STEEL = '#8e9698', DARK = '#2b2d30', FOIL = ['#c9d0d4', '#dfe5e8', '#aeb7bc', '#eef2f3'], RUBBER = '#26282b', WEED = ['#7f9a4e', '#93a352', '#6d8c4a', '#b0a45c'], BOARD = '#d9c69a', PAINT = '#b3261e', BRASS = '#d6a93a', LEAD = '#ff7a1a';
 export const TINT = { x: -2.65, y: 1.42, w: 1.9, h: 1.15 };
@@ -13,7 +13,8 @@ const cyl = (r0, r1, h, n = 12) => new THREE.CylinderGeometry(r0, r1, h, n);
 const bar = (a, c, r, n = 6) => { const v = new THREE.Vector3(c[0] - a[0], c[1] - a[1], c[2] - a[2]), len = v.length(); return cyl(r, r, len, n).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize())).translate((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2); };
 
 export function three(b, L, fader, lit, Y) {
-  const l = L.lots[2], h = l.house, f = fader([[h[0] - 0.6, h[1] - 0.6, h[2] + 0.6, h[3] + VERANDAH.deep]], { indoors: false });
+  const l = L.lots[2], h = l.house, f = fader([[h[0] - 0.6, h[1] - 0.6, h[2] + 0.6, h[3] + VERANDAH.deep]], { indoors: false }), q = L.lane;
+  f.over = [q.x[0] - 0.7, q.z[1], q.x[1] + 0.15, q.z[0] + 1.6];
   roof(b, h, l.front, f); face(b, l, f, lit); lead(b, l, f);
   couch(b, L.couch); van(b, L.wreck); goods(b, L.goods); row(b, L.row); junk(b, L.junk); lawn(b, L, Y); litter(b, L); signs(b, L); laneStill(b, L.lane);
 }

@@ -1,14 +1,14 @@
-import { easeAngle } from '../ease.js?v=e8f617c';
-import { STOP, ACCEL, go, move, tune, wrap } from './core.js?v=e8f617c';
-import { pulledOff, calmNear } from './social.js?v=e8f617c';
-import { alongside, closeBy } from './everyday.js?v=e8f617c';
-import { inRect } from '../geom.js?v=e8f617c';
-import { atHome } from '../withher.js?v=e8f617c';
-import { indoorsAt } from './needs.js?v=e8f617c';
+import { easeAngle } from '../ease.js?v=49f6089';
+import { STOP, ACCEL, go, move, tune, wrap } from './core.js?v=49f6089';
+import { pulledOff, calmNear } from './social.js?v=49f6089';
+import { alongside, closeBy } from './everyday.js?v=49f6089';
+import { inRect } from '../geom.js?v=49f6089';
+import { atHome } from '../withher.js?v=49f6089';
+import { indoorsAt } from './needs.js?v=49f6089';
 
 const AUTO = new Set(['follow', 'roam', 'loose', 'plant']);
 const PICKED = new Set(['lunge', 'jump', 'eat', 'brace', 'chew', 'dig', 'wreck', 'lap', 'sniff', 'lookback', 'pflop', 'pdrink']);
-const WANT = [0, 0], STILL = [0, 0], NONE = { x: 0, z: 0 };
+const WANT = [0, 0], STILL = [0, 0], NONE = { x: 0, z: 0 }, SEAT = { x: 0, z: 0 };
 const PUSHED = 0.05;
 const LEG = 0.45;
 
@@ -210,9 +210,11 @@ export function beforePlayer(dog, ctx, dt) {
   if (AUTO.has(dog.state)) return go(dog, 'steer', ctx);
   if (!PICKED.has(dog.state)) return;
   const limit = dog.state === 'lunge' ? A.lungeFor : dog.state === 'jump' ? A.jumpFor : Infinity;
-  const m = dog.mark, len = Math.hypot(s.x, s.z), r = m ? Math.hypot(m.x - dog.x, m.z - dog.z) : 0;
+  const lap = dog.state === 'lap' && dog.thing && dog.thing.at;
+  if (lap) { SEAT.x = dog.thing.lx; SEAT.z = dog.thing.lz; }
+  const m = lap ? SEAT : dog.mark, len = Math.hypot(s.x, s.z), r = m ? Math.hypot(m.x - dog.x, m.z - dog.z) : 0;
   const away = !m || r < 1e-6 || (s.x * (m.x - dog.x) + s.z * (m.z - dog.z)) / (r * Math.max(len, 1e-6)) < 0.3;
-  if (dog.stateT >= limit || (dog.stateT >= A.commit && len > A.push && away)) {
+  if (dog.stateT >= limit || (dog.stateT >= (lap ? A.wants.lapStay : A.commit) && len > A.push && away)) {
     dog.mark = null; dog.strain = false;
     go(dog, 'steer', ctx);
   }

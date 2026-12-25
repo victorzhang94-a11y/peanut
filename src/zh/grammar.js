@@ -12,6 +12,7 @@ export const PARTS = { meeting: '早会', call: '电话会', visitor: '来客人
   walk: '遛狗', now: '现在' };
 export const skipTo = t => `跳到${t}`;
 export const HER_SKIP = { walk: '跳到遛狗', lunch: '跳到午饭' };
+export const skippedHours = h => `跳过了大约${h}个小时`;
 export const skipped = ranges => '跳过了' + ranges.map(([a, b]) => `${a}到${b}`).join('、');
 export const diaryClock = (h, m) => clock(h, m);
 

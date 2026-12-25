@@ -1,3 +1,5 @@
+import { roundBox } from './rounded.js?v=49f6089';
+
 const W = 1080, H = 1350;
 const font = (weight, px) => `${weight} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
 const LOOK = { you: ['#46b98a', '#1f7a5b'], peanut: ['#f2a03a', '#c25a1c'] };
@@ -36,7 +38,7 @@ function pill(g, text, x, y, px) {
   fit(g, text, px, 800, 800);
   const w = g.measureText(text).width + px * 1.6;
   g.fillStyle = 'rgba(0, 0, 0, 0.42)';
-  g.beginPath(); g.roundRect(x - w / 2, y - px * 1.17, w, px * 1.75, px * 0.87); g.fill();
+  g.beginPath(); roundBox(g, x - w / 2, y - px * 1.17, w, px * 1.75, px * 0.87); g.fill();
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(text, x, y);
 }
 async function load(photo) {

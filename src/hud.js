@@ -1,13 +1,13 @@
-import { CONTEXT } from './context.js?v=e8f617c';
-import { PLACES } from './statusline.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { overlay, overlayLabels, labelLen } from './lang.js?v=e8f617c';
-import * as ZH from './zh/hud.js?v=e8f617c';
-import { ease } from './ease.js?v=e8f617c';
-import { MAP } from './draw/minimap.js?v=e8f617c';
-import { createWorkPanel, renderWork } from './workpanel.js?v=e8f617c';
+import { CONTEXT } from './context.js?v=49f6089';
+import { PLACES } from './statusline.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { overlay, overlayLabels, labelLen } from './lang.js?v=49f6089';
+import * as ZH from './zh/hud.js?v=49f6089';
+import { ease } from './ease.js?v=49f6089';
+import { MAP } from './draw/minimap.js?v=49f6089';
+import { createWorkPanel, renderWork } from './workpanel.js?v=49f6089';
 
-export { PLACES } from './statusline.js?v=e8f617c';
+export { PLACES } from './statusline.js?v=49f6089';
 export const HUD_EN = {
   soundOn: 'Sound on', soundOff: 'Sound off', pause: 'Pause', skip: 'Skip ahead', jump: 'Jump to', hint: 'Jump to any part of the day',
   pat: 'Pat her', treat: 'Throw treat', pull: 'PULL', block: 'BLOCK', sit: 'Sit', call: 'Sit!',
@@ -145,6 +145,7 @@ const STYLE = `
 .hud-btn .t { white-space: nowrap; }
 .hud-btn .t.long { white-space: normal; max-width: 64px; font-size: 10.5px; line-height: 1.1; text-align: center; }
 .hud-btn.ctx { background: rgba(18, 22, 26, 0.45); position: relative; }
+.hud-btn.ctx.paw .i { filter: brightness(0) invert(1); }   /* (Fix looks) the 🐾 is near black: white on this dark glass (Sit, Hop up, Practise ...) */
 .hud-btn .ring { position: absolute; left: -1.5px; top: -1.5px; width: 72px; height: 72px; transform: rotate(-90deg); pointer-events: none;
   display: none; overflow: visible; }
 .hud-btn.hold .ring { display: block; }
@@ -168,6 +169,8 @@ const STYLE = `
 .hud-arrow i { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
 .hud-arrow i::after { content: ''; position: absolute; left: 19px; top: -6px; border: 6px solid transparent;
   border-left: 9px solid #fff; border-right: 0; }
+.as-peanut .hud-arrow.lead { width: 40px; height: 40px; margin: -20px 0 0 -20px; box-sizing: border-box; font-size: 22px; background: ${TUNE.jarGlow.badge.disc}; border: 3px solid ${TUNE.jarGlow.badge.rim}; }   /* (Victor, 2026-12-26) as Peanut, the lead's in its badge's look (draw/world.js badgeTexture) */
+.as-peanut .hud-arrow.lead i::after { left: 18px; border-left-color: ${TUNE.jarGlow.badge.rim}; }
 .hud-arrow.ear.on { animation: hud-ear 0.9s ease-out infinite; }   /* (A dog's senses) the sound arrow: a soft ring going out, as a sound */
 @keyframes hud-ear { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); } 100% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); } }
 .hud-arrow.want i::after { border-left-color: ${TUNE.wants.mark.rim}; filter: drop-shadow(0 0 1px ${TUNE.wants.mark.outline}); }
@@ -317,6 +320,7 @@ const EDGE = 26, TOP = 136;
 const CLEAR = 60;
 const PLACED = [];
 let placed = 0;
+let keep = null;
 
 export function createHud(root) {
   const doc = root.ownerDocument;
@@ -407,12 +411,14 @@ export function renderHud(hud, v) {
   colH = bag && !gone ? COL.h : COL5;
 
   const ctx = CONTEXT[v.context] && !(hand && v.context === 'use:ball') ? v.context : null;
-  if (ctx !== last.ctx || (ctx && CONTEXT[ctx][1] !== last.ctxText)) {
-    last.ctxText = ctx ? CONTEXT[ctx][1] : '';
+  const word = ctx ? v.word || CONTEXT[ctx][1] : '';
+  if (ctx !== last.ctx || word !== last.ctxText) {
+    last.ctxText = word;
     if (ctx) {
+      hud.ctx.classList.toggle('paw', CONTEXT[ctx][0] === '🐾');
       hud.ctxIcon.textContent = CONTEXT[ctx][0];
-      hud.ctxText.textContent = CONTEXT[ctx][1];
-      hud.ctxText.classList.toggle('long', labelLen(CONTEXT[ctx][1]) > LONG);
+      hud.ctxText.textContent = word;
+      hud.ctxText.classList.toggle('long', labelLen(word) > LONG);
       if (last.ctx) freshen(hud.ctx);
     }
     if (!ctx !== !last.ctx) hud.ctx.classList.toggle('off', !ctx);
@@ -476,7 +482,8 @@ export function renderHud(hud, v) {
 
   day(hud, v, last);
   rope(hud, v.match || null, last);
-  renderWork(hud.work, v.work || null);
+  renderWork(hud.work, v.bump ? null : v.work || null);
+  hud.workEnd = workEnd(hud);
 
   const mute = !!v.muted;
   if (mute !== last.muted) {
@@ -528,8 +535,9 @@ export function renderHud(hud, v) {
   mapCover(hud, last);
 
   placed = 0;
+  keep = v.keep || null;
   sniffOn = !!hud.peanut && !!hud.sniffOn;
-  arrow(hud.arrows.lead, last.hookArrow, v.leadAt === 'hook' && !v.hookOff ? v.hook : null);
+  arrow(hud.arrows.lead, last.hookArrow, (v.leadAt === 'hook' || v.leadDown) && !v.hookOff ? v.hook : null, null, !!hud.peanut);
   arrow(hud.arrows.dog, last.dogArrow, !v.onLead ? v.dog : null);
   const fade = last.dogArrow.on && Number.isFinite(v.dogFade) ? String(Math.round(v.dogFade * 100) / 100) : '';
   if (fade !== last.dogFade) { hud.arrows.dog.style.opacity = fade; last.dogFade = fade; }
@@ -572,7 +580,7 @@ export function renderThought(hud, text, at, lift = 0, clear = 0, icon = null) {
   const W = window.innerWidth, H = window.innerHeight, E = THOUGHT.edge, w = th.w, h = th.h;
   const hx = (at.x + 1) / 2 * W, hy = (1 - at.y) / 2 * H;
   const rope = hud.last.tugOn ? TUG_TOP[hud.last.tugWho || 'you'] + TUG_H + E : 0;
-  let top = Math.max(TOP, clear, rope, hy - THOUGHT.gap - lift - h);
+  let top = Math.max(TOP, clear, rope, hud.workEnd ? hud.workEnd + E : 0, hy - THOUGHT.gap - lift - h);
   const colTop = H - COL.bottom - colH, beside = t => t + h > colTop - E;
   let right = beside(top) ? W - COL.right - COL.w - E : W - E;
   let left = Math.max(E, Math.min(right - w, hx - w / 2));
@@ -601,7 +609,9 @@ export function renderTalk(hud, text, at, bubbles = null, icon = null, clear = 0
     el.firstChild.textContent = words; s.text = words;
     s.w = el.offsetWidth; s.h = el.offsetHeight;
   }
-  let on = want;
+  const out = !!at && offScreen(at);
+  if (want && !out) s.seen = words; else if (!want) s.seen = '';
+  let on = want && !(out && !edge && s.seen === words);
   if (on && edge) on = pinTalk(hud, el, s, at, clear);
   else if (on) {
     const W = window.innerWidth, H = window.innerHeight, E = TALK.edge, w = s.w, h = s.h + TALK.tail, A = TALK.apart;
@@ -609,11 +619,14 @@ export function renderTalk(hud, text, at, bubbles = null, icon = null, clear = 0
     let n = 0;
     const th = hud.thinking;
     if (th.on) n = box(n, th.left, th.top, th.left + th.w, th.top + th.h + TALK.rounds);
-    for (let i = 0; bubbles && i < bubbles.length && n < _avoid.length; i++) n = box(n, bubbles[i].mid.x - R, bubbles[i].mid.y - R, bubbles[i].mid.x + R, bubbles[i].mid.y + R);
+    for (let i = 0; bubbles && i < bubbles.length && n < _avoid.length; i++) {
+      const { mid: m, hw = R, hh = R } = bubbles[i];
+      n = box(n, m.x - hw, m.y - hh, m.x + hw, m.y + hh);
+    }
     if (icon && n < _avoid.length) n = box(n, icon.x - R, icon.y - R, icon.x + R, icon.y + R);
     const mb = hud.mapOn && hud.mapBox;
     if (mb && n < _avoid.length) n = box(n, mb.left, mb.top, mb.right, mb.bottom);
-    const rope = hud.last.tugOn ? TUG_TOP[hud.last.tugWho || 'you'] + TUG_H + E : 0, lo = Math.max(TOP, clear, rope);
+    const rope = hud.last.tugOn ? TUG_TOP[hud.last.tugWho || 'you'] + TUG_H + E : 0, lo = Math.max(TOP, clear, rope, hud.workEnd ? hud.workEnd + E : 0);
     const colTop = H - COL.bottom - colH;
     let top = Math.max(lo, hy - TALK.gap - h), left = across(hx - w / 2, top, w, h, colTop, W), ok = fits(left, top, w, h, n, lo, colTop, W, H);
     for (let i = 0; !ok && i < n; i++) {
@@ -643,7 +656,7 @@ function pinTalk(hud, el, s, at, clear) {
   if (at.behind) { x = -x; y = -y; }
   let dx = W / 2 + x * W / 2 - cx, dy = H / 2 - y * H / 2 - cy;
   if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6) dy = 1;
-  const lo = Math.max(TOP, clear), hold = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lo = Math.max(TOP, clear, hud.workEnd ? hud.workEnd + TALK.edge : 0), hold = (v, a, b) => Math.max(a, Math.min(b, v));
   let left = 0, top = 0, ok = false;
   search: for (let k = 0; k <= TALK.tries; k++) {
     for (const sg of k ? [1, -1] : [1]) {
@@ -739,6 +752,14 @@ export function renderHit(hud, hit, at, bubbles = null) {
 const crosses = (left, w, top0, foot, bx, bw, bt, bb) => left < bx + bw && bx < left + w && top0 < bb && bt < foot;
 
 export function fadeShown(f) { const k = Math.min(1, Math.max(0, f)); return k * k * (3 - 2 * k); }
+
+function workEnd(hud) {
+  const w = hud.work, L = w.last;
+  if (!L.on) return 0;
+  const key = [L.text, L.choices, L.punch, L.line, hud.root.clientWidth].join('|');
+  if (key !== hud.workKey) { hud.workKey = key; hud.workFoot = w.el.offsetTop + w.el.offsetHeight; }
+  return hud.workFoot;
+}
 
 function day(hud, v, last) {
   const clock = v.clock || '';
@@ -838,12 +859,19 @@ export const tugTap = m => (!m ? null : m.player === 'her' ? 'bite' : 'pull');
 const OUT = { x: 0, y: 0 };
 const ON_X = 0.92, ON_Y = 0.85;
 export const offScreen = p => !!p.behind || Math.abs(p.x || 0) > ON_X || Math.abs(p.y || 0) > ON_Y;
-function arrow(el, last, p, avoid = null) {
+const UNDER = 8;
+function hidden(last, x, y) {
+  last.n = ((last.n || 0) + 1) % UNDER;
+  if (last.n !== 1) return !!last.hid;
+  const px = (1 + x) / 2 * window.innerWidth, py = (1 - y) / 2 * window.innerHeight, q = px > window.innerWidth - COL.right - COL.w ? document.elementFromPoint(px, py) : null;
+  return last.hid = !!q && !!q.closest('[data-action]');
+}
+function arrow(el, last, p, avoid = null, under = false) {
   let on = false, x = 0, y = 0;
   if (p) {
     x = Math.max(-1e6, Math.min(1e6, p.x || 0)); y = Math.max(-1e6, Math.min(1e6, p.y || 0));
     if (p.behind) { x = -x; y = -y; }
-    on = offScreen(p);
+    on = offScreen(p) || (under && hidden(last, x, y));
   }
   if (on) {
     const W = window.innerWidth, H = window.innerHeight, cx = W / 2, cy = H / 2;
@@ -853,7 +881,7 @@ function arrow(el, last, p, avoid = null) {
     let dx = cx + x * cx - ox, dy = cy - y * cy - oy;
     if (Math.abs(dx) < 1e-6 && Math.abs(dy) < 1e-6) dy = 1;
     clearOf(ox, oy, dx, dy, OUT);
-    if (avoid && Math.hypot(OUT.x - avoid.x, OUT.y - avoid.y) < TUNE.hints.bubbleClear) { on = false; placed--; }
+    if (onKeep(OUT.x, OUT.y) || (avoid && Math.hypot(OUT.x - avoid.x, OUT.y - avoid.y) < TUNE.hints.bubbleClear)) { on = false; placed--; }
     else {
       const px = Math.round(OUT.x), py = Math.round(OUT.y), turn = Math.round(Math.atan2(dy, dx) * 100) / 100;
       if (px !== last.x || py !== last.y) { el.style.transform = `translate(${px}px, ${py}px)`; last.x = px; last.y = py; }
@@ -905,7 +933,7 @@ function clearOf(ox, oy, dx, dy, out) {
   edgeOf(ox, oy, dx, dy, out);
   const hit = clash(out.x, out.y);
   if (hit >= 0) {
-    const side = dx * (PLACED[hit][1] - oy) - dy * (PLACED[hit][0] - ox) > 0 ? -1 : 1;
+    const bx = hit === KEPT ? keep.mid.x : PLACED[hit][0], by = hit === KEPT ? keep.mid.y : PLACED[hit][1], side = dx * (by - oy) - dy * (bx - ox) > 0 ? -1 : 1;
     const A = TUNE.arrows;
     search: for (let k = 1; k <= A.tries; k++) {
       for (const sg of [side, -side]) {
@@ -919,9 +947,12 @@ function clearOf(ox, oy, dx, dy, out) {
   PLACED[placed][0] = out.x; PLACED[placed][1] = out.y; placed++;
 }
 function clash(x, y) {
+  if (onKeep(x, y)) return KEPT;
   for (let i = 0; i < placed; i++) if (Math.hypot(PLACED[i][0] - x, PLACED[i][1] - y) < TUNE.arrows.apart) return i;
   return -1;
 }
+const KEPT = 1e3;
+const onKeep = (x, y) => !!keep && Math.abs(x - keep.mid.x) < keep.hw + TUNE.hints.keep && Math.abs(y - keep.mid.y) < keep.hh + TUNE.hints.keep;
 
 function carMarker(el, last, s, dt) {
   const on = !!(s && s.on);
@@ -950,7 +981,11 @@ export function renderEmoji(hud, list) {
     const on = !!at && !at.behind && Math.abs(at.x) <= 1 && Math.abs(at.y) <= 1;
     if (on) {
       if (it.e !== s.e) { s.el.textContent = it.e; s.e = it.e; }
-      const style = `translate(${((at.x + 1) / 2 * W - half).toFixed(1)}px, ${((1 - at.y) / 2 * H - 2 * half).toFixed(1)}px)`;
+      let x = (at.x + 1) / 2 * W - half; const y = (1 - at.y) / 2 * H - 2 * half;
+      for (const b of [hud.talking, hud.thinking]) {
+        if (b.on && x < b.left + b.w && b.left < x + 2 * half && y < b.top + b.h && b.top < y + 2 * half) x = b.left + b.w + 2 * half + 4 <= W ? b.left + b.w + 4 : Math.max(0, b.left - 2 * half - 4);
+      }
+      const style = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
       if (style !== s.style) { s.el.style.transform = style; s.style = style; }
     }
     if (on !== s.on) { s.el.classList.toggle('on', on); s.on = on; }

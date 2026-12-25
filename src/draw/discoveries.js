@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { box, blob, post } from './batch.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
+import { box, blob, post } from './batch.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
 
 const C = {
   gold: '#d9ad35', goldTop: '#f2cf5c', dino: '#4caf50', dinoDark: '#3a8a3e', belly: '#f2c94c', eye: '#1b1b1b', pink: '#e2558f',

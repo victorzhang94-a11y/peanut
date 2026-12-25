@@ -1,19 +1,19 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { los, inRect } from './geom.js?v=e8f617c';
-import { FUNNY, FUNNY_EN } from './funnywords.js?v=e8f617c';
-import { FAR_WORDS, FAR_WORDS_EN } from './farwords.js?v=e8f617c';
-import { DODGY, DODGY_EN } from './dodgywords.js?v=e8f617c';
-import { BOSS, BOSS_EN } from './bosswords.js?v=e8f617c';
-import { GOWN, GOWN_EN } from './gownwords.js?v=e8f617c';
-import * as PARK from './parkwords.js?v=e8f617c';
-import { LINES as CHAT, LINES_EN as CHAT_EN } from './chatwords.js?v=e8f617c';
-import { PAIRS, PAIRS_EN } from './ownlifewords.js?v=e8f617c';
-import * as OW from './ownerwords.js?v=e8f617c';
-import { YOU, YOU_EN } from './discoverwords.js?v=e8f617c';
-import { FIND, FIND_EN, FRIENDS, FRIENDS_EN } from './rewardwords.js?v=e8f617c';
-import { LOOK, LOOK_EN, WHINE, WHINE_EN, TOSS, TOSS_EN, CAVE, CAVE_EN } from './smallfunwords.js?v=e8f617c';
-import { CAT, CAT_EN } from './catwords.js?v=e8f617c';
-import { SAY, SAY_EN } from './thingwords.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { los, inRect } from './geom.js?v=49f6089';
+import { FUNNY, FUNNY_EN } from './funnywords.js?v=49f6089';
+import { FAR_WORDS, FAR_WORDS_EN } from './farwords.js?v=49f6089';
+import { DODGY, DODGY_EN } from './dodgywords.js?v=49f6089';
+import { BOSS, BOSS_EN } from './bosswords.js?v=49f6089';
+import { GOWN, GOWN_EN } from './gownwords.js?v=49f6089';
+import * as PARK from './parkwords.js?v=49f6089';
+import { LINES as CHAT, LINES_EN as CHAT_EN } from './chatwords.js?v=49f6089';
+import { PAIRS, PAIRS_EN } from './ownlifewords.js?v=49f6089';
+import * as OW from './ownerwords.js?v=49f6089';
+import { YOU, YOU_EN } from './discoverwords.js?v=49f6089';
+import { FIND, FIND_EN, FRIENDS, FRIENDS_EN } from './rewardwords.js?v=49f6089';
+import { LOOK, LOOK_EN, WHINE, WHINE_EN, TOSS, TOSS_EN, CAVE, CAVE_EN } from './smallfunwords.js?v=49f6089';
+import { CAT, CAT_EN } from './catwords.js?v=49f6089';
+import { SAY, SAY_EN } from './thingwords.js?v=49f6089';
 
 export const TAGS = {
   FUNNY: { dogVoice: 'here', strangers: 'here', alone: 'alone', bench: 'alone', jokes: 'fine', fence: 'fine', dogs: 'here' },
@@ -24,7 +24,7 @@ export const TAGS = {
   BOSS: { name: 'no', goal: 'no', dodge: 'no', hit: 'no', pull: 'no', throw: 'no', bark: 'no', prize: 'no', skip: 'no', you: 'no', her: 'reply', knock: 'no', lost: 'no', won: 'no', sign: 'no', shut: 'no', status: 'no', who: 'no',
     say: { what: 'no', notYou: 'no', breathe: 'no', now: 'no', thong1: 'no', round2: 'no', backup: 'no', whisk: 'no', phone1: 'no', lads: 'no', snacks: 'no', throwAt: 'no', barkAt: 'no', bin: 'no', mum: 'no', boss: 'no', round3: 'no', gown: 'no', rope: 'no', thought: 'no', minute: 'no', sorry: 'reply' },
     after: 'no', card: 'no' },
-  DODGY: { names: 'no', deal: 'no', yes: 'no', no: 'no', stolen: 'reply', warn: 'no', oi: 'no', lane: 'no', signs: 'no', handy: 'no', mate: 'no', noDog: 'alone',
+  DODGY: { names: 'no', deal: 'no', take: 'no', yes: 'no', no: 'no', stolen: 'reply', warn: 'no', oi: 'no', lane: 'no', signs: 'no', handy: 'no', mate: 'no', noDog: 'alone',
     drama: { couple: { out: 'no', back: 'no', worse: 'reply', up: 'no' }, police: { hello: 'here', bloke: 'no', worse: 'reply' },
       car: 'no', party: { hush: 'no', shout: 'no', bloke: 'no', worse: 'reply' } },
     after: 'fine', home: { mangoes: 'same', telly: 'no', gnome: 'no' } },
@@ -40,12 +40,12 @@ export const TAGS = {
   MINE: { shoeCall: 'no', binTipped: 'same', sock: 'same', potDug: 'same', sausages: 'same', lunchStole: 'same', vacuum: 'no', yard: 'same', trickClick: 'here',
     nudge: 'here', wee: 'same', poo: 'same', grass: 'same', roll: 'same', dogFriend: 'here', cat: 'here', kid: 'here', passer: 'here', visitor: 'same', pool: 'same',
     couch: 'here', power: 'same', parcel: 'same', asleep: 'same', dizzy: 'same', sulk: 'here' },
-  NEEDS: { coffee: ['fine', 'fine', 'fine', 'here'], meeting: 'fine', meetingOut: 'no', walk: 'fine', lunch: 'fine', play: 'fine', call: 'no', dinner: ['fine', 'same'] },
+  NEEDS: { coffee: ['fine', 'fine', 'fine', 'here'], meeting: 'fine', meetingOut: 'no', meetingPushed: 'no', walk: 'fine', lunch: 'fine', play: 'fine', call: 'fine', dinner: ['fine', 'same'] },
   LET_FINISH: 'here',
   QUIET: 'apart',
   QUIET_ALONE: 'alone',
   TWIST_THOUGHT: 'no',
-  PARTNER: 'no', LOST: 'no', OUT: 'no', POWER: 'no',
+  PUSHED: 'no', CHEW: 'fine', PARTNER: 'no', LOST: 'no', OUT: 'no', POWER: 'no',
   NEXT: { from: 'no', left: 'no', kept: 'fine', shredded: 'no', shred: 'same' },
   FOILED: 'same',
   LATER: 'same',
@@ -53,6 +53,7 @@ export const TAGS = {
   ROASTS: 'no',
   THEIRS: { frenzy: 'reply', drag: 'reply', bolt: 'fine', bag: 'fine', late: 'no', lunch: 'fine', couch: 'reply', mud: 'fine', shoe: 'fine', bins: 'fine', pot: 'fine',
     sausages: 'fine', back: 'here', knock: 'reply' },
+  NAG_MORE: { getUp: 'fine', backOut: 'home', backIn: 'home' },
   NAG: { getUp: 'fine', letOut: 'home', backOut: 'home', backIn: 'home', treats: 'home', choice: 'home', park: 'fine', coffee: 'home', walk: 'home', lunch: 'home', play: 'home', dinner: 'home' },
   WANTS: 'same',
   HINTS: 'fine',
@@ -78,8 +79,8 @@ export function words(name, en, now) { TOLD.push([name, en, now]); }
 export const TABLES = () => [
   ['FUNNY', FUNNY_EN, FUNNY], ['FAR_WORDS', FAR_WORDS_EN, FAR_WORDS],
   ['DODGY', DODGY_EN, DODGY], ['BOSS', BOSS_EN, BOSS], ['GOWN', GOWN_EN, GOWN], ['PARK', PARK.PARK_EN, PARK], ['CHAT', CHAT_EN, CHAT], ['PAIRS', PAIRS_EN, PAIRS],
-  ...['TEXTS', 'FROM', 'MISSED', 'MINE', 'NEEDS', 'LET_FINISH', 'QUIET', 'QUIET_ALONE', 'TWIST_THOUGHT', 'PARTNER', 'LOST', 'OUT', 'POWER', 'NEXT', 'FOILED', 'LATER', 'TOILET', 'ROASTS', 'THEIRS',
-    'NAG'].map(n => [n, OW[n + '_EN'], OW[n]]),
+  ...['TEXTS', 'FROM', 'MISSED', 'MINE', 'NEEDS', 'LET_FINISH', 'QUIET', 'QUIET_ALONE', 'TWIST_THOUGHT', 'PUSHED', 'CHEW', 'PARTNER', 'LOST', 'OUT', 'POWER', 'NEXT', 'FOILED', 'LATER', 'TOILET', 'ROASTS', 'THEIRS',
+    'NAG', 'NAG_MORE'].map(n => [n, OW[n + '_EN'], OW[n]]),
   ['YOU', YOU_EN, YOU], ['FIND', FIND_EN, FIND], ['FRIENDS', FRIENDS_EN, FRIENDS], ['LOOK', LOOK_EN, LOOK], ['WHINE', WHINE_EN, WHINE], ['TOSS', TOSS_EN, TOSS], ['CAVE', CAVE_EN, CAVE],
   ['CAT', CAT_EN, CAT], ['SAY', SAY_EN, SAY], ...TOLD,
 ].map(([name, en, now]) => ({ name, en, now, tags: TAGS[name] }));
@@ -130,6 +131,12 @@ const RULES = {
   apart: g => home(g, g.owner) && home(g, g.dog) && !hereWith(g),
   alone: g => !hereWith(g),
 };
+export const fresh = (game, text) => !game.parkChaosOn || !game.heard || !game.heard.has(text);
+export function once(game, text) {
+  if (!fresh(game, text)) return false;
+  if (game.parkChaosOn) (game.heard || (game.heard = new Set())).add(text);
+  return true;
+}
 export function sayable(game, text, p = game.owner, near = undefined) {
   if (!on(game)) return true;
   const rule = RULES[tagOf(text)];

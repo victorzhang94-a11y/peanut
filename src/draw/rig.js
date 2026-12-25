@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { spring } from '../ease.js?v=e8f617c';
-import { stickToWorld, swingYaw, steadyFor, LOOK_Y, camAim, camPull, lift, lookAt, camAt } from '../cammath.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
+import { spring } from '../ease.js?v=49f6089';
+import { stickToWorld, swingYaw, steadyFor, LOOK_Y, camAim, camPull, lift, lookAt, camAt } from '../cammath.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
 
 const _eye = new THREE.Vector3(), _at = new THREE.Vector3();
 
@@ -46,8 +46,18 @@ export function stepCam(rig, game, asPeanut, level, move, dt) {
   rig.areas = game.world.areas || null;
   spring(rig, rig.v, 'close', closeUp(game) ? 1 : 0, TUNE.homeStreet.look.close, dt);
   camAim(game, asPeanut, rig.aim);
-  spring(rig, rig.v, 'far', asPeanut ? camPull(level) : 1, 2 * TUNE.cam.pull.ease, dt);
+  const lap = asPeanut ? lapOf(game.dog) : null;
+  if (lap) { rig.aim.x = lap.x; rig.aim.z = lap.z; }
+  spring(rig, rig.v, 'far', lap ? TUNE.asPeanut.wants.lapCam : asPeanut ? camPull(level) : 1, 2 * TUNE.cam.pull.ease, dt);
   followRig(rig, rig.aim.x, rig.aim.z, move, dt);
+}
+
+const LAP = { x: 0, z: 0 };
+export function lapOf(dog) {
+  const th = dog.thing;
+  if (!dog.player || dog.state !== 'lap' || !th || !th.at) return null;
+  LAP.x = th.lapX; LAP.z = th.lapZ;
+  return LAP;
 }
 
 const closeUp = game => !!(game.dog.frenzy || game.match || game.bump || (game.boss && game.boss.on));

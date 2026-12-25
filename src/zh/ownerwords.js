@@ -92,10 +92,11 @@ export const NEEDS = {
   coffee: ['先喝咖啡。再对付Peanut。', '先喝咖啡。再对付她。', '先喝咖啡。Peanut等着吧。', '喝咖啡之前谁都别跟我说话。Peanut，你也是。'],
   meeting: ['上午9:30开会。Peanut很安静。安静得过分。'],
   meetingOut: ['糟了，上午9:30的会我错过了！'],
+  meetingPushed: ['该开会了。换鞋，套上衬衫，开摄像头。'],
   walk: ['该遛狗了。Peanut一直很耐心。按Peanut的标准。', '现在不遛她，她就会自己找乐子。一般是拿沙发开刀。'],
   lunch: ['饿了。她也饿了。她永远都饿。'],
   play: ['她无聊了。无聊的Peanut是危险的Peanut。'],
-  call: ['马上要开电话会了。那根耐咬的磨牙棒呢？'],
+  call: ['马上要开电话会了。去零食罐拿根磨牙棒，她就能安静一会儿。'],
   dinner: ['晚饭吃什么？Peanut投票：“你盘子里的那个”。', '晚饭时间。她坐在烤箱边上，好像饭是她做的。'],
 };
 
@@ -106,6 +107,9 @@ export const QUIET = ['安静。太安静了。她人呢。', '我该去看看�
 export const TWIST_THOUGHT = { bin: '今天倒垃圾。', wind: '今天风真大。', hot: '今天好热。', grey: '外面灰蒙蒙的，让人犯困。' };
 
 export const TWISTS = { bin: '倒垃圾日', wind: '大风天', hot: '大热天', grey: '阴天' };
+
+export const CHEW = { get: '给她拿磨牙棒', got: '应该够她啃一阵。够开一个会就行。' };
+export const PUSHED = '会议推迟到上午10:30。';
 
 export const PARTNER = {
   coffee: '{Name}：早呀。',
@@ -166,6 +170,11 @@ export const THEIRS = {
   sausages: '那是晚饭要吃的香肠吗？我看她已经吃掉了。',
   back: '哦，看她玩得很开心嘛。',
   knock: '你没事吧？等一下，我先把这个拍下来。',
+};
+export const NAG_MORE = {
+  getUp: ['她起了。也就是说你也起了。', '今天轮到你陪Peanut。我在这儿给你加油。', 'Peanut醒了。轮到谁我查过了。查了两遍。'],
+  backOut: ['Peanut在后门等着呢。能放她出去吗？', '她得去趟后院。能帮她开下门吗？', '能开下后门吗？Peanut正盯着门看呢。'],
+  backIn: ['Peanut在外面往里看呢。能给她开下门吗？', '能让Peanut进来吗？她在后门坐着呢。', '她在外面忙完了。能给她开下门吗？'],
 };
 export const NAG = {
   getUp: '今天早上轮到你起来照顾Peanut了。她五点就醒了。',

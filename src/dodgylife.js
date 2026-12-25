@@ -1,15 +1,15 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { DODGY } from './dodgywords.js?v=e8f617c';
-import { PLACES, DEALS, picks, dodge, hourOf, any, near, who, dazed, inYard, put, drive, out, say, think, there } from './dodgyhouse.js?v=e8f617c';
-import { createYard, stepYard, yardHas, crossed, atGate } from './dodgyyard.js?v=e8f617c';
-import { createLane, stepLane, laneHas } from './dodgylane.js?v=e8f617c';
-import { stepDrama, worse, sceneAt } from './dodgydrama.js?v=e8f617c';
-import { stepDeal, stepItems, dealOpen } from './dodgydeal.js?v=e8f617c';
-import { callFarCar, carThere } from './farcar.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { bossAfter, bossGossip, bossDay, boss, yardFree, yardClosed } from './boss.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { easeAngle } from './ease.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { DODGY } from './dodgywords.js?v=49f6089';
+import { PLACES, DEALS, picks, dodge, hourOf, any, near, who, dazed, inYard, put, drive, out, say, think, there } from './dodgyhouse.js?v=49f6089';
+import { createYard, stepYard, yardHas, crossed, atGate } from './dodgyyard.js?v=49f6089';
+import { createLane, stepLane, laneHas, laneSleeps } from './dodgylane.js?v=49f6089';
+import { stepDrama, worse, sceneAt } from './dodgydrama.js?v=49f6089';
+import { stepDeal, stepItems, dealOpen } from './dodgydeal.js?v=49f6089';
+import { callFarCar, carThere } from './farcar.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { bossAfter, bossGossip, bossDay, boss, yardFree, yardClosed } from './boss.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { easeAngle } from './ease.js?v=49f6089';
 
 const T = () => TUNE.dodgy, DOOR = { x: PLACES.door[0], z: PLACES.door[1], in: true };
 const FIX = { washer: { x: -4.75, z: -62.05, face: [-5.7, -62] }, bike: { x: -4.85, z: -64.05, face: [-5.75, -64] }, mower: { x: -4.95, z: -62.95, face: [-5.8, -62.8] } };
@@ -51,6 +51,7 @@ export function dayDodgy(game, dt) {
   if (!D.awake) {
     D.quietT = 0;
     if (D.yard.n || D.yard.t || D.yard.shooT) D.yard = createYard();
+    laneSleeps(D.lane);
     if (D.visit.phase !== 'off') away(D);
   }
   stepDrama(game, D, dt, D.awake);
@@ -87,6 +88,11 @@ function bloke(game, D, dt) {
   }
   if (!there(p)) return;
   if ((D.phoneT -= dt) <= 0 && near(game, p) > 3.5) { D.phoneT = 14; cue(p, D.idle++ % 2 ? 'phone' : 'checkPhone', 6); }
+  if (sell && at && !smug && !D.scene && !game.asPeanut && game.context === 'dealYes') {
+    const L = game.talk, line = DODGY.deal[D.deal];
+    if (L && L.p === p && L.text === line) L.t = Math.max(L.t, X.deal.hold);
+    else if (!L || L.role !== 'dodgy') say(game, D, p, line, { from: 5, over: true });
+  }
   if (!sell) D.pitched = false;
   else if (at && !smug && !D.pitched && !D.scene && near(game, p) < 3.6 && say(game, D, p, DODGY.deal[D.deal], { from: 5, over: true })) { D.pitched = true; cue(p, 'holdup', 2.2); }
 }

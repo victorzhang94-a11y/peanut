@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import { Batch, box, blob, post } from './batch.js?v=e8f617c';
-import { kitFor, frameOf } from './furniture.js?v=e8f617c';
-import { inUseNow } from '../inuse.js?v=e8f617c';
-import { ease } from '../ease.js?v=e8f617c';
-import { SEE } from './fade.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
+import { Batch, box, blob, post } from './batch.js?v=49f6089';
+import { kitFor, frameOf } from './furniture.js?v=49f6089';
+import { inUseNow } from '../inuse.js?v=49f6089';
+import { ease } from '../ease.js?v=49f6089';
+import { SEE } from './fade.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
 
 const U = () => TUNE.inUse;
 const TOP = 7;

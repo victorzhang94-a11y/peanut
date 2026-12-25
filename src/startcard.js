@@ -1,7 +1,7 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { lang, overlay, langStore } from './lang.js?v=e8f617c';
-import { START } from './zh/cards.js?v=e8f617c';
-import { HOOKS } from './coachstore.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { lang, overlay, langStore } from './lang.js?v=49f6089';
+import { START } from './zh/cards.js?v=49f6089';
+import { HOOKS } from './coachstore.js?v=49f6089';
 
 export const COPY_EN = {
   title: "Peanut's Day",
@@ -15,6 +15,12 @@ export const COPY_EN = {
   newDay: 'New day',
   lockedLine: 'Play as Victor or Emily first. Then be Peanut.',
   lockedPlay: 'Play as her human first',
+  song: {
+    hint: 'Best with sound on',
+    on: 'Turn the sound on', off: 'Turn the sound off',
+    lines: { day: "Peanut's day, all day long", song: "Peanut's day, that's the song", shoe: 'Wake up slow, tie the shoe', plan: "Nothing's planned, nothing new",
+      clouds: 'Watch the clouds, stare at walls', milk: 'Spill the milk, phone that calls' },
+  },
 };
 export const COPY = overlay(COPY_EN, START);
 const CHOICES = [['en', 'English'], ['zh', '中文']];
@@ -58,6 +64,20 @@ const STYLE = `
   fill: ${WARM}; transform: rotate(16deg); filter: drop-shadow(0 2px 2px rgba(42, 26, 12, 0.5)) drop-shadow(0 3px 12px rgba(42, 26, 12, 0.35)); }
 .start-card .intro { font-size: 15px; font-weight: 650; opacity: 0.97;
   text-shadow: 0 1px 2px rgba(42, 26, 12, 0.65), 0 2px 12px rgba(42, 26, 12, 0.5); }
+/* (menusong.js) the song's row: the hint quiet, its speaker breathing till it plays; a sung line bigger, each word lit as it comes. One height, so nothing moves */
+.start-card .song { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 26px; margin: 0; padding: 0 12px; border: 0;
+  border-radius: 13px; background: rgba(34, 22, 10, 0.26); color: ${WARM}; font: 650 13px/26px ${ROUNDED}; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.start-card .song::before { content: ''; position: absolute; inset: -4px -6px -14px; }
+.start-card .song .spk { width: 17px; height: 17px; flex: none; }
+.start-card .song .cross, .start-card .song.off .waves { display: none; }
+.start-card .song.off .cross { display: inline; }
+.start-card .song .waves { animation: start-breathe 1.8s ease-in-out infinite; }
+.start-card .song.playing .waves { animation-duration: 0.9s; }
+.start-card .song .sung { font-size: 15px; font-weight: 750; }
+.start-card .song .sung span { opacity: 0.55; transition: opacity 0.12s linear; }
+.start-card .song .sung .lit { opacity: 1; }
+@keyframes start-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 .start-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
 .start-card .strip { display: flex; gap: 10px; padding: 10px 12px 5px; border-radius: 18px;
   background: rgba(255, 255, 255, 0.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
@@ -113,6 +133,7 @@ const STYLE = `
 }
 @media (prefers-reduced-motion: reduce) {
   .start-card .pick.on[data-who="peanut"] canvas, .start-card .pick.on[data-who="peanut"] img { animation: none; }
+  .start-card .song .waves { animation: none; }
 }
 `;
 export function wantCard(params) {
@@ -172,7 +193,7 @@ export function reloadHome(loc = location) {
 const localStore = () => { try { return globalThis.localStorage; } catch { return null; } };
 
 export function showStart(root, { who = 'victor', as = null, pick: swap = () => {}, play = () => {}, tap = () => {}, rand = Math.random,
-  portraits = null, onPortraitsUpdate = null, store = undefined, reload = reloadIn, carry = null, her = true } = {}) {
+  portraits = null, onPortraitsUpdate = null, store = undefined, reload = reloadIn, carry = null, her = true, song = null } = {}) {
   const doc = root.ownerDocument;
   if (!doc.getElementById('start-style')) {
     const style = doc.createElement('style');
@@ -195,6 +216,12 @@ export function showStart(root, { who = 'victor', as = null, pick: swap = () => 
   const intro = el('div', 'intro');
   for (const line of COPY.intro) intro.append(el('div', null, line));
   top.append(h1, intro);
+  const tune = song ? song(COPY.song) : null;
+  if (tune) {
+    top.append(tune.el);
+    const wake = e => { if (!gone && !(e.target.closest && e.target.closest('.song, .play, .credits, .langs'))) tune.wake(); };
+    for (const node of [dim, card]) for (const type of ['pointerup', 'click']) node.addEventListener(type, wake);
+  }
   let pick = who === 'emily' ? 'emily' : 'victor', asP = as === 'peanut' ? 'peanut' : null;
   const strip = el('div', 'strip picks'), buttons = {}, faces = {};
   for (const id of IDS) {
@@ -257,6 +284,7 @@ export function showStart(root, { who = 'victor', as = null, pick: swap = () => 
   function start(carrying) {
     if (gone) return;
     gone = true;
+    if (tune) tune.stop();
     tap();
     for (const b of Object.values(buttons)) b.disabled = true;
     settle();

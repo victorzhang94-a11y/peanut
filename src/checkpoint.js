@@ -1,28 +1,28 @@
-import { createNav, herRects } from './route.js?v=e8f617c';
-import { slideOn, inRect } from './geom.js?v=e8f617c';
-import { wayOut } from './nav.js?v=e8f617c';
-import { go, next } from './peanut/core.js?v=e8f617c';
-import { walkOver } from './peanut/walk.js?v=e8f617c';
-import { arriveOff } from './peanut/outing.js?v=e8f617c';
-import { lieDown, couchFront } from './owner.js?v=e8f617c';
-import { resetOffers } from './offers.js?v=e8f617c';
-import { occupied, dogCanOpen } from './doors.js?v=e8f617c';
-import { settle, beside, endMatch, upBench, endTangle, roomAt } from './game.js?v=e8f617c';
-import { clearCars } from './cars.js?v=e8f617c';
-import { settleDrives } from './drives.js?v=e8f617c';
-import { stopThings } from './things.js?v=e8f617c';
-import { stopChat } from './chat.js?v=e8f617c';
-import { snapJobs, restoreJobs, stopJobs } from './jobs.js?v=e8f617c';
-import { stopFeed } from './feeding.js?v=e8f617c';
-import { leaveOwnerDay } from './ownerday.js?v=e8f617c';
-import { ease } from './ease.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { peace } from './peanut/frenzy.js?v=e8f617c';
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/checkpoint.js?v=e8f617c';
+import { createNav, herRects } from './route.js?v=49f6089';
+import { slideOn, inRect } from './geom.js?v=49f6089';
+import { wayOut } from './nav.js?v=49f6089';
+import { go, next } from './peanut/core.js?v=49f6089';
+import { walkOver } from './peanut/walk.js?v=49f6089';
+import { arriveOff } from './peanut/outing.js?v=49f6089';
+import { lieDown, couchFront } from './owner.js?v=49f6089';
+import { resetOffers } from './offers.js?v=49f6089';
+import { occupied, dogCanOpen } from './doors.js?v=49f6089';
+import { settle, beside, endMatch, upBench, endTangle, roomAt } from './game.js?v=49f6089';
+import { clearCars } from './cars.js?v=49f6089';
+import { settleDrives } from './drives.js?v=49f6089';
+import { stopThings } from './things.js?v=49f6089';
+import { stopChat } from './chat.js?v=49f6089';
+import { snapJobs, restoreJobs, stopJobs } from './jobs.js?v=49f6089';
+import { stopFeed } from './feeding.js?v=49f6089';
+import { leaveOwnerDay } from './ownerday.js?v=49f6089';
+import { ease } from './ease.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { peace } from './peanut/frenzy.js?v=49f6089';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/checkpoint.js?v=49f6089';
 
 const YOU = ['x', 'z', 'heading', 'inBed', 'couch', 'ground', 'lieT'];
-const HER = ['x', 'z', 'heading', 'onLead', 'loose', 'zoom', 'settle', 'state', 'gateShut', 'slideShut', 'saidHi', 'letIn', 'frenzy', 'needs', 'walkT', 'peaceT', 'peaceCap'];
+const HER = ['x', 'z', 'heading', 'onLead', 'loose', 'zoom', 'settle', 'state', 'gateShut', 'slideShut', 'saidHi', 'letIn', 'back', 'frenzy', 'needs', 'walkT', 'peaceT', 'peaceCap'];
 const DOOR = ['open', 't', 'hold'];
 const MEAL = ['down', 'left', 'which'];
 const TREAT = ['on', 'x', 'z', 'n'];
@@ -62,7 +62,7 @@ export function restore(game, snap) {
   o.dizzy = 0;
   afresh(d);
   Object.assign(d, { x: her.x, z: her.z, heading: her.heading, onLead: her.onLead, zoom: her.zoom, settle: her.settle,
-    gateShut: her.gateShut, slideShut: her.slideShut, saidHi: her.saidHi, letIn: her.letIn, via: null, leadWas: her.onLead, frenzy: !!her.frenzy, needs: Math.min(her.needs, TUNE.needs.urge),
+    gateShut: her.gateShut, slideShut: her.slideShut, saidHi: her.saidHi, letIn: her.letIn, back: her.back ?? null, backAt: false, backT: 0, via: null, leadWas: her.onLead, frenzy: !!her.frenzy, needs: Math.min(her.needs, TUNE.needs.urge),
     walkT: her.walkT, peaceT: her.peaceT || 0, peaceCap: her.peaceT > 0 ? her.peaceCap : her.zoom });
   if (her.loose) outside(game, d);
   go(d, !her.loose && KEEP.has(her.state) ? her.state : next(d), game);

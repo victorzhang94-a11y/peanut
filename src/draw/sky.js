@@ -1,14 +1,14 @@
 import * as THREE from 'three';
-import { skyAt } from '../light.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { sceneryLayout } from '../scenery.js?v=e8f617c';
-import { Batch, box } from './batch.js?v=e8f617c';
-import { LAMP } from './park.js?v=e8f617c';
-import { moodK } from '../parkwalk.js?v=e8f617c';
-import { streetLights } from '../catwrap.js?v=e8f617c';
-import { HOUSE_LAMP, lampRooms } from './houselamp.js?v=e8f617c';
-import { syncFarGlow } from './farstreet.js?v=e8f617c';
-import { syncBackdrop } from './farbackdrop.js?v=e8f617c';
+import { skyAt } from '../light.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
+import { sceneryLayout } from '../scenery.js?v=49f6089';
+import { Batch, box } from './batch.js?v=49f6089';
+import { LAMP } from './park.js?v=49f6089';
+import { moodK } from '../parkwalk.js?v=49f6089';
+import { streetLights } from '../catwrap.js?v=49f6089';
+import { HOUSE_LAMP, HOUSE_SUN, sunShare, lampRooms } from './houselamp.js?v=49f6089';
+import { syncFarGlow } from './farstreet.js?v=49f6089';
+import { syncBackdrop } from './farbackdrop.js?v=49f6089';
 
 const WARM = '#ffb35c';
 const UNLIT = ['garage'];
@@ -96,20 +96,21 @@ function clipToSquare(g) {
   return g;
 }
 
-export function syncSky(sky, view, scene, hour, tucked, dt, shade = 0, weather = null, cut = false, indoors = false, nose = 0, mood = null) {
+export function syncSky(sky, view, scene, hour, tucked, dt, shade = 0, weather = null, cut = false, indoors = false, nose = 0, mood = null, lift = 0) {
   const s = skyAt(hour, weather), sniff = 1 - TUNE.senses.dim * Math.min(1, Math.max(0, nose));
   if (mood) moodSky(sky, s, mood, indoors, dt);
   sky.s = s;
   sky.dim += ((cut && indoors ? TUNE.ownerDay.power.dim : 1) - sky.dim) * Math.min(1, Math.max(0, dt) * DIM_RATE);
   view.sunDir = s.sun;
   srgb(view.sun.color, s.sunColour); view.sun.intensity = s.sunPower * (1 - shade) * sky.dim * sniff;
+  HOUSE_SUN.k = sunShare(s);
   if (view.hemi) { srgb(view.hemi.color, s.sky); srgb(view.hemi.groundColor, s.ground); view.hemi.intensity = s.hemiPower * sky.dim * sniff; }
   if (scene.background && scene.background.isColor) srgb(scene.background, s.background);
   if (scene.fog) {
     srgb(scene.fog.color, s.haze);
     const F = TUNE.haze.fog, M = TUNE.parkwalk.morning.fog, k = moodK(hour, 'morning');
     scene.fog.near = F[0] + (M[0] - F[0]) * k; scene.fog.far = F[1] + (M[1] - F[1]) * k;
-    if (mood) moodFog(sky, scene.fog, mood);
+    if (mood) moodFog(sky, scene.fog, mood, lift);
   }
   if (view.haze) {
     srgb(_c, s.haze);
@@ -154,9 +155,10 @@ function moodSky(sky, s, m, indoors, dt) {
   const to = indoors ? L.indoorMist : 1;
   sky.mist = sky.mist === undefined ? to : sky.mist + (to - sky.mist) * Math.min(1, Math.max(0, dt) * DIM_RATE);
 }
-function moodFog(sky, fog, m) {
+function moodFog(sky, fog, m, lift) {
   const L = TUNE.lightMood, k = sky.mist ?? 1, mist = m.mist * k, f = m.fog * k, out = 1 + (L.crisp.fog - 1) * m.crisp;
   fog.near *= out; fog.far *= out;
   fog.near += (L.mist[0] - fog.near) * mist; fog.far += (L.mist[1] - fog.far) * mist;
-  fog.near += (L.fog.at[0] - fog.near) * f; fog.far += (L.fog.at[1] - fog.far) * f;
+  const up = Math.min(1, Math.max(0, lift));
+  fog.near += (L.fog.at[0] + L.fog.up[0] * up - fog.near) * f; fog.far += (L.fog.at[1] + L.fog.up[1] * up - fog.far) * f;
 }

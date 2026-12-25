@@ -1,8 +1,8 @@
-import { inRect } from './geom.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { locked } from './checkpoint.js?v=e8f617c';
-import { MID } from './bond.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { inRect } from './geom.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { locked } from './checkpoint.js?v=49f6089';
+import { MID } from './bond.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 const PLAY = new Set(['thrown', 'kicked', 'use:tug', 'stick:tug', 'job:help', 'trick:try', 'trick:click', 'trick:show']);
 const CUDDLE = new Set(['pat', 'hug:join', 'lap', 'chair:cuddle', 'stretch:join', 'bed:curl', 'hose:cuddle', 'nap:cuddle']);

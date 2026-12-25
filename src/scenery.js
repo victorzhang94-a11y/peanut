@@ -1,6 +1,6 @@
-import { inRect } from './geom.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { neighbourLayout } from './neighbours.js?v=e8f617c';
+import { inRect } from './geom.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { neighbourLayout } from './neighbours.js?v=49f6089';
 
 export const PATH_W = 1.6;
 const EDGE_CLEAR = 1.5;

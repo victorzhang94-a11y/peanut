@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { box, rectBox, flat, blob, hipRoof } from './batch.js?v=e8f617c';
-import { tree } from './park.js?v=e8f617c';
-import { neighbourLayout } from '../neighbours.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { palingBoards } from './timber.js?v=e8f617c';
-import { xmasHouse } from './xmashouse.js?v=e8f617c';
-import { xmasFull } from '../xmas.js?v=e8f617c';
-import { PAINT, turquoise, pink, weedy } from './lovedhouses.js?v=e8f617c';
-import { windowOn, doorOn, gutters, downpipe, tapOn, wallLight, bins, letterbox, potPlant, doormat, acUnit, hoseReel, porchHood } from './details.js?v=e8f617c';
+import { box, rectBox, flat, blob, hipRoof } from './batch.js?v=49f6089';
+import { tree } from './park.js?v=49f6089';
+import { neighbourLayout } from '../neighbours.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
+import { palingBoards } from './timber.js?v=49f6089';
+import { xmasHouse } from './xmashouse.js?v=49f6089';
+import { xmasFull } from '../xmas.js?v=49f6089';
+import { PAINT, turquoise, pink, weedy } from './lovedhouses.js?v=49f6089';
+import { windowOn, doorOn, gutters, downpipe, tapOn, wallLight, bins, letterbox, potPlant, doormat, acUnit, hoseReel, porchHood } from './details.js?v=49f6089';
 
 const DEFAULT_Y = { lot: -0.04, lawn: -0.035, surface: -0.03, marking: -0.025, bed: -0.02, lush: -0.015 };
 const TIMBER = '#8a6b4a', SHRUBS = ['#4c7a3a', '#5b8b40', '#41703a'];

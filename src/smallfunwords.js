@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/smallfun.js?v=e8f617c';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/smallfun.js?v=49f6089';
 
 export const LOOK_EN = ["She looked. That was it.", 'A glance back, then on with it.', "She heard you. She's busy."];
 export const WHINE_EN = ["She'd come if somebody opened up.", 'A long, sad whine. She can hear you.', "She's stuck in there. She'd like that noted."];

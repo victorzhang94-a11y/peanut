@@ -1,10 +1,11 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { sayable } from './withher.js?v=e8f617c';
-import { FAR } from './farstreet.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { inRect } from './geom.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { sayable, fresh, once } from './withher.js?v=49f6089';
+import { DODGY } from './dodgywords.js?v=49f6089';
+import { FAR } from './farstreet.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { inRect } from './geom.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
 
 const lot = FAR.lots[2], line = FAR.foot[1] - 0.3;
 export const PLACES = {
@@ -79,10 +80,13 @@ export function drive(game, D, p) {
 }
 export const there = p => !!p.mark && !p.fresh && (p.mark.pose === 'sit' ? p.seated : Math.hypot(p.mark.x - p.x, p.mark.z - p.z) < 0.35);
 
+let CHAT = null;
+const CHATTER = { has: text => (CHAT || (CHAT = new Set([DODGY.handy, DODGY.mate, DODGY.noDog, ...Object.values(DODGY.after)]))).has(text) };
 export function say(game, D, p, text, { from = TUNE.dodgy.say, over = false } = {}) {
   const L = game.talk;
-  if (!game.chatter || game.fading || !p || !game.cast.includes(p) || dazed(p) || near(game, p) > from || !sayable(game, text, p)) return false;
+  if (!game.chatter || game.fading || !p || !game.cast.includes(p) || dazed(p) || near(game, p) > from || !sayable(game, text, p) || (CHATTER.has(text) && !fresh(game, text))) return false;
   if (L && !(over && (L.role === 'funny' || L.role === 'dodgy' || L.role === 'far'))) return false;
+  if (CHATTER.has(text)) once(game, text);
   game.talk = { who: p.id, role: 'dodgy', text, t: TUNE.talk.for, p };
   game.events.push('talk:dodgy');
   if (game.far) game.far.quietT = TUNE.dodgy.rest;

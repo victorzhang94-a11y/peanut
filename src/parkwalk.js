@@ -1,6 +1,6 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { PEEMAIL } from './parkwords.js?v=e8f617c';
-import { distToPath, PATH_W, LOOP_W } from './scenery.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { PEEMAIL } from './parkwords.js?v=49f6089';
+import { distToPath, PATH_W, LOOP_W } from './scenery.js?v=49f6089';
 
 export const PLACES = ['shelter', 'court', 'tap', 'bench', 'gums', 'loops'];
 const GUMS = 5;

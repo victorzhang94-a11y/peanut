@@ -1,24 +1,24 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { lang, overlay } from './lang.js?v=e8f617c';
-import * as G from './zh/grammar.js?v=e8f617c';
-import { clockHours, setClock, endDay } from './day.js?v=e8f617c';
-import { locked, startFade, afresh, letGo } from './checkpoint.js?v=e8f617c';
-import { settle, beside, spots } from './game.js?v=e8f617c';
-import { inRect, los } from './geom.js?v=e8f617c';
-import { go, next } from './peanut/core.js?v=e8f617c';
-import { occupied } from './doors.js?v=e8f617c';
-import { outfitAt } from './outfits.js?v=e8f617c';
-import { startHelper } from './helper.js?v=e8f617c';
-import { createBrain } from './ownerbrain.js?v=e8f617c';
-import { skipWork, deskFor } from './work.js?v=e8f617c';
-import { thingsOf } from './things.js?v=e8f617c';
-import { bedSide } from './owner.js?v=e8f617c';
-import { indoorsAt } from './peanut/needs.js?v=e8f617c';
-import { skipCalls } from './calls.js?v=e8f617c';
-import { settleDrives } from './drives.js?v=e8f617c';
-import { outingOf } from './walkday.js?v=e8f617c';
-import { clearCup } from './coffee.js?v=e8f617c';
-import { tapsOff } from './sink.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { lang, overlay } from './lang.js?v=49f6089';
+import * as G from './zh/grammar.js?v=49f6089';
+import { clockHours, setClock, endDay } from './day.js?v=49f6089';
+import { locked, startFade, afresh, letGo } from './checkpoint.js?v=49f6089';
+import { settle, beside, spots } from './game.js?v=49f6089';
+import { inRect, los } from './geom.js?v=49f6089';
+import { go, next } from './peanut/core.js?v=49f6089';
+import { occupied } from './doors.js?v=49f6089';
+import { outfitAt } from './outfits.js?v=49f6089';
+import { startHelper } from './helper.js?v=49f6089';
+import { createBrain } from './ownerbrain.js?v=49f6089';
+import { skipWork, deskFor, startOf } from './work.js?v=49f6089';
+import { thingsOf } from './things.js?v=49f6089';
+import { bedSide } from './owner.js?v=49f6089';
+import { indoorsAt } from './peanut/needs.js?v=49f6089';
+import { skipCalls } from './calls.js?v=49f6089';
+import { settleDrives } from './drives.js?v=49f6089';
+import { outingOf } from './walkday.js?v=49f6089';
+import { clearCup } from './coffee.js?v=49f6089';
+import { tapsOff } from './sink.js?v=49f6089';
 
 const MINUTE = 1 / 60;
 
@@ -63,7 +63,7 @@ function land(game, hour, from, walk, part) {
     const P = game.poo, J = game.jobs;
     if (J && P.held.length) {
       for (let i = J.list.length - 1; i >= 0; i--) if (P.held.includes(J.list[i])) J.list.splice(i, 1);
-      const s = day.stats; if (s) s.jobs = { done: J.list.filter(j => j.state === 'done').length, offered: J.list.length };
+      const s = day.stats; if (s) { const was = J.before || { done: 0, offered: 0 }; s.jobs = { done: J.list.filter(j => j.state === 'done').length + was.done, offered: J.list.length + was.offered }; }
     }
     P.held.length = 0;
     if (P.bagOf) P.bagOf.bagging = false;
@@ -146,7 +146,7 @@ export function partsAhead(game) {
   if (day.moments.bedtime || hour >= TUNE.day.bedtime - 1e-9) return [];
   const W = TUNE.work, D = TUNE.day, rows = [];
   const part = (key, h) => rows.push({ key, hour: h, label: PARTS[key], text: `${stopText(h)}  ${PARTS[key]}` });
-  for (const [key, h] of [['meeting', W.meeting[0]], ['call', W.call[0]], ['visitor', D.visitor], ['pool', D.pool], ['couch', D.couch],
+  for (const [key, h] of [['meeting', startOf(game, 'meeting')], ['call', W.call[0]], ['visitor', D.visitor], ['pool', D.pool], ['couch', D.couch],
     ['bed', D.bedtime]]) part(key, h);
   const ahead = rows.filter(r => r.hour > hour + MINUTE).sort((a, b) => a.hour - b.hour);
   if (notOut(game) && hour < W.call[0] - 1e-9) {
@@ -272,6 +272,12 @@ export function stopText(h) {
   return `${hh % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${hh < 12 ? 'am' : 'pm'}`;
 }
 export const skipToText = h => (lang() === 'zh' ? G.skipTo(stopText(h)) : `Skip to ${stopText(h)}`);
+export function skippedShort(ranges) {
+  const real = (ranges || []).filter(([a, b]) => b - a > MINUTE), zh = lang() === 'zh';
+  if (real.length < 2) return skippedLine(real);
+  const h = Math.max(1, Math.round(real.reduce((n, [a, b]) => n + b - a, 0)));
+  return zh ? G.skippedHours(h) : h === 1 ? 'Skipped about an hour' : `Skipped about ${h} hours`;
+}
 export function skippedLine(ranges) {
   if (!ranges || !ranges.length) return '';
   if (lang() === 'zh') return G.skipped(ranges.map(([a, b]) => [stopText(a), stopText(b)]));

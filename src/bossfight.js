@@ -1,6 +1,6 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { createMatch, tapMatch, stepMatch } from './tugmatch.js?v=e8f617c';
-import { createGoons, startGoons, stepGoons, goonAct, goonsHome, lookAt, danger } from './bossgoons.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { createMatch, tapMatch, stepMatch } from './tugmatch.js?v=49f6089';
+import { createGoons, startGoons, stepGoons, goonAct, goonsHome, lookAt, danger } from './bossgoons.js?v=49f6089';
 
 const T = () => TUNE.boss, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const YARD = TUNE.farStreet.yard;
@@ -101,7 +101,8 @@ function hurt(B, why, by = B.he) {
   B.freeze = F.feel.freeze[0]; B.shake = F.feel.shake[0]; B.stats.hits++; B.stats.by[why] = (B.stats.by[why] || 0) + 1;
   put(B, 'hit');
   const h0 = Math.atan2(by.x - B.me.x, by.z - B.me.z); B.me.h = h0;
-  for (const a of [0, 0.8, -0.8, 1.5, -1.5, 2.3, -2.3, Math.PI]) if (inside({ x: B.me.x - Math.sin(h0 + a) * 1.75, z: B.me.z - Math.cos(h0 + a) * 1.75 }, 0)) { B.me.h = h0 + a; break; }
+  const [long, in_] = F.lie;
+  for (const a of [0, 0.8, -0.8, 1.5, -1.5, 2.3, -2.3, Math.PI]) if (inside({ x: B.me.x - Math.sin(h0 + a) * long, z: B.me.z - Math.cos(h0 + a) * long }, -in_)) { B.me.h = h0 + a; break; }
   if (B.hp <= 0) {
     B.goes--; clear(B);
     if (B.goes <= 0) { set(B, 'lost'); B.queue.length = 0; B.say = null; put(B, 'lost'); } else { set(B, 'out', F.out); B.queue.length = 0; B.say = null; B.said.delete('thought'); line(B, B.round === 3 ? 'minute' : 'thought'); put(B, 'out'); }

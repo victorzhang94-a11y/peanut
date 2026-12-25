@@ -1,15 +1,15 @@
-import { inRect } from './geom.js?v=e8f617c';
-import { giveIn, endGiveIn, endKeep } from './ownerbrain.js?v=e8f617c';
-import { reachPlace, placesOf, startSniff, foundAs } from './peanut/walk.js?v=e8f617c';
-import { scentFor } from './parkwalk.js?v=e8f617c';
-import { ourLot } from './peanut/outing.js?v=e8f617c';
-import { tapBowl } from './parkplaces.js?v=e8f617c';
-import { go } from './peanut/core.js?v=e8f617c';
-import { jumpedOn } from './people.js?v=e8f617c';
-import { loseSandwich } from './peanutchaos.js?v=e8f617c';
-import { RETIREE, RETIREE_OUT, POCKETS } from './parkwords.js?v=e8f617c';
-import { yardSniff } from './nextdoor.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { inRect } from './geom.js?v=49f6089';
+import { giveIn, endGiveIn, endKeep } from './ownerbrain.js?v=49f6089';
+import { reachPlace, placesOf, startSniff, foundAs } from './peanut/walk.js?v=49f6089';
+import { scentFor } from './parkwalk.js?v=49f6089';
+import { ourLot } from './peanut/outing.js?v=49f6089';
+import { tapBowl } from './parkplaces.js?v=49f6089';
+import { go } from './peanut/core.js?v=49f6089';
+import { jumpedOn } from './people.js?v=49f6089';
+import { loseSandwich } from './peanutchaos.js?v=49f6089';
+import { RETIREE, RETIREE_OUT, POCKETS } from './parkwords.js?v=49f6089';
+import { yardSniff } from './nextdoor.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 export function createHerWalk() {
   return { plantT: 0, whines: [], gaveIn: false, places: [], read: 0, overMarked: new Set(), scent: null, tricks: 0,
@@ -268,5 +268,5 @@ export function walkScore(game) {
   const H = game.asPeanut && game.asPeanut.walk;
   if (!H) return { places: [], read: 0, overMarks: 0, tricks: 0, pockets: false, dodges: 0, scent: false };
   return { places: H.places.map(q => ({ ...q })), read: H.read, overMarks: H.overMarked.size, tricks: H.tricks,
-    pockets: H.pockets, dodges: H.dodges, scent: !!(H.scent && H.scent.found) };
+    pockets: H.pockets, dodges: H.dodges, scent: !!H.scentKept || !!(H.scent && H.scent.found) };
 }

@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { box, flat } from './batch.js?v=e8f617c';
-import { PAL } from './palette.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { WALL_H } from './doormesh.js?v=e8f617c';
+import { box, flat } from './batch.js?v=49f6089';
+import { PAL } from './palette.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
+import { WALL_H } from './doormesh.js?v=49f6089';
 
 export const FLOOR_SIZE = { tiles: 0.6, boards: 0.18, bath: 0.6 };
 const SURFACE = { '#eeeeea': 'tiles', '#cbb79b': 'boards', '#dcdcd6': 'bath' };
@@ -164,6 +164,7 @@ export function windows(b, data, wallAt) {
     piece(a, z, y1, y1 + F, -T, T, frame);
     if (y0 > 0) piece(a, z, Math.max(0, y0 - F), y0, -T, T, frame);
     const panes = Math.max(1, Math.ceil((L.s1 - L.s0) / 0.95));
+    if (w.side === 'front' && ['bed1', 'office'].includes(w.place)) (b.front || (b.front = [])).push({ x0: L.s0, x1: L.s1, y0, y1, z: L.c - T - 0.012, panes, f });
     for (let i = 1; i < panes; i++) { const s = L.s0 + (L.s1 - L.s0) * i / panes; piece(s - 0.02, s + 0.02, y0, y1, -T + 0.005, T - 0.005, frame); }
     if (y1 - y0 > 1.3) piece(L.s0 - F / 2, L.s1 + F / 2, y1 - 0.45, y1 - 0.42, -T + 0.005, T - 0.005, frame);
     if (y0 > 0.3) piece(L.s0 - F, L.s1 + F, y0 - 0.025 + HAIR, y0 + HAIR, HALF, HALF + 0.09, PAL.trim);

@@ -1,13 +1,13 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { createPerson, addPerson, dropPerson, placePeople } from './people.js?v=e8f617c';
-import { neighbourLayout } from './neighbours.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { los } from './geom.js?v=e8f617c';
-import { overlay } from './lang.js?v=e8f617c';
-import { sayable, words } from './withher.js?v=e8f617c';
-import * as ZH from './zh/lifehour.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { createPerson, addPerson, dropPerson, placePeople } from './people.js?v=49f6089';
+import { neighbourLayout } from './neighbours.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { los } from './geom.js?v=49f6089';
+import { overlay } from './lang.js?v=49f6089';
+import { sayable, words, once } from './withher.js?v=49f6089';
+import * as ZH from './zh/lifehour.js?v=49f6089';
 
 export const LIFE_WORDS_EN = {
   pram: "Oh, hello! Gentle, gentle. That's the baby.",
@@ -78,7 +78,7 @@ const unseen = (game, x, z, r = TUNE.life.unseen) => far(game.owner, x, z, r) &&
 const sees = (game, a, x, z) => los(a.x, a.z, x, z, game.sightRects || NONE);
 function from(L, x, z) { L.at[0] = x; L.at[1] = z; }
 function say(game, p, key) {
-  if (!game.chatter || (game.talk && game.talk.role !== 'funny' && game.cast.includes(game.talk.p)) || !sayable(game, LIFE_WORDS[key], p)) return;
+  if (!game.chatter || (game.talk && game.talk.role !== 'funny' && game.cast.includes(game.talk.p)) || !sayable(game, LIFE_WORDS[key], p) || !once(game, LIFE_WORDS[key])) return;
   game.talk = { who: p.id, role: 'life', text: LIFE_WORDS[key], t: TUNE.talk.for, p };
   game.events.push('talk:life');
 }

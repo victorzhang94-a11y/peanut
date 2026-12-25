@@ -1,16 +1,16 @@
-import { inRect } from './geom.js?v=e8f617c';
-import { snapshot, locked, startFade } from './checkpoint.js?v=e8f617c';
-import { createBond } from './bond.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { lang } from './lang.js?v=e8f617c';
-import * as G from './zh/grammar.js?v=e8f617c';
-import { startOuting } from './parkwalk.js?v=e8f617c';
-import { putBowlBack } from './jobs.js?v=e8f617c';
-import { stopFeed } from './feeding.js?v=e8f617c';
-import { leaveCook } from './cook.js?v=e8f617c';
-import { leaveVacRun } from './vacrun.js?v=e8f617c';
-import { clearCup } from './coffee.js?v=e8f617c';
-import { tapsOff } from './sink.js?v=e8f617c';
+import { inRect } from './geom.js?v=49f6089';
+import { snapshot, locked, startFade } from './checkpoint.js?v=49f6089';
+import { createBond } from './bond.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { lang } from './lang.js?v=49f6089';
+import * as G from './zh/grammar.js?v=49f6089';
+import { startOuting } from './parkwalk.js?v=49f6089';
+import { putBowlBack } from './jobs.js?v=49f6089';
+import { stopFeed } from './feeding.js?v=49f6089';
+import { leaveCook } from './cook.js?v=49f6089';
+import { leaveVacRun } from './vacrun.js?v=49f6089';
+import { clearCup } from './coffee.js?v=49f6089';
+import { tapsOff } from './sink.js?v=49f6089';
 
 export const MOMENTS = ['visitor', 'pool', 'couch', 'bedtime', 'end'];
 const STATS = { jump: 'jumps', lunge: 'lunges', escape: 'escapes', frenzy: 'frenzies', accident: 'accidents', raid: 'raids' };
@@ -149,7 +149,7 @@ function rate(game) {
   if (drifts(game)) { day.drift = TUNE.cozy.drift * perMinute(); mins = Math.max(mins, TUNE.cozy.drift); }
   return mins * perMinute();
 }
-const drifts = game => !!game.parkChaosOn && !game.asPeanut && !!game.flags.crate && !(game.work && game.work.now);
+const drifts = game => !!game.parkChaosOn && !game.asPeanut && !!game.flags.crate && !!game.flags.up && !(game.work && game.work.now);
 const speed = game => rate(game) + (game.day.live && game.day.owed > 0 ? game.day.owedRate * perMinute() : 0);
 
 function pay(game, dt) {

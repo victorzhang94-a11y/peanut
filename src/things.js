@@ -1,29 +1,29 @@
-import { los, inRect } from './geom.js?v=e8f617c';
-import { easeAngle } from './ease.js?v=e8f617c';
-import { react, feedDue, okayDue } from './peanut.js?v=e8f617c';
-import { stepsMeal, foodDue, handsFull } from './feeding.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { crateBreakfast } from './peanut/home.js?v=e8f617c';
-import { lunchBusy } from './cook.js?v=e8f617c';
-import { sitDown, standUp, couchFront, couchSeat, LAP } from './owner.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { DEFS, IDS, MAIL, SAY } from './thingwords.js?v=e8f617c';
-import { region } from './peanut/escape.js?v=e8f617c';
-import { fillBowl } from './peanut/wants.js?v=e8f617c';
-import { bondK } from './bond.js?v=e8f617c';
-import { deskFor } from './work.js?v=e8f617c';
-import { outfitsOf } from './outfits.js?v=e8f617c';
-import { startMatch } from './game.js?v=e8f617c';
-import { placeOf } from './daily.js?v=e8f617c';
-import { pulledOff } from './peanut/social.js?v=e8f617c';
-import { endChase } from './parkdogs.js?v=e8f617c';
-import { go, next } from './peanut/core.js?v=e8f617c';
-import { plan, createNav } from './route.js?v=e8f617c';
-import { powerOut } from './powercut.js?v=e8f617c';
-import { vacMessDue } from './vacrun.js?v=e8f617c';
-import { fillCup, madeCup, stepCup, clearCup } from './coffee.js?v=e8f617c';
-import { resetFlood, stepFlood, tapOn, tapOff } from './sink.js?v=e8f617c';
-import { resetStove, stepStove, stoveOn, stoveOff, towelOffer, facingStove, atStove } from './stove.js?v=e8f617c';
+import { los, inRect } from './geom.js?v=49f6089';
+import { easeAngle } from './ease.js?v=49f6089';
+import { react, feedDue, okayDue } from './peanut.js?v=49f6089';
+import { stepsMeal, foodDue, handsFull } from './feeding.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { crateBreakfast } from './peanut/home.js?v=49f6089';
+import { lunchBusy } from './cook.js?v=49f6089';
+import { sitDown, standUp, couchFront, couchSeat, LAP } from './owner.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { DEFS, IDS, MAIL, SAY } from './thingwords.js?v=49f6089';
+import { region } from './peanut/escape.js?v=49f6089';
+import { fillBowl } from './peanut/wants.js?v=49f6089';
+import { bondK } from './bond.js?v=49f6089';
+import { deskFor } from './work.js?v=49f6089';
+import { outfitsOf } from './outfits.js?v=49f6089';
+import { startMatch } from './game.js?v=49f6089';
+import { placeOf } from './daily.js?v=49f6089';
+import { pulledOff } from './peanut/social.js?v=49f6089';
+import { endChase } from './parkdogs.js?v=49f6089';
+import { go, next } from './peanut/core.js?v=49f6089';
+import { plan, createNav } from './route.js?v=49f6089';
+import { powerOut } from './powercut.js?v=49f6089';
+import { vacMessDue } from './vacrun.js?v=49f6089';
+import { fillCup, madeCup, stepCup, clearCup } from './coffee.js?v=49f6089';
+import { resetFlood, stepFlood, tapOn, tapOff } from './sink.js?v=49f6089';
+import { resetStove, stepStove, stoveOn, stoveOff, towelOffer, facingStove, atStove } from './stove.js?v=49f6089';
 
 export { DEFS, IDS, MAIL, dockNow, LOOP };
 
@@ -360,7 +360,7 @@ function finish(game, u) {
     reactTo(game, t, u.spot);
     return;
   }
-  if (id === 'treats') game.pouch = game.parkChaosOn ? TUNE.peanut.pouchFull : TUNE.peanut.pouch;
+  if (id === 'treats') { game.pouch = game.parkChaosOn ? TUNE.peanut.pouchFull : TUNE.peanut.pouch; if (game.ownerDay && game.ownerDay.needs) game.ownerDay.needs.jar = true; }
   else if (id === 'water') fillBowl(game);
   else if (id === 'letterbox') say(game, MAIL[rand(game) < T.postcard ? 0 : 1]);
   else if (id === 'coffee') madeCup(game);

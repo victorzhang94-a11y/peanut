@@ -1,14 +1,14 @@
-import { IDS, DEFS } from './thingwords.js?v=e8f617c';
-import { EXTRAS } from './firsts.js?v=e8f617c';
-import { MOMENTS_OWNER } from './moments.js?v=e8f617c';
-import { TRICKS } from './tricks.js?v=e8f617c';
-import { STEPS, MISCHIEF, fillWho } from './peanutwords.js?v=e8f617c';
-import { MOMENTS_PEANUT } from './ownermood.js?v=e8f617c';
-import { SECRETS } from './secrets.js?v=e8f617c';
-import { KINDS } from './discoveries.js?v=e8f617c';
-import { VISITORS } from './visitor.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { FOUND, TEASE } from './findwords.js?v=e8f617c';
+import { IDS, DEFS } from './thingwords.js?v=49f6089';
+import { EXTRAS } from './firsts.js?v=49f6089';
+import { MOMENTS_OWNER } from './moments.js?v=49f6089';
+import { TRICKS } from './tricks.js?v=49f6089';
+import { STEPS, MISCHIEF, fillWho } from './peanutwords.js?v=49f6089';
+import { MOMENTS_PEANUT } from './ownermood.js?v=49f6089';
+import { SECRETS } from './secrets.js?v=49f6089';
+import { KINDS } from './discoveries.js?v=49f6089';
+import { VISITORS } from './visitor.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { FOUND, TEASE } from './findwords.js?v=49f6089';
 
 export const KEY = 'peanutsDay.finds';
 const LUNGE = 'walk:0';

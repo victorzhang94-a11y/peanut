@@ -1,13 +1,13 @@
-import { inRect, los, slideOn } from './geom.js?v=e8f617c';
-import { sceneryLayout } from './scenery.js?v=e8f617c';
-import { toiletAt, indoorsAt, going } from './peanut/needs.js?v=e8f617c';
-import { go, next } from './peanut/core.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { binsOut, binPose } from './daily.js?v=e8f617c';
-import { overlay } from './lang.js?v=e8f617c';
-import { words } from './withher.js?v=e8f617c';
-import * as ZH from './zh/poo.js?v=e8f617c';
+import { inRect, los, slideOn } from './geom.js?v=49f6089';
+import { sceneryLayout } from './scenery.js?v=49f6089';
+import { toiletAt, indoorsAt, going } from './peanut/needs.js?v=49f6089';
+import { go, next } from './peanut/core.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { binsOut, binPose } from './daily.js?v=49f6089';
+import { overlay } from './lang.js?v=49f6089';
+import { words } from './withher.js?v=49f6089';
+import * as ZH from './zh/poo.js?v=49f6089';
 
 export const CHEEKY = new Set(['rug', 'indoors', 'sand', 'footpath', 'road', 'verge', 'play']);
 const RUG = [8.75, 6.75, 9.66, 8.3];

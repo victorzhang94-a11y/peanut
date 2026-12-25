@@ -1,6 +1,6 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { pokeSpot } from './touch.js?v=e8f617c';
-import { surfaceAt } from './soundmap.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { pokeSpot } from './touch.js?v=49f6089';
+import { surfaceAt } from './soundmap.js?v=49f6089';
 
 export const SEEN = {
   'opened:': 'door', 'closed:': 'door', 'leftOpen:': 'door', 'call:postie': 'bed', 'call:sprinklers': 'bed', 'call:gardener': 'bed',
@@ -48,8 +48,8 @@ export const POPS = {
   'food:up': 'you', 'food:filled': 'you', 'item:back': 'you', 'stash:get': 'you', 'stash:put': 'you', 'stash:found': 'you',
   pickUp: 'you', 'postie:pick': 'you', gotLead: 'you', 'sock:back': 'you',
 };
-export const HOPS = { 'hop:couch': 1, 'pen:hop': 1, 'pen:over': 1, 'pen:back': 1, 'bench:jump': 1, 'jumped:': 1, hopped: 1 };
-export const LANDS = { 'hop:couch': 'her', hopped: 'her', 'use:couch': 'you', 'bed:back': 'you', 'nap:start': 'you', 'game:start': 'you',
+export const HOPS = { 'hop:couch': 1, 'lap:up': 1, 'pen:hop': 1, 'pen:over': 1, 'pen:back': 1, 'bench:jump': 1, 'jumped:': 1, hopped: 1 };
+export const LANDS = { 'hop:couch': 'her', 'lap:up': 'her', hopped: 'her', 'use:couch': 'you', 'bed:back': 'you', 'nap:start': 'you', 'game:start': 'you',
   'feet:on': 'her', flop: 'her' };
 const RANK = { catch: 1, bump: 2, win: 3 };
 

@@ -1,13 +1,13 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { los } from './geom.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { said } from './quiet.js?v=e8f617c';
-import { atHome } from './peanut/player.js?v=e8f617c';
-import { acting } from './doing.js?v=e8f617c';
-import { FUNNY, DOG_WHO } from './funnywords.js?v=e8f617c';
-import { frenzied } from './speech.js?v=e8f617c';
-import { hereWith, hears, sayable } from './withher.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { los } from './geom.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { said } from './quiet.js?v=49f6089';
+import { atHome } from './peanut/player.js?v=49f6089';
+import { acting } from './doing.js?v=49f6089';
+import { FUNNY, DOG_WHO } from './funnywords.js?v=49f6089';
+import { frenzied } from './speech.js?v=49f6089';
+import { hereWith, hears, sayable, fresh, once } from './withher.js?v=49f6089';
 
 const EPS = 1e-9;
 const X = () => TUNE.funny;
@@ -25,7 +25,7 @@ export const EMOJI = [
   ['😂', ['tow:stumble', 'her:dizzy', 'loose:bump', 'habit:zoomies', 'chaos:pool', 'flock:hit']],
   ['💢', ['bins:tipped', 'pot:dig', 'fridge:sausages', 'grubby:couch', 'burst', 'wrecked', 'wreck:', 'pwreck:', 'box:shred', 'tub:raid',
     'picnic:raid', 'game:wrecked', 'loose:bite']],
-  ['😍', ['sit:yes', 'trick:show', 'chair:cuddle', 'nap:cuddle', 'hug:join', 'moment:lapCall']],
+  ['😍', ['sit:yes', 'trick:show', 'chair:cuddle', 'nap:cuddle', 'hug:join', 'moment:lapCall', 'lap:up']],
   ['😮', ['discover:carry', 'secret:found', 'scent:found', 'parkfind:found', 'sniff:find', 'find:', 'garden:found']],
   ['💦', ['hose:yip', 'hose:lunge']],
   ['🙄', ['recall:look', 'sit:no']],
@@ -73,6 +73,7 @@ export function say(game, p, text) {
   return game.talk;
 }
 function start(game, F, kind, lines) {
+  for (const l of lines) once(game, l[1]);
   F.seq = { kind, lines, i: 0, t: 0, line: say(game, lines[0][0], lines[0][1]) };
 }
 function play(game, F, dt) {
@@ -90,7 +91,8 @@ function owners(game) {
   if (h && h.p && h.phase === 'up' && !h.trip && !h.swim && up(h.p) && !(game.chat && game.chat.phase)) out.push(h.p);
   return out;
 }
-const pick = (game, salt, n, k) => (Math.min(n - 1, Math.floor(dateRand(game.date, salt)() * n)) + k) % n;
+const pick = (game, salt, n, k) => (Math.min(n - 1, Math.floor(dateRand(game.date, salt + (game.mornings ? ':' + game.mornings : ''))() * n)) + k) % n;
+function next(game, n, k, text, fits = () => true) { for (let j = 0; j < n; j++) { const i = (k + j) % n; if (fits(i) && fresh(game, text(i))) return i; } return -1; }
 
 function dogVoice(game, F) {
   const D = X().dogVoice, d = game.dog, h = hours(game);
@@ -101,7 +103,7 @@ function dogVoice(game, F) {
   const fits = i => (i !== 0 || h < D.morningTo) && (i !== 2 || h >= D.lazyFrom) && (i !== 3 || F.t - F.messAt <= D.messFor + EPS);
   for (let j = 0; j < n; j++) {
     const i = (q + j) % n;
-    if (!fits(i)) continue;
+    if (!fits(i) || !fresh(game, list[i])) continue;
     F.dogN += j + 1; F.dogAt = h;
     start(game, F, 'dogVoice', [[p, list[i]]]);
     return true;
@@ -117,8 +119,9 @@ function strangers(game, F) {
     && !scripted(game, q) && apart(q, d) <= near + EPS && seen(game, q, d) && sayable(game, FUNNY.strangers[0], q));
   if (!p) return aloneWith(game, F);
   F.strangers.add(p.id || p);
-  const list = FUNNY.strangers;
-  start(game, F, 'stranger', [[p, list[pick(game, 'funny:stranger', list.length, F.strangers.size - 1)]]]);
+  const list = FUNNY.strangers, i = next(game, list.length, pick(game, 'funny:stranger', list.length, F.strangers.size - 1), j => list[j]);
+  if (i < 0) return false;
+  start(game, F, 'stranger', [[p, list[i]]]);
   return true;
 }
 
@@ -160,7 +163,8 @@ function fence(game, F) {
   const all = [game.owner]; if (game.helper && game.helper.phase === 'up') all.push(game.helper.p);
   const o = all.filter(p => up(p) && apart(p, nb) <= C.near + EPS).sort((a, b) => apart(a, nb) - apart(b, nb))[0];
   if (!o) return false;
-  const list = FUNNY.fence, i = pick(game, 'funny:fence', list.length, F.fenceN);
+  const list = FUNNY.fence, i = next(game, list.length, pick(game, 'funny:fence', list.length, F.fenceN), j => list[j][0]);
+  if (i < 0) return false;
   F.fenceN++; F.fenceAt = now;
   const lines = [[nb, list[i][0]]];
   if (list[i][1]) lines.push([o, list[i][1]]);
@@ -176,9 +180,8 @@ function dogs(game, F) {
   F.dogs.add(dog.id);
   const list = FUNNY.dogs, n = list.length, k = pick(game, 'funny:dogs:' + dog.id, n, 0);
   const fits = i => (i !== 1 || ballIn(game)) && (i !== 2 || dog.level === 'calm');
-  let i = k;
-  for (let j = 0; j < n && !fits(i); j++) i = (k + j + 1) % n;
-  if (!fits(i)) i = 0;
+  const i = next(game, n, k, j => list[j][0], fits);
+  if (i < 0) return false;
   start(game, F, 'dogs', list[i].map((text, m) => [DOG_WHO[i][m] === 'her' ? d : dog, text]));
   return true;
 }

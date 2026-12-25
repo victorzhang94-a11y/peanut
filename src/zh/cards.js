@@ -10,6 +10,12 @@ export const START = {
   newDay: '新的一天',
   lockedLine: '先当一次Victor或Emily，再来当Peanut。',
   lockedPlay: '先当她的主人',
+  song: {
+    hint: '开声音玩更有趣',
+    on: '打开声音', off: '关闭声音',
+    lines: { day: 'Peanut的一天，从早到晚', song: 'Peanut的一天，就唱这首歌', shoe: '慢慢醒来，系好鞋带', plan: '没有计划，也没新鲜事',
+      clouds: '看看云，盯着墙发呆', milk: '牛奶洒了，电话又响了' },
+  },
 };
 
 export const PAUSE = { title: '已暂停', carryOn: '继续', howTo: '玩法', menu: '主菜单', leaveQ: '离开这一天？进度不会保存。', leave: '离开', stay: '留下' };

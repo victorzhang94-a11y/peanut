@@ -1,12 +1,12 @@
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { note, youThink } from './ownerday.js?v=e8f617c';
-import { showHit } from './payoffs.js?v=e8f617c';
-import { firstGo } from './firsts.js?v=e8f617c';
-import { FIND } from './rewardwords.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { openCell } from './route.js?v=e8f617c';
-import { inRect } from './geom.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { note, youThink } from './ownerday.js?v=49f6089';
+import { showHit } from './payoffs.js?v=49f6089';
+import { firstGo } from './firsts.js?v=49f6089';
+import { FIND } from './rewardwords.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { openCell } from './route.js?v=49f6089';
+import { inRect } from './geom.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 export const FIND_KINDS = ['ball', 'frisbee', 'squeaky'];
 const TRIES = 8;

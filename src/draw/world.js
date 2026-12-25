@@ -1,36 +1,36 @@
-import { addDiscoveries, discoveriesOf } from './discoveries.js?v=e8f617c';
-import { addToys, toysOf } from './toys.js?v=e8f617c';
+import { addDiscoveries, discoveriesOf } from './discoveries.js?v=49f6089';
+import { addToys, toysOf } from './toys.js?v=49f6089';
 import * as THREE from 'three';
-import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js?v=e8f617c';
-import { ease } from '../ease.js?v=e8f617c';
-import { Batch, box, rectBox, openBox, post, blob, flat } from './batch.js?v=e8f617c';
-import { makeFader, fadingMeshes } from './fade.js?v=e8f617c';
-import { drawDoors, syncDoors, frameFaders, WALL_H } from './doormesh.js?v=e8f617c';
-import { wallRooms, roomSet } from '../wallrooms.js?v=e8f617c';
-import { drawDoorways } from './doorways.js?v=e8f617c';
-import { drawStreet, streetGround } from './street.js?v=e8f617c';
-import { addStreetBins, streetBinsOf } from './streetbins.js?v=e8f617c';
-import { ourOutside, neighbourGround, slatsOf } from './neighbours.js?v=e8f617c';
-import { shrubsOf } from './park.js?v=e8f617c';
-import { drawHaze } from './haze.js?v=e8f617c';
-import { makeHomeBackdrop, HOME_HAZE } from './homebackdrop.js?v=e8f617c';
-import { hisRoof } from './hisroof.js?v=e8f617c';
-import { addLoot, lootOf } from './homeloot.js?v=e8f617c';
-import { drawAreas } from './areas.js?v=e8f617c';
-import { leadRun, skipRun } from './blocks.js?v=e8f617c';
-import { drawThing, UP, FRIDGE_FRONT } from './furniture.js?v=e8f617c';
-import { floorMeshes, skirting, windows, gapCaps } from './surfaces.js?v=e8f617c';
-import { drawDecor, DINING_CHAIRS } from './decor.js?v=e8f617c';
-import { contactMap, contactShade } from './contact.js?v=e8f617c';
-import { grainOf, grained } from './grain.js?v=e8f617c';
-import { lawned, groundMeshes, groundDetail } from './ground.js?v=e8f617c';
-import { drawYard } from './yard.js?v=e8f617c';
-import { drawJobs, washOut } from './jobs.js?v=e8f617c';
-import { bowlFill } from '../jobs.js?v=e8f617c';
-import { foodPlace, foodFill } from '../feeding.js?v=e8f617c';
-import { PAL } from './palette.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { binPose, placeOf } from '../daily.js?v=e8f617c';
+import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js?v=49f6089';
+import { ease } from '../ease.js?v=49f6089';
+import { Batch, box, rectBox, openBox, post, blob, flat } from './batch.js?v=49f6089';
+import { makeFader, fadingMeshes } from './fade.js?v=49f6089';
+import { drawDoors, syncDoors, frameFaders, WALL_H } from './doormesh.js?v=49f6089';
+import { wallRooms, roomSet } from '../wallrooms.js?v=49f6089';
+import { drawDoorways } from './doorways.js?v=49f6089';
+import { drawStreet, streetGround } from './street.js?v=49f6089';
+import { addStreetBins, streetBinsOf } from './streetbins.js?v=49f6089';
+import { ourOutside, neighbourGround, slatsOf } from './neighbours.js?v=49f6089';
+import { shrubsOf } from './park.js?v=49f6089';
+import { drawHaze } from './haze.js?v=49f6089';
+import { makeHomeBackdrop, HOME_HAZE } from './homebackdrop.js?v=49f6089';
+import { hisRoof } from './hisroof.js?v=49f6089';
+import { addLoot, lootOf } from './homeloot.js?v=49f6089';
+import { drawAreas } from './areas.js?v=49f6089';
+import { leadRun, skipRun } from './blocks.js?v=49f6089';
+import { drawThing, UP, FRIDGE_FRONT } from './furniture.js?v=49f6089';
+import { floorMeshes, skirting, windows, gapCaps } from './surfaces.js?v=49f6089';
+import { drawDecor, DINING_CHAIRS } from './decor.js?v=49f6089';
+import { contactMap, contactShade } from './contact.js?v=49f6089';
+import { grainOf, grained } from './grain.js?v=49f6089';
+import { lawned, groundMeshes, groundDetail } from './ground.js?v=49f6089';
+import { drawYard } from './yard.js?v=49f6089';
+import { drawJobs, washOut } from './jobs.js?v=49f6089';
+import { bowlFill } from '../jobs.js?v=49f6089';
+import { foodPlace, foodFill } from '../feeding.js?v=49f6089';
+import { PAL } from './palette.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
+import { binPose, placeOf } from '../daily.js?v=49f6089';
 
 export { syncDoors };
 
@@ -135,6 +135,7 @@ export function drawWorld(scene, data, opts = {}) {
   grained(stuff.material);
   view.discoveries = discoveriesOf(stuff, discParts);
   view.toys = toysOf(stuff, toyParts);
+  view.frontPanes = b.front || [];
   view.xmas = b.xmas || null;
   view.loot = lootParts && lootOf(stuff, lootParts);
   view.homeBowl = { mesh: stuff, from: bowlFrom, to: b.stuff.count };
@@ -239,6 +240,7 @@ export function wallFader(view, x, z) {
 function roofs(b, data, view, fader) {
   const faders = data.roof.map(([x, z, w, d], i) => {
     const r = [x, z, x + w, z + d], { top, colour } = ROOFS[i % ROOFS.length], f = fader([r]);
+    f.roof = true;
     view.roofMeshes.push(f);
     b.roof.add(box(r[0] + RIM, top - 0.14, r[1] + RIM, r[2] - RIM, top, r[3] - RIM), MEMBRANE, f);
     const y1 = top + PARAPET;
@@ -258,6 +260,7 @@ function roofs(b, data, view, fader) {
   const gi = alf ? data.roof.findIndex(([x, z, w, d]) => x <= alf[0] + 0.01 && z <= alf[1] + 0.01 && x + w >= alf[2] - 0.01 && z + d >= alf[3] - 0.01) : -1;
   if (gi >= 0) {
     const gr = data.roof[gi], [x, , w] = gr, back = gr[1] + gr[3], f = faders[gi];
+    f.over = alf;
     for (const px of [x + 0.06, x + w / 2, x + w - 0.06]) b.stuff.add(box(px - 0.06, 0, back - 0.12, px + 0.06, WALL_H, back), WALL);
     const y = WALL_H - 0.02;
     b.roof.add(box(alf[0] + HAIR, y, alf[1] + HAIR, alf[2] - HAIR, WALL_H - HAIR, alf[3] - HAIR), PAL.ceilingTimber, f);
@@ -805,7 +808,7 @@ function badgeTexture(icon) {
   const b = document.createElement('canvas'), q = b.getContext('2d');
   b.width = b.height = 128;
   if (q && q.arc) {
-    q.beginPath(); q.arc(64, 64, 56, 0, 7); q.fillStyle = '#6b4022'; q.fill(); q.lineWidth = 9; q.strokeStyle = '#e39a34'; q.stroke();
+    q.beginPath(); q.arc(64, 64, 56, 0, 7); q.fillStyle = TUNE.jarGlow.badge.disc; q.fill(); q.lineWidth = 9; q.strokeStyle = TUNE.jarGlow.badge.rim; q.stroke();
     q.font = '64px system-ui, "Apple Color Emoji", "Noto Color Emoji", sans-serif'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(icon, 64, 69);
   }
   const badge = new THREE.CanvasTexture(b);
@@ -813,12 +816,16 @@ function badgeTexture(icon) {
   return badge;
 }
 
-export function syncLeadBadge(view, game, pointed = false, busy = false) {
+export function syncLeadBadge(view, game, pointed = false, busy = false, hers = null) {
   const u = view.leadMark && view.leadMark.userData;
   if (!u || !u.badge) return false;
-  const on = !!game.parkChaosOn && !game.asPeanut && game.leadAt === 'hook' && !!game.day && !game.day.ended && (game.day.walks === 0 || pointed) && !busy && !view.leaning, B = TUNE.jarGlow.badge;
-  u.badge.visible = on; u.ring.visible = !on && !view.leaning;
-  if (on) u.badge.position.y = TUNE.leadHook.badgeY + B.bob * Math.sin((view.jarGlow ? view.jarGlow.t : 0) / TUNE.jarGlow.period * 2 * Math.PI);
+  const P = game.asPeanut, dog = !!game.parkChaosOn && !!P && !!P.chaos && !!P.chaos.lead, B = TUNE.jarGlow.badge, floor = dog && !!hers && hers.floor;
+  const on = (dog ? !!hers : !!game.parkChaosOn && !P && game.leadAt === 'hook' && !!game.day && !game.day.ended && (game.day.walks === 0 || pointed)) && !busy && !view.leaning;
+  u.badge.visible = on; u.ring.visible = !on && !dog && !view.leaning;
+  const to = floor ? view.group : view.leadMark;
+  if (u.badge.parent !== to) { to.add(u.badge); u.badge.position.set(0, 0, 0); }
+  if (floor) { u.badge.position.x = hers.x; u.badge.position.z = hers.z; }
+  if (on) u.badge.position.y = (floor ? B.lift : TUNE.leadHook.badgeY) + B.bob * Math.sin((view.jarGlow ? view.jarGlow.t : 0) / TUNE.jarGlow.period * 2 * Math.PI);
   return on;
 }
 export function syncJarGlow(view, game, dt) {

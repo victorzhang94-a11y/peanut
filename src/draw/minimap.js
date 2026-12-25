@@ -1,9 +1,9 @@
-import { sceneryLayout, PATH_W, LOOP_W } from '../scenery.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { doorways, exitSpot, placeAt } from '../doorways.js?v=e8f617c';
-import { labelLen } from '../lang.js?v=e8f617c';
-import { areaAt } from '../areas.js?v=e8f617c';
-import WORLD, { MAPNAMES, MAPNAME_AT } from '../worlddata.js?v=e8f617c';
+import { sceneryLayout, PATH_W, LOOP_W } from '../scenery.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
+import { doorways, exitSpot, placeAt } from '../doorways.js?v=49f6089';
+import { labelLen } from '../lang.js?v=49f6089';
+import { areaAt } from '../areas.js?v=49f6089';
+import WORLD, { MAPNAMES, MAPNAME_AT } from '../worlddata.js?v=49f6089';
 
 const GD = TUNE.asPeanut.goalDot;
 const M = TUNE.map;

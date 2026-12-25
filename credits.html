@@ -45,9 +45,9 @@ Thank you.</p>
 // (Language Switch) In Chinese (?lang=zh, else the language kept on this phone: lang.js pickLang, as the game's page) the
 // page's own words are zh/credits.js CREDITS: each [data-w] element's text swapped, its links ([data-k]) kept where its
 // {placeholder} is. The rows themselves (who made each recording, its licence, its file) are the credits' data, as they are.
-import { RECORDINGS, LICENCES } from './src/recordings.js?v=e8f617c';
-import { pickLang } from './src/lang.js?v=e8f617c';
-import { CREDITS } from './src/zh/credits.js?v=e8f617c';
+import { RECORDINGS, LICENCES } from './src/recordings.js?v=49f6089';
+import { pickLang } from './src/lang.js?v=49f6089';
+import { CREDITS } from './src/zh/credits.js?v=49f6089';
 let store = null;
 try { store = localStorage; } catch { /* no storage: nothing kept */ }
 const params = new URLSearchParams(location.search), zh = pickLang(params, store) === 'zh';

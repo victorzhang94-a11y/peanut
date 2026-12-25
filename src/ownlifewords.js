@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/ownlife.js?v=e8f617c';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/ownlife.js?v=49f6089';
 
 export const PAIRS_EN = {
   chain: [['Did you hear that?', 'Peanut, probably.'], ['Something just fell over.', 'Something always just fell over.'], ['Was that her?', "It's always her."]],

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { smooth, springTo } from './smooth.js?v=e8f617c';
-import { ease } from '../ease.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
+import { smooth, springTo } from './smooth.js?v=49f6089';
+import { ease } from '../ease.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
 
 const REST = [-0.27, 0.74, 0.12], HOLD = [-0.08, 1.0, 0.42], BACK = [0.34, 1.02, -0.1], ROUND = [0.46, 0.98, 0.42], FOLLOW = [-0.4, 1.16, 0.62];
 const READY = [-0.3, 1.12, 0.46], GIVE = [-0.1, 1.32, 0.42];

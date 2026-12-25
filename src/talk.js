@@ -1,18 +1,18 @@
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { sayText } from './texts.js?v=e8f617c';
-import { YARD } from './jobs.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { los } from './geom.js?v=e8f617c';
-import { surgedAt } from './bikesurge.js?v=e8f617c';
-import { startVisit } from './visitor.js?v=e8f617c';
-import { go } from './peanut/core.js?v=e8f617c';
-import { NEXT } from './ownerwords.js?v=e8f617c';
-import { GREET } from './parkwords.js?v=e8f617c';
-import { MESSAGES, msgKey } from './game.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { overlay } from './lang.js?v=e8f617c';
-import { sayable, words } from './withher.js?v=e8f617c';
-import * as ZH from './zh/talk.js?v=e8f617c';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { sayText } from './texts.js?v=49f6089';
+import { YARD } from './jobs.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { los } from './geom.js?v=49f6089';
+import { surgedAt } from './bikesurge.js?v=49f6089';
+import { startVisit } from './visitor.js?v=49f6089';
+import { go } from './peanut/core.js?v=49f6089';
+import { NEXT } from './ownerwords.js?v=49f6089';
+import { GREET } from './parkwords.js?v=49f6089';
+import { MESSAGES, msgKey } from './game.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { overlay } from './lang.js?v=49f6089';
+import { sayable, words, fresh, once } from './withher.js?v=49f6089';
+import * as ZH from './zh/talk.js?v=49f6089';
 
 const EPS = 1e-6;
 
@@ -100,6 +100,7 @@ function meeting(game, T, role) {
 
 function fits(game, role, p, i) {
   const d = game.dog;
+  if (role !== 'kid' && !fresh(game, textOf(role, i))) return false;
   if (!up(p) || !sayable(game, textOf(role, i), p, role === 'kids' ? TUNE.talk.see : undefined)) return false;
   if (role === 'visitor') {
     const g = dist(d, p);
@@ -126,6 +127,7 @@ const dogOf = (game, p) => p === game.dog || game.parkDogs.includes(p) || p === 
 const may = (game, role) => (role === 'visitor' && game.visit && game.visit.kind !== 'guest' ? STRANGER : ALL[role]);
 
 function say(game, T, role, p, i) {
+  once(game, textOf(role, i));
   game.talk = { who: p.id, role, text: textOf(role, i), t: TUNE.talk.for, p };
   game.events.push('talk:' + role);
   T.met[role] = T.meet[role]; T.n[role]++; T.last[role] = i;

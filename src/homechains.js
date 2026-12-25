@@ -1,5 +1,5 @@
-import { los } from './geom.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { los } from './geom.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 export const KINDS = ['bin', 'window', 'tp', 'shoe'];
 const PRIZE = { bin: ['bench:jump'], window: ['bench:jump', 'hop:couch', 'wreck:couch', 'called:desk'], tp: ['box:drag'], shoe: ['tub:raid'] };

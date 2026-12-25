@@ -1,6 +1,6 @@
-import { slide, glide } from './geom.js?v=e8f617c';
-import { easeAngle } from './ease.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { slide, glide } from './geom.js?v=49f6089';
+import { easeAngle } from './ease.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 const GET_UP_PUSH = 0.6;
 const HEALTH = 100;

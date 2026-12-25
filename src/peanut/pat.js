@@ -1,6 +1,6 @@
-import { easeAngle } from '../ease.js?v=e8f617c';
-import { LOOK, walkClear, herRects } from '../route.js?v=e8f617c';
-import { ACCEL, STOP, ARRIVE, go, next, move, toward, tune, wrap } from './core.js?v=e8f617c';
+import { easeAngle } from '../ease.js?v=49f6089';
+import { LOOK, walkClear, herRects } from '../route.js?v=49f6089';
+import { ACCEL, STOP, ARRIVE, go, next, move, toward, tune, wrap } from './core.js?v=49f6089';
 
 const FRENZY = new Set(['growl', 'frenzy']);
 const BUSY = new Set(['come', 'munch', 'bolt', 'hi', 'lunge', 'jump', 'hello', 'squat', 'roll', 'wait', 'breakfast', 'puzzle', 'hide']);

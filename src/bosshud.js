@@ -1,8 +1,8 @@
-import { BOSS } from './bosswords.js?v=e8f617c';
-import { bossOn, skipShows } from './boss.js?v=e8f617c';
-import { needOf, inReach } from './bossfight.js?v=e8f617c';
-import { aim, open } from './bossgoons.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { BOSS } from './bosswords.js?v=49f6089';
+import { bossOn, skipShows } from './boss.js?v=49f6089';
+import { needOf, inReach } from './bossfight.js?v=49f6089';
+import { aim, open } from './bossgoons.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 const HEART = '<svg viewBox="0 0 22 20"><path d="M11 18.6C4.6 14 1.2 10.7 1.2 6.6 1.2 3.6 3.5 1.4 6.3 1.4c1.9 0 3.7 1 4.7 2.7 1-1.7 2.8-2.7 4.7-2.7 2.8 0 5.1 2.2 5.1 5.2 0 4.1-3.4 7.4-9.8 12z"/></svg>';
 const ICONS = ['🩴', '🩴', '📱', '📱', '🪢'];
@@ -10,7 +10,7 @@ const STYLE = `
 .hud > .boss { display: none; }
 .hud.bossing > *:not(.boss):not(.hud-pause):not(.hud-fade) { visibility: hidden !important; pointer-events: none !important; transition: none !important; }
 .hud.bossing > *:not(.boss):not(.hud-pause) * { visibility: hidden !important; pointer-events: none !important; }
-.hud.bossing > .hud-pause { opacity: 0.45; right: calc(12px + env(safe-area-inset-right)); top: calc(52px + env(safe-area-inset-top)); }
+.hud.bossing > .hud-pause { opacity: 0.85; background-color: rgba(18, 22, 26, 0.62); right: calc(12px + env(safe-area-inset-right)); top: calc(52px + env(safe-area-inset-top)); }
 .hud.bossing > .boss { display: block; position: absolute; inset: 0; pointer-events: none; color: #fff; font: 700 14px/1.2 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
 .boss .bars { position: absolute; left: calc(12px + env(safe-area-inset-left)); right: calc(12px + env(safe-area-inset-right)); top: calc(10px + env(safe-area-inset-top)); display: flex; justify-content: space-between; align-items: center;
   opacity: 0; transform: translateY(-14px); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.2, 1.3, 0.4, 1); }
@@ -19,13 +19,13 @@ const STYLE = `
 .boss .things { font-size: 21px; line-height: 1; letter-spacing: 3px; white-space: nowrap; }
 .boss .things span { display: inline-block; transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s cubic-bezier(0.2, 1.8, 0.4, 1); }
 .boss .things .loose { transform: rotate(24deg) scale(1.12); }
-.boss .things .gone { opacity: 0.2; filter: grayscale(1); transform: scale(0.8); }
+.boss .things .gone { opacity: 0.45; filter: grayscale(1); transform: scale(0.8); }
 .boss .things span { position: relative; }
 .boss .things i { position: absolute; left: -6px; right: -6px; bottom: -9px; font-style: normal; font-size: 0; letter-spacing: 0; text-align: center; white-space: nowrap; }
 .boss .things i b { display: inline-block; width: 6px; height: 6px; margin: 0 1.5px; border-radius: 50%; background: #ffd24a; box-shadow: 0 0 0 1px rgba(60, 40, 0, 0.55); }
 .boss .things.pop { animation: boss-pop 0.26s ease-out; }
 @keyframes boss-pop { 0% { transform: none; } 35% { transform: scale(1.16) rotate(-3deg); } 100% { transform: none; } }
-.boss .pill.things { padding-bottom: 13px; }
+.boss .pill.things { padding-bottom: 13px; background: rgba(246, 238, 218, 0.8); border-color: rgba(255, 255, 255, 0.7); }
 .boss .me { display: flex; align-items: center; gap: 7px; font-size: 13px; }
 .boss .me .hearts { display: flex; gap: 5px; }
 .boss .me svg { display: block; width: 22px; height: 20px; overflow: visible; fill: #ff4d5e; stroke: rgba(255, 255, 255, 0.9); stroke-width: 1.4; }

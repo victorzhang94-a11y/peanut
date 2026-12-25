@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { ease } from '../ease.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
+import { ease } from '../ease.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
 
 const R = 3.5, STRETCH = 1.5;
 const SHADE = 0.35;

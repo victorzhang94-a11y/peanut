@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { makePerson, posePerson } from './person.js?v=e8f617c';
-import { makeDog, poseDog, dressDog } from './dog.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
+import { makePerson, posePerson } from './person.js?v=49f6089';
+import { makeDog, poseDog, dressDog } from './dog.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
 
 export function drawPortraits(renderer, size) {
   const F = TUNE.title.face, px = Math.round(size * Math.max(F.density, renderer.getPixelRatio()));

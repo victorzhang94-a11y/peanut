@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/workwords.js?v=e8f617c';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/workwords.js?v=49f6089';
 
 export const ACTS = ['type', 'facepalm', 'headdesk', 'stare', 'leanback', 'holdup'];
 export const DESK_ACTS = ['headdesk', 'holdup'];

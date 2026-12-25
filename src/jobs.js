@@ -1,21 +1,21 @@
-import { inRect } from './geom.js?v=e8f617c';
-import { easeAngle } from './ease.js?v=e8f617c';
-import { advanceClock, clockHours, clockRunning, MOMENTS } from './day.js?v=e8f617c';
-import { CONTEXT } from './context.js?v=e8f617c';
-import { KINDS, BOWL_FIRST, STEPS, HANDS_FIRST } from './jobwords.js?v=e8f617c';
-import { thingsOf, tally as thingsTally, ahead, mealHere } from './things.js?v=e8f617c';
-import { sceneryLayout } from './scenery.js?v=e8f617c';
-import { react } from './peanut.js?v=e8f617c';
-import { go } from './peanut/core.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { bondK } from './bond.js?v=e8f617c';
-import { fillBowl } from './peanut/wants.js?v=e8f617c';
-import { atHome } from './peanut/player.js?v=e8f617c';
-import { openCell } from './route.js?v=e8f617c';
-import { locked } from './checkpoint.js?v=e8f617c';
-import { lunchBusy } from './cook.js?v=e8f617c';
-import { clearFlood } from './sink.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { inRect } from './geom.js?v=49f6089';
+import { easeAngle } from './ease.js?v=49f6089';
+import { advanceClock, clockHours, clockRunning, MOMENTS } from './day.js?v=49f6089';
+import { CONTEXT } from './context.js?v=49f6089';
+import { KINDS, BOWL_FIRST, STEPS, HANDS_FIRST } from './jobwords.js?v=49f6089';
+import { thingsOf, tally as thingsTally, ahead, mealHere } from './things.js?v=49f6089';
+import { sceneryLayout } from './scenery.js?v=49f6089';
+import { react } from './peanut.js?v=49f6089';
+import { go } from './peanut/core.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { bondK } from './bond.js?v=49f6089';
+import { fillBowl } from './peanut/wants.js?v=49f6089';
+import { atHome } from './peanut/player.js?v=49f6089';
+import { openCell } from './route.js?v=49f6089';
+import { locked } from './checkpoint.js?v=49f6089';
+import { lunchBusy } from './cook.js?v=49f6089';
+import { clearFlood } from './sink.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 export { KINDS };
 
@@ -404,12 +404,14 @@ function binnedPoos(game) {
   list.length = 0;
   tally(game);
 }
+const NONE = { done: 0, offered: 0 };
 function tally(game) {
   const J = game.jobs, s = game.day && game.day.stats;
   if (!s) return;
   let done = 0;
   for (const j of J.list) if (j.state === 'done') done++;
-  s.jobs = { done, offered: J.list.length };
+  const was = J.before || NONE;
+  s.jobs = { done: done + was.done, offered: J.list.length + was.offered };
 }
 
 function mud(game) {

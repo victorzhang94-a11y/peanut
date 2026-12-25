@@ -1,14 +1,14 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { FAR, lapAt } from './farstreet.js?v=e8f617c';
-import { FAR_WORDS } from './farwords.js?v=e8f617c';
-import { alone, sayable } from './withher.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { easeAngle } from './ease.js?v=e8f617c';
-import { said } from './quiet.js?v=e8f617c';
-import { inRect } from './geom.js?v=e8f617c';
-import { createFarCar, stepFarCar } from './farcar.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { FAR, lapAt } from './farstreet.js?v=49f6089';
+import { FAR_WORDS } from './farwords.js?v=49f6089';
+import { alone, sayable, once, fresh } from './withher.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { easeAngle } from './ease.js?v=49f6089';
+import { said } from './quiet.js?v=49f6089';
+import { inRect } from './geom.js?v=49f6089';
+import { createFarCar, stepFarCar } from './farcar.js?v=49f6089';
 
 const EPS = 1e-9, T = () => TUNE.farStreet, P = () => TUNE.farStreet.people;
 const inHours = (h, r) => h >= r[0] - EPS && h < r[1] - EPS;
@@ -46,7 +46,10 @@ function nearest(game, p) {
 function say(game, F, p, key, i = null, from = P().say) {
   if (!game.chatter || said(game) || game.asking || game.fading || !game.cast.includes(p) || F.quietT > 0) return false;
   if (F.t - (F.last.get(p) ?? -Infinity) < P().again && i === null || nearest(game, p).d > from) return false;
-  const list = FAR_WORDS[key], n = F.n[key] || 0, k = i ?? (Math.floor(dateRand(game.date, 'far:' + key)() * list.length) + n) % list.length;
+  const list = FAR_WORDS[key], n = F.n[key] || 0, from0 = i ?? (Math.floor(dateRand(game.date, 'far:' + key)() * list.length) + n) % list.length;
+  let k = from0;
+  if (i === null) for (let j = 0; j < list.length && !fresh(game, list[k]); j++) k = (from0 + j + 1) % list.length;
+  if (!once(game, list[k])) return false;
   F.n[key] = n + 1; F.last.set(p, F.t); F.quietT = P().rest;
   game.talk = { who: p.id, role: 'far', text: list[k], t: TUNE.talk.for, p };
   game.events.push('talk:far');

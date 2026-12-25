@@ -1,8 +1,8 @@
-import { los, inRect } from '../geom.js?v=e8f617c';
-import { DOG, plan, openCell } from '../route.js?v=e8f617c';
-import { openExits } from '../doors.js?v=e8f617c';
-import { roamAt } from '../areas.js?v=e8f617c';
-import { ACCEL, STOP, go, next, seek, move, tune, pulled } from './core.js?v=e8f617c';
+import { los, inRect } from '../geom.js?v=49f6089';
+import { DOG, plan, openCell } from '../route.js?v=49f6089';
+import { openExits } from '../doors.js?v=49f6089';
+import { roamAt } from '../areas.js?v=49f6089';
+import { ACCEL, STOP, go, next, seek, move, tune, pulled } from './core.js?v=49f6089';
 
 export const hooks = { first: null };
 

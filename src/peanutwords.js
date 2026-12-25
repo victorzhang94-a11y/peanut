@@ -1,7 +1,7 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { lang, overlay, ZH_PRONOUN } from './lang.js?v=e8f617c';
-import * as G from './zh/grammar.js?v=e8f617c';
-import * as ZH from './zh/peanutwords.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { lang, overlay, ZH_PRONOUN } from './lang.js?v=49f6089';
+import * as G from './zh/grammar.js?v=49f6089';
+import * as ZH from './zh/peanutwords.js?v=49f6089';
 
 const PRONOUN = { victor: { him: 'him', he: 'he', his: 'his' }, emily: { him: 'her', he: 'she', his: 'her' } };
 export function fillWho(line, who) {
@@ -56,7 +56,7 @@ export const STORY_EN = {
   wake: 'Woke up. Already hungry.',
   fed: 'Breakfast. Gone in seconds.',
   walk: 'Walked {him} to the park. {He} did well.',
-  end: 'Bed. Good day.',
+  end: 'Bed. Good day.', endUp: 'Still up. Even better day.',
 };
 export const STORY = overlay(STORY_EN, ZH.STORY);
 export const LOST_NAMES_EN = { keys: 'keys', sunglasses: 'sunglasses' };
@@ -187,7 +187,8 @@ export const SAY_EN = { wait: 'Wait…', ok: 'OK!', feeder: 'Wait… nearly…',
   enough: "That's enough walks today!",
   react: { take: '...Wait. What was that?', hands: 'PEANUT!', groan: 'Ugh. Peanut.' },
   air: 'Whoa! Slippery!',
-  goodSit: 'Good girl!' };
+  goodSit: 'Good girl!',
+  notLap: 'Not now, Peanut.' };
 export const SAY = overlay(SAY_EN, ZH.SAY);
 const ERRANDS = { computer: 'at the computer', tv: 'on the couch, TV on', front: 'out the front, hose on', coffee: 'making a coffee',
   shower: 'in the shower', washer: 'putting a wash on', treats: 'filling the treat pouch',

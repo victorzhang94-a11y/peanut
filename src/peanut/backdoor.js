@@ -1,9 +1,9 @@
-import { easeAngle } from '../ease.js?v=e8f617c';
-import { STOP, ACCEL, go, next, seek, move, tune, wrap } from './core.js?v=e8f617c';
-import { going, toiletAt } from './needs.js?v=e8f617c';
-import { clockHours } from '../day.js?v=e8f617c';
-import { cue } from '../react.js?v=e8f617c';
-import { ALFRESCO } from './morning.js?v=e8f617c';
+import { easeAngle } from '../ease.js?v=49f6089';
+import { STOP, ACCEL, go, next, seek, move, tune, wrap } from './core.js?v=49f6089';
+import { going, toiletAt, indoorsAt } from './needs.js?v=49f6089';
+import { clockHours } from '../day.js?v=49f6089';
+import { cue } from '../react.js?v=49f6089';
+import { ALFRESCO } from './morning.js?v=49f6089';
 
 const THERE = 0.3;
 const THROUGH = 0.35;
@@ -36,10 +36,13 @@ function finish(dog, ctx) {
 export function backAbout(dog, ctx) {
   if (!on(dog, ctx) || dog.back === 'done' || !ctx.day) return;
   if (dog.letIn === 'door') { dog.back = 'done'; return; }
-  if (dog.letIn !== 'crate') return;
+  if (dog.letIn !== 'crate' && dog.letIn !== 'self') return;
   if (dog.onLead || dog.loose || ctx.day.ended || clockHours(ctx.day) >= tune(ctx).backDoor.till - 1e-9 || !backDoor(ctx)) return finish(dog, ctx);
   if (dog.state !== 'roam') return;
-  if (!dog.back) { dog.back = 'in'; dog.backT = 0; }
+  if (!dog.back) {
+    dog.back = dog.letIn === 'self' && !dog.saidHi ? (indoorsAt(ctx, dog.x, dog.z) ? 'out' : 'back') : 'in';
+    dog.saidHi = true; dog.backT = 0;
+  }
   go(dog, 'backdoor', ctx);
 }
 
@@ -92,12 +95,12 @@ function sitAt(dog, ctx, dt, ev, d, sign, B) {
   move(dog, ctx, dt, [0, 0], STOP);
   dog.heading = wrap(easeAngle(dog.heading, Math.atan2(d.cx - dog.x, d.cz - dog.z), 8, dt));
   if ((dog.backCue += dt) >= B.whineEvery) { dog.backCue = 0; ev.push('whine'); }
-  if ((dog.backT += dt) >= B.waitFor - 1e-9) finish(dog, ctx);
+  if (!(ctx.owner && ctx.owner.inBed) && (dog.backT += dt) >= B.waitFor - 1e-9) finish(dog, ctx);
 }
 
 export function backWant(game) {
   const d = game.dog;
-  if (!d || !on(d, game) || d.letIn !== 'crate' || d.back === 'done') return null;
+  if (!d || !on(d, game) || (d.letIn !== 'crate' && d.letIn !== 'self') || d.back === 'done') return null;
   if (d.back === 'out' || (d.back === 'back' && !d.backAt)) return 'busy';
   return d.back === 'back' || d.back === 'coming' ? 'in' : 'out';
 }

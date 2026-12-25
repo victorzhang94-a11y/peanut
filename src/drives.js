@@ -1,7 +1,7 @@
-import { addCar } from './cars.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { neighbourLayout } from './neighbours.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { addCar } from './cars.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { neighbourLayout } from './neighbours.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 const SAMPLE = 0.05;
 const AT = 0.02;

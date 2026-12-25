@@ -1,15 +1,15 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/coach.js?v=e8f617c';
-import { busyHands } from './game.js?v=e8f617c';
-import { said } from './quiet.js?v=e8f617c';
-import { partsAhead, nextStop } from './skip.js?v=e8f617c';
-import { atDesk } from './work.js?v=e8f617c';
-import { fenceLocked } from './peanut/social.js?v=e8f617c';
-import { couldGoFor } from './peanut/frenzy.js?v=e8f617c';
-import { atHome } from './peanut/player.js?v=e8f617c';
-import { inRect } from './geom.js?v=e8f617c';
-import { hidden, nearestHide, shouting } from './parkuproar.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/coach.js?v=49f6089';
+import { busyHands } from './game.js?v=49f6089';
+import { said } from './quiet.js?v=49f6089';
+import { partsAhead, nextStop } from './skip.js?v=49f6089';
+import { atDesk } from './work.js?v=49f6089';
+import { fenceLocked } from './peanut/social.js?v=49f6089';
+import { couldGoFor } from './peanut/frenzy.js?v=49f6089';
+import { atHome } from './peanut/player.js?v=49f6089';
+import { inRect } from './geom.js?v=49f6089';
+import { hidden, nearestHide, shouting } from './parkuproar.js?v=49f6089';
 
 export const COACH_EN = {
   frenzy: "She's wound up. Tap {block} when the ring goes green.",
@@ -55,6 +55,8 @@ function endJump(c) {
   c.jump.on = false; c.jump.want = false;
   seen(c, 'jump');
 }
+
+export function toldAlready(c) { endJump(c); c.her.want.pJump = false; }
 
 const bubble = p => !!p && (p.wantTick > 0 || (!!p.want && !!p.want.urgent));
 const workUp = g => (!!g.work && (!!g.work.phone || !!g.work.now || !!g.work.play)) || atDesk(g);

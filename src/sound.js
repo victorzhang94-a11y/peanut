@@ -1,5 +1,5 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { RECORDINGS, DIR, VARY } from './recordings.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { RECORDINGS, DIR, VARY } from './recordings.js?v=49f6089';
 
 export const KEY = 'peanutsDay.muted';
 const S = TUNE.sound;
@@ -1007,6 +1007,7 @@ export function createSound({ Ctx = globalThis.AudioContext || globalThis.webkit
 
 export function unlock(snd) {
   if (!snd.Ctx) return false;
+  const again = stopped(snd);
   if (!snd.ctx) {
     let ctx;
     try { ctx = new snd.Ctx(); } catch { snd.Ctx = null; return false; }
@@ -1036,9 +1037,11 @@ export function unlock(snd) {
   if (snd.ctx.state !== 'running' && snd.ctx.state !== 'closed' && !snd.hidden) {
     try { const p = snd.ctx.resume(); if (p && p.catch) p.catch(() => {}); } catch {  }
   }
+  if (again) playMusic(snd);
   return true;
 }
 const running = snd => !!snd.ctx && snd.ctx.state === 'running';
+const stopped = snd => !!snd.music && !!snd.music.paused && !snd.muted && !snd.hidden;
 
 function startMusic(snd) {
   if (!snd.makeMusic || snd.music) return;
@@ -1058,6 +1061,7 @@ function startMusic(snd) {
     snd.musicGain = g; snd.musicLow = lp;
   } catch { return; }
   el.onerror = () => { snd.music = null; };
+  el.onpause = () => stateChanged(snd);
   snd.music = el;
   playMusic(snd);
 }
@@ -1065,7 +1069,7 @@ function playMusic(snd) {
   const el = snd.music;
   if (!el) return;
   if (snd.muted || snd.hidden) { el.pause(); return; }
-  try { const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch {  }
+  try { const p = el.play(); if (p && p.catch) p.catch(() => stateChanged(snd)); } catch {  }
 }
 
 export function setMusic(snd, k, hz = null) {
@@ -1142,7 +1146,7 @@ export function listen(snd, target = globalThis.window, doc = globalThis.documen
   if (snd.listening || !target) return;
   const kinds = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'];
   let armed = false;
-  const on = () => { if (!gate()) return; unlock(snd); if (running(snd)) disarm(); };
+  const on = () => { if (!gate()) return; unlock(snd); if (running(snd) && !stopped(snd)) disarm(); };
   const arm = () => { if (armed) return; armed = true; for (const k of kinds) target.addEventListener(k, on, true); };
   const disarm = () => { if (!armed) return; armed = false; for (const k of kinds) target.removeEventListener(k, on, true); };
   snd.arm = arm; snd.disarm = disarm;
@@ -1152,7 +1156,7 @@ export function listen(snd, target = globalThis.window, doc = globalThis.documen
 }
 function stateChanged(snd) {
   if (!snd.arm) return;
-  if (running(snd)) snd.disarm(); else snd.arm();
+  if (running(snd) && !stopped(snd)) snd.disarm(); else snd.arm();
 }
 
 function audibleBeds(snd) {

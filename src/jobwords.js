@@ -1,6 +1,6 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/jobwords.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/jobwords.js?v=49f6089';
 
 const WORDS = {
   water: ['Water', 'hold', '💧'],

@@ -1,14 +1,14 @@
 import * as THREE from 'three';
-import { makeDoors } from '../doors.js?v=e8f617c';
-import { inRect } from '../geom.js?v=e8f617c';
-import { drawWorld, syncDoors } from './world.js?v=e8f617c';
-import { cratePose } from '../crate.js?v=e8f617c';
-import { updateFade, drawnOpacity, GHOST, SEE } from './fade.js?v=e8f617c';
-import { makeDog, poseDog, screenPoint } from './characters.js?v=e8f617c';
-import { createPeanut } from '../peanut.js?v=e8f617c';
-import { createRig, aim } from './rig.js?v=e8f617c';
-import { stickToWorld } from '../cammath.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
+import { makeDoors } from '../doors.js?v=49f6089';
+import { inRect } from '../geom.js?v=49f6089';
+import { drawWorld, syncDoors } from './world.js?v=49f6089';
+import { cratePose } from '../crate.js?v=49f6089';
+import { updateFade, drawnOpacity, GHOST, SEE } from './fade.js?v=49f6089';
+import { makeDog, poseDog, screenPoint } from './characters.js?v=49f6089';
+import { createPeanut } from '../peanut.js?v=49f6089';
+import { createRig, aim } from './rig.js?v=49f6089';
+import { stickToWorld } from '../cammath.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
 
 const finite = (...v) => v.every(Number.isFinite);
 

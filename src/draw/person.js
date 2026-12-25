@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import { ease, easeAngle } from '../ease.js?v=e8f617c';
-import { part, shape, hem, roundBox, joint, seal, sealOne, drawnBy, place, newFollow, strideSwing, strideAt, JUMP, withLiteRounds } from './parts.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { outfitsOf } from '../outfits.js?v=e8f617c';
-import { feelPose } from './feelings.js?v=e8f617c';
-import { ballPose } from './ballplay.js?v=e8f617c';
-import { inOut, settle, placeBody, turnBody, leanIn, legSwing, stance, swingTo, jumped, springTo, unblend, crossfade, cueKey } from './smooth.js?v=e8f617c';
+import { ease, easeAngle } from '../ease.js?v=49f6089';
+import { part, shape, hem, roundBox, joint, seal, sealOne, drawnBy, place, newFollow, strideSwing, strideAt, JUMP, withLiteRounds } from './parts.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
+import { outfitsOf } from '../outfits.js?v=49f6089';
+import { feelPose } from './feelings.js?v=49f6089';
+import { ballPose } from './ballplay.js?v=49f6089';
+import { inOut, settle, placeBody, turnBody, leanIn, legSwing, stance, swingTo, jumped, springTo, unblend, crossfade, cueKey } from './smooth.js?v=49f6089';
 
 const SKIN_ = '#d9ae87', SHOE_ = '#ecebe6';
 const LOOKS = {

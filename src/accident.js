@@ -1,12 +1,12 @@
-import { spotOf, landed } from './poo.js?v=e8f617c';
-import { sees, crime, startAccident } from './ownerbrain.js?v=e8f617c';
-import { goNow } from './peanutmode.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { go } from './peanut/core.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { los } from './geom.js?v=e8f617c';
-import { onToilet } from './helper.js?v=e8f617c';
-import { SAY } from './peanutwords.js?v=e8f617c';
+import { spotOf, landed } from './poo.js?v=49f6089';
+import { sees, crime, startAccident } from './ownerbrain.js?v=49f6089';
+import { goNow } from './peanutmode.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { go } from './peanut/core.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { los } from './geom.js?v=49f6089';
+import { onToilet } from './helper.js?v=49f6089';
+import { SAY } from './peanutwords.js?v=49f6089';
 
 const OUT_ALONG = 0.6;
 const WIPE_AT = 0.4;

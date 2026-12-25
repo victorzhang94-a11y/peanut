@@ -1,12 +1,12 @@
-import { rate } from './rating.js?v=e8f617c';
-import { callsLine } from './calls.js?v=e8f617c';
-import { skippedLine } from './skip.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { lang, overlay } from './lang.js?v=e8f617c';
-import * as G from './zh/grammar.js?v=e8f617c';
-import * as ZH from './zh/endcard.js?v=e8f617c';
-import { addShare, canShare } from './share.js?v=e8f617c';
-import { shareCard } from './draw/sharecard.js?v=e8f617c';
+import { rate } from './rating.js?v=49f6089';
+import { callsLine } from './calls.js?v=49f6089';
+import { skippedShort } from './skip.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { lang, overlay } from './lang.js?v=49f6089';
+import * as G from './zh/grammar.js?v=49f6089';
+import * as ZH from './zh/endcard.js?v=49f6089';
+import { addShare, canShare } from './share.js?v=49f6089';
+import { shareCard } from './draw/sharecard.js?v=49f6089';
 
 export const RATING_NAMES_EN = { happy: 'Happy', calm: 'Calm', tired: 'Tired out', home: 'House jobs' };
 const RATING_NAMES = overlay(RATING_NAMES_EN, ZH.RATINGS);
@@ -119,7 +119,7 @@ export function showEnd(root, day, { again = () => location.reload(), picture = 
   if (moments) card.append(el('div', 'work moments', moments));
   const tried = !compact && !finds && day.stats && day.stats.things > 0 ? triedLine(day.stats.tried || 0, day.stats.things) : '';
   if (tried) card.append(el('div', 'tried', tried));
-  const skipped = skippedLine(day.stats && day.stats.skipped);
+  const skipped = skippedShort(day.stats && day.stats.skipped);
   if (skipped) card.append(el('div', 'tried', skipped));
   if (finds) card.append(findsBlock(doc, finds));
   const btn = el('button', null, END.again);

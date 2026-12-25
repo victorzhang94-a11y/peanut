@@ -1,6 +1,6 @@
 
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/ownerwords.js?v=e8f617c';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/ownerwords.js?v=49f6089';
 
 const VAC_SOCK = 'Robot vacuum: I found a sock. I am keeping it.';
 const VAC_DOG = "Robot vacuum: Cleaning complete. Except the dog. I can't clean the dog.";
@@ -115,10 +115,11 @@ export const NEEDS_EN = {
   coffee: ["Coffee. Then I'll deal with Peanut.", "Coffee. Then I'll deal with her.", 'Coffee first. Peanut can wait.', 'No talking till coffee. That includes you, Peanut.'],
   meeting: ["9:30 meeting. Peanut's quiet. Too quiet."],
   meetingOut: ["Oh no, I've missed my 9:30 meeting!"],
+  meetingPushed: ['Meeting time. Shoes off, shirt on, camera on.'],
   walk: ["Walk time. Peanut's been patient. For Peanut.", "Walk her now, or she'll find her own fun. It's usually the couch."],
   lunch: ["Hungry. So is she. She's always hungry."],
   play: ["She's bored. A bored Peanut is a dangerous Peanut."],
-  call: ["Call soon. Where's the long-lasting chew?"],
+  call: ['Call soon. A chew from the treat jar would keep her quiet.'],
   dinner: ["What's for dinner? Peanut votes 'whatever's on your plate'.", "Dinner time. She's sitting by the oven like she cooked it."],
 };
 
@@ -129,6 +130,9 @@ export const QUIET_EN = ['Quiet. Too quiet. Where is she.', "I should check on h
 export const TWIST_THOUGHT_EN = { bin: 'Bins out today.', wind: 'Windy one.', hot: 'Hot one today.', grey: 'Grey and sleepy out.' };
 
 export const TWISTS_EN = { bin: 'Bin day', wind: 'Windy day', hot: 'Hot day', grey: 'Grey day' };
+
+export const CHEW_EN = { get: 'Get her a chew', got: 'That should hold her. For one call.' };
+export const PUSHED_EN = "Meeting's pushed to 10:30.";
 
 export const PARTNER_EN = {
   coffee: '{Name}: Morning, you.',
@@ -201,6 +205,12 @@ export const NAG_EN = {
   dinner: "What are we having for dinner? She's already waiting in the kitchen.",
 };
 
+export const NAG_MORE_EN = {
+  getUp: ["She's up. That means you're up.", "Your turn with Peanut. I'll be here, supporting you.", "Peanut's awake. I checked whose turn it is. Twice."],
+  backOut: ["Peanut's at the back door. Can you let her out?", 'She needs the back yard. Can you get the door for her?', "Can you open the back door? Peanut's giving it the look."],
+  backIn: ["Peanut's outside, looking in. Can you open the door for her?", "Can you let Peanut back in? She's sitting at the back door.", "She's done out there. Can you open the door for her?"],
+};
+
 export const MISSED = overlay(MISSED_EN, ZH.MISSED);
 export const MINE = overlay(MINE_EN, ZH.MINE);
 export const NEEDS = overlay(NEEDS_EN, ZH.NEEDS);
@@ -209,6 +219,8 @@ export const QUIET = overlay(QUIET_EN, ZH.QUIET);
 export const QUIET_ALONE = overlay(QUIET_ALONE_EN, ZH.QUIET_ALONE);
 export const TWIST_THOUGHT = overlay(TWIST_THOUGHT_EN, ZH.TWIST_THOUGHT);
 export const TWISTS = overlay(TWISTS_EN, ZH.TWISTS);
+export const CHEW = overlay(CHEW_EN, ZH.CHEW);
+export const PUSHED = overlay(PUSHED_EN, ZH.PUSHED);
 export const PARTNER = overlay(PARTNER_EN, ZH.PARTNER);
 export const LOST = overlay(LOST_EN, ZH.LOST);
 export const OUT = overlay(OUT_EN, ZH.OUT);
@@ -223,3 +235,4 @@ export const TOILET = overlay(TOILET_EN, ZH.TOILET);
 export const ROASTS = overlay(ROASTS_EN, ZH.ROASTS);
 export const THEIRS = overlay(THEIRS_EN, ZH.THEIRS);
 export const NAG = overlay(NAG_EN, ZH.NAG);
+export const NAG_MORE = overlay(NAG_MORE_EN, ZH.NAG_MORE);

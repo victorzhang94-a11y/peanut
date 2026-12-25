@@ -1,71 +1,71 @@
-import { herCue, stepLines } from './doing.js?v=e8f617c';
-import { step, startMatch, endMatch, dropCarry } from './game.js?v=e8f617c';
-import { dropCrowd } from './morningpark.js?v=e8f617c';
-import { tapMatch } from './tugmatch.js?v=e8f617c';
-import { actPull } from './peanut.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { inRect } from './geom.js?v=e8f617c';
-import { go } from './peanut/core.js?v=e8f617c';
-import { heaveOf, following, letGo } from './peanut/player.js?v=e8f617c';
-import { going } from './peanut/needs.js?v=e8f617c';
-import { spotOf, CHEEKY, burstBags } from './poo.js?v=e8f617c';
-import { gripK } from './lead.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { atMeal } from './peanut/home.js?v=e8f617c';
-import { sceneryLayout } from './scenery.js?v=e8f617c';
-import { heardHi } from './helper.js?v=e8f617c';
-import { bitten } from './owner.js?v=e8f617c';
-import { createPerson, addPerson, dogOwner, WHO } from './people.js?v=e8f617c';
-import { wriggleTap } from './ownerbrain.js?v=e8f617c';
-import { addParkDog, lawnDog } from './parkdogs.js?v=e8f617c';
-import { friendBark, giveContext, giveAct } from './nextdoor.js?v=e8f617c';
-import { createBrain, think, pester, doing, partOf, freeToTug, endCaught, startGetaway } from './ownerbrain.js?v=e8f617c';
-import { puppyEyes } from './smallfun.js?v=e8f617c';
-import { stepFx } from './react.js?v=e8f617c';
-import { stepTouch } from './touch.js?v=e8f617c';
-import { stepDominoes } from './dominoes.js?v=e8f617c';
-import { messLeft, stepMess } from './mess.js?v=e8f617c';
-import { stepToys, toyContext, toyAct } from './toys.js?v=e8f617c';
-import { NAMES } from './helper.js?v=e8f617c';
-import { los } from './geom.js?v=e8f617c';
-import { mailContext } from './postmail.js?v=e8f617c';
+import { herCue, stepLines } from './doing.js?v=49f6089';
+import { step, startMatch, endMatch, dropCarry } from './game.js?v=49f6089';
+import { dropCrowd } from './morningpark.js?v=49f6089';
+import { tapMatch } from './tugmatch.js?v=49f6089';
+import { actPull } from './peanut.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { inRect } from './geom.js?v=49f6089';
+import { go } from './peanut/core.js?v=49f6089';
+import { heaveOf, following, letGo } from './peanut/player.js?v=49f6089';
+import { going } from './peanut/needs.js?v=49f6089';
+import { spotOf, CHEEKY, burstBags } from './poo.js?v=49f6089';
+import { gripK } from './lead.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { atMeal } from './peanut/home.js?v=49f6089';
+import { sceneryLayout } from './scenery.js?v=49f6089';
+import { heardHi } from './helper.js?v=49f6089';
+import { bitten } from './owner.js?v=49f6089';
+import { createPerson, addPerson, dogOwner, WHO } from './people.js?v=49f6089';
+import { wriggleTap } from './ownerbrain.js?v=49f6089';
+import { addParkDog, lawnDog } from './parkdogs.js?v=49f6089';
+import { friendBark, giveContext, giveAct } from './nextdoor.js?v=49f6089';
+import { createBrain, think, pester, doing, partOf, freeToTug, endCaught, startGetaway } from './ownerbrain.js?v=49f6089';
+import { puppyEyes } from './smallfun.js?v=49f6089';
+import { stepFx } from './react.js?v=49f6089';
+import { stepTouch } from './touch.js?v=49f6089';
+import { stepDominoes } from './dominoes.js?v=49f6089';
+import { messLeft, stepMess } from './mess.js?v=49f6089';
+import { stepToys, toyContext, toyAct } from './toys.js?v=49f6089';
+import { NAMES } from './helper.js?v=49f6089';
+import { los } from './geom.js?v=49f6089';
+import { mailContext } from './postmail.js?v=49f6089';
 import { createChaos, sprintStep, stepChaos, chaosContext, chaosAct, snatchContext, mudContext, shakeContext, ownerTakes, onGreen, chaosScore, drop, chaosMark, chaosMarkCount,
-  toyNear, takeToy, leadGiveContext, giveLead } from './peanutchaos.js?v=e8f617c';
-import { STEPS, LINES, SAY, ownerLine, badgeName, POO_BADGES } from './peanutwords.js?v=e8f617c';
-import { createWants, stepHerWants, wantsScore, wantKey, bedNear, lapTry } from './peanutwants.js?v=e8f617c';
-import { sleepNow, sleepAct } from './peanutsleep.js?v=e8f617c';
+  toyNear, takeToy, leadGiveContext, giveLead } from './peanutchaos.js?v=49f6089';
+import { STEPS, LINES, SAY, ownerLine, badgeName, POO_BADGES } from './peanutwords.js?v=49f6089';
+import { createWants, stepHerWants, wantsScore, wantKey, bedNear, lapHere, lapTry, lapDown } from './peanutwants.js?v=49f6089';
+import { sleepNow, sleepAct } from './peanutsleep.js?v=49f6089';
 import { createHerWalk, stepHerWalk, herWhine, agendaMark, leaveHerWalk, walkScore, walkContext, walkAct, overMark,
-  retireeContext } from './peanutwalk.js?v=e8f617c';
-import { createMood, createHis, moodAbout, stepMood, MOMENTS_PEANUT } from './ownermood.js?v=e8f617c';
-import { atHome } from './peanut/player.js?v=e8f617c';
-import { createSchemes, stepSchemes, schemeContext, schemeBeside, couchUp, flopContext, schemeAct, leaveSchemes, TILES } from './peanutschemes.js?v=e8f617c';
-import { createBigDay, stepBigDay } from './bigday.js?v=e8f617c';
-import { createChains, stepChains, chainContext, chainAct } from './homechains.js?v=e8f617c';
-import { createWins, stepWins } from './herwins.js?v=e8f617c';
-import { createSurprises, stepSurprises } from './surprises.js?v=e8f617c';
-import { createSecret, stepSecret } from './secrets.js?v=e8f617c';
-import { createBody, stepBody, leaveBody } from './peanutbody.js?v=e8f617c';
-import { stepOwnLife } from './ownlife.js?v=e8f617c';
-import { createJobs } from './jobs.js?v=e8f617c';
-import { createAccidents, accidentAt, stepAccidents, leaveAccidents } from './accident.js?v=e8f617c';
-import { createVoice, stepVoice } from './peanutvoice.js?v=e8f617c';
-import { stepQuiet } from './quiet.js?v=e8f617c';
-import { stepTalk } from './talk.js?v=e8f617c';
-import { stepNotice } from './notice.js?v=e8f617c';
-import { stepFunny } from './funny.js?v=e8f617c';
-import { stepGown, settleGown, gownKey, changeGown } from './gown.js?v=e8f617c';
-import { stepHerMoments } from './hermoments.js?v=e8f617c';
-import { createDiary, noteDiary, diaryLines } from './peanutdiary.js?v=e8f617c';
-import { createGuard, stepGuard, guardBite, leaveGuard } from './peanutguard.js?v=e8f617c';
-import { leaveCook } from './cook.js?v=e8f617c';
-import { createUproar, createParkTally, stepUproar, stirLunge } from './parkuproar.js?v=e8f617c';
-import { shooed } from './dodgyyard.js?v=e8f617c';
-import { bossOn, bossCard } from './boss.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { stepTreeCat } from './cattree.js?v=e8f617c';
-import { createSenses, stepSenses } from './senses.js?v=e8f617c';
+  retireeContext } from './peanutwalk.js?v=49f6089';
+import { createMood, createHis, moodAbout, stepMood, MOMENTS_PEANUT } from './ownermood.js?v=49f6089';
+import { atHome } from './peanut/player.js?v=49f6089';
+import { createSchemes, stepSchemes, schemeContext, schemeBeside, couchUp, flopContext, schemeAct, leaveSchemes, TILES } from './peanutschemes.js?v=49f6089';
+import { createBigDay, stepBigDay } from './bigday.js?v=49f6089';
+import { createChains, stepChains, chainContext, chainAct } from './homechains.js?v=49f6089';
+import { createWins, stepWins } from './herwins.js?v=49f6089';
+import { createSurprises, stepSurprises } from './surprises.js?v=49f6089';
+import { createSecret, stepSecret } from './secrets.js?v=49f6089';
+import { createBody, stepBody, leaveBody } from './peanutbody.js?v=49f6089';
+import { stepOwnLife } from './ownlife.js?v=49f6089';
+import { createJobs } from './jobs.js?v=49f6089';
+import { createAccidents, accidentAt, stepAccidents, leaveAccidents } from './accident.js?v=49f6089';
+import { createVoice, stepVoice } from './peanutvoice.js?v=49f6089';
+import { stepQuiet } from './quiet.js?v=49f6089';
+import { stepTalk } from './talk.js?v=49f6089';
+import { stepNotice } from './notice.js?v=49f6089';
+import { stepFunny } from './funny.js?v=49f6089';
+import { stepGown, settleGown, gownKey, changeGown } from './gown.js?v=49f6089';
+import { stepHerMoments } from './hermoments.js?v=49f6089';
+import { createDiary, noteDiary, diaryLines } from './peanutdiary.js?v=49f6089';
+import { createGuard, stepGuard, guardBite, leaveGuard } from './peanutguard.js?v=49f6089';
+import { leaveCook } from './cook.js?v=49f6089';
+import { createUproar, createParkTally, stepUproar, stirLunge } from './parkuproar.js?v=49f6089';
+import { shooed } from './dodgyyard.js?v=49f6089';
+import { bossOn, bossCard } from './boss.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { stepTreeCat } from './cattree.js?v=49f6089';
+import { createSenses, stepSenses } from './senses.js?v=49f6089';
 
-export { MISCHIEF } from './peanutwords.js?v=e8f617c';
+export { MISCHIEF } from './peanutwords.js?v=49f6089';
 const NOSE = 0.45;
 const ON_IT = new Set(['steer', 'brace']);
 const MOUTH = new Set(['steer', 'brace', 'chew', 'dig', 'grab']);
@@ -533,6 +533,7 @@ function act(game, P, a) {
     return;
   }
   const key = a === 'context' ? P.context : a === 'bag' ? P.buttons.beside : null;
+  if (key === 'pHopDown' && lapDown(game)) return;
   if (!key || !(ON_IT.has(d.state) || d.state === 'perch')) return;
   herCue(game, P, key);
   if (key === 'pGown' || key === 'pGownOff') { if (gownKey(game) === key) changeGown(game, 'her'); return; }
@@ -644,6 +645,7 @@ function where(game) {
   P.context = null; P.mark = null;
   if (d.state === 'steer' && !d.collar) pick(game, P, d, A);
   else if (d.state === 'perch') P.context = schemeContext(game, P);
+  else if (d.state === 'lap' && d.thing.at) P.context = 'pHopDown';
   B.beside = game.parkChaosOn && d.state === 'steer' && !d.collar ? beside(game, P) : null;
   const gk = gownKey(game);
   if (gk && !B.beside) B.beside = gk;
@@ -658,7 +660,7 @@ function beside(game, P) {
   const pen = schemeBeside(game, P);
   if (pen) return pen;
   const keep = P.chaosAt;
-  if (P.context === 'pHop') {
+  if (P.context === 'pHop' || P.context === 'pLap') {
     if (P.carry) return null;
     const c = chaosContext(game, P);
     P.besideAt = P.chaosAt; P.chaosAt = keep;
@@ -696,6 +698,7 @@ function pick(game, P, d, A) {
   if (m.down && m.left > 0 && !d.onLead && !atMeal(d) && Math.hypot(d.x - m.sx, d.z - m.sz) <= A.bowlReach) { P.context = 'pBowl'; return; }
   const wk = wantKey(game, P, true);
   if (wk) { P.context = wk; return; }
+  if (game.parkChaosOn && lapHere(game)) { P.context = 'pLap'; return; }
   const c = chaosContext(game, P);
   if (c) { P.context = c; return; }
   const ty = toyContext(game, P);
@@ -756,7 +759,7 @@ export function peanutScore(game) {
   const P = game.asPeanut, A = TUNE.asPeanut, c = chaosScore(P);
   let bigPts = 0;
   for (const k of BIG) { const n = P.bigs[k] || 0; if (n > 0) bigPts += A.chaosBig + (n - 1) * A.chaosOne; }
-  const mess = messLeft(game);
+  const mess = messLeft(game) + (P.messKept || 0);
   const ordinary = (c.total + mess) * A.chaosOne;
   const chaos = { ...c, mess, ordinary, big: bigPts, total: ordinary + bigPts };
   const badges = [];

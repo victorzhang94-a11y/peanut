@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import { box, post, blob } from './batch.js?v=e8f617c';
-import { PAL, SPINES } from './palette.js?v=e8f617c';
-import { legs, cushion } from './shapes.js?v=e8f617c';
-import { OUTDOOR, OUTDOOR_UP } from './outdoor.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { smokeAlarm } from '../worlddata.js?v=e8f617c';
+import { box, post, blob } from './batch.js?v=49f6089';
+import { PAL, SPINES } from './palette.js?v=49f6089';
+import { legs, cushion } from './shapes.js?v=49f6089';
+import { OUTDOOR, OUTDOOR_UP } from './outdoor.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
+import { smokeAlarm } from '../worlddata.js?v=49f6089';
 
 export const UP = { coffee_machine: 0.9, microwave: 0.9, treat_jar: 0.76, light_switch: 1.15, chime: 1.25, ...OUTDOOR_UP };
 export const COUCH_SEAT = 0.45;

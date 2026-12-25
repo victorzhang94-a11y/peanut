@@ -1,8 +1,8 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/coach.js?v=e8f617c';
-import { fillWho } from './peanutwords.js?v=e8f617c';
-import { cardIn, cardOut } from './cardease.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/coach.js?v=49f6089';
+import { fillWho } from './peanutwords.js?v=49f6089';
+import { cardIn, cardOut } from './cardease.js?v=49f6089';
 
 export const THUMBS_EN = { title: 'Use two thumbs', left: 'Drag anywhere on the left to walk', right: 'Tap the buttons on the right', ok: 'Got it',
   jumpTitle: '⏭ Jump to', jump: 'The clock runs by itself, and doing jobs or work moves it on. Tap here to jump ahead to any part.',

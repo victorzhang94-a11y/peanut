@@ -1,15 +1,15 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { inRect } from './geom.js?v=e8f617c';
-import { binsOut } from './daily.js?v=e8f617c';
-import { atHome } from './peanut/player.js?v=e8f617c';
-import { penShut, stashAt, stashable } from './peanutschemes.js?v=e8f617c';
-import { said } from './quiet.js?v=e8f617c';
-import { hearer, speak } from './speech.js?v=e8f617c';
-import { MISCHIEF_HINTS, CHAIN_HINTS, OUT_HINTS, GIVEAWAY, OWNER_LINES, fillWho } from './peanutwords.js?v=e8f617c';
-import { hidden, nearestHide, shouting } from './parkuproar.js?v=e8f617c';
-import { NAMES } from './helper.js?v=e8f617c';
-import { walkOpen, hintDue } from './herwalks.js?v=e8f617c';
-import { reachedAt, onLeadReach } from './herloop.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { inRect } from './geom.js?v=49f6089';
+import { binsOut } from './daily.js?v=49f6089';
+import { atHome } from './peanut/player.js?v=49f6089';
+import { penShut, stashAt, stashable } from './peanutschemes.js?v=49f6089';
+import { said } from './quiet.js?v=49f6089';
+import { hearer, speak } from './speech.js?v=49f6089';
+import { MISCHIEF_HINTS, CHAIN_HINTS, OUT_HINTS, GIVEAWAY, OWNER_LINES, fillWho } from './peanutwords.js?v=49f6089';
+import { hidden, nearestHide, shouting } from './parkuproar.js?v=49f6089';
+import { NAMES } from './helper.js?v=49f6089';
+import { walkOpen, hintDue } from './herwalks.js?v=49f6089';
+import { reachedAt, onLeadReach } from './herloop.js?v=49f6089';
 
 export const MISCHIEF_KINDS = ['sock', 'bins', 'pot', 'shoe', 'stash', 'box'];
 export const AHEAD_KINDS = ['goalWake', 'goalLead', 'goalAgain', 'free', 'stayfree'];

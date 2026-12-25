@@ -1,8 +1,8 @@
-import { createPerson, addPerson, dropPerson } from './people.js?v=e8f617c';
-import { camReach, lift, seenAt } from './cammath.js?v=e8f617c';
-import { farPeople, stepFar, farDay } from './farlife.js?v=e8f617c';
-import { dodgyPeople, stepDodgy, dayDodgy } from './dodgylife.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { createPerson, addPerson, dropPerson } from './people.js?v=49f6089';
+import { camReach, lift, seenAt } from './cammath.js?v=49f6089';
+import { farPeople, stepFar, farDay } from './farlife.js?v=49f6089';
+import { dodgyPeople, stepDodgy, dayDodgy } from './dodgylife.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 const LIFE = { farstreet: { people: (g, make) => [...farPeople(g, make), ...dodgyPeople(g, make)], step: (g, dt) => { stepFar(g, dt); stepDodgy(g, dt); }, day: (g, dt) => { farDay(g, dt); dayDodgy(g, dt); } } };
 const lifeOf = area => LIFE[area.id] || area;

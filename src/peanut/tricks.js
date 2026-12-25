@@ -1,6 +1,6 @@
-import { easeAngle } from '../ease.js?v=e8f617c';
-import { cue } from '../react.js?v=e8f617c';
-import { move, go, next, tune, wrap, STOP } from './core.js?v=e8f617c';
+import { easeAngle } from '../ease.js?v=49f6089';
+import { cue } from '../react.js?v=49f6089';
+import { move, go, next, tune, wrap, STOP } from './core.js?v=49f6089';
 
 export const CUES = { shake: 'paw', spin: 'spin', dead: 'dead', five: 'five' };
 const MINE = new Set(Object.values(CUES)), STILL = [0, 0];

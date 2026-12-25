@@ -1,6 +1,6 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { PLACES } from './dodgyhouse.js?v=e8f617c';
-import { START, YARD, sendTo } from './bossfight.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { PLACES } from './dodgyhouse.js?v=49f6089';
+import { START, YARD, sendTo } from './bossfight.js?v=49f6089';
 
 const DASH = 11;
 const T = () => TUNE.boss.scene, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -60,7 +60,8 @@ function won(C, S) {
   const E = T().won, P = C.he, F = C.from, t = C.t;
   at(C, 0, 0, () => C.ev.push('boss:silence'));
   at(C, E.line, 1, () => say(C, 'bloke', 'after', 'inside', E.turn - E.line - 0.1));
-  at(C, E.turn, 2, () => { C.ev.push('boss:turn'); sendTo(S.B, [DOOR[0] - 0.85, DOOR[1] + 1.15, Math.PI - 0.64]); });
+  at(C, E.turn, 2, () => C.ev.push('boss:turn'));
+  at(C, E.after, 8, () => { sendTo(S.B, [DOOR[0] - 0.85, DOOR[1] + 1.15, Math.PI - 0.64]); });
   at(C, E.shut, 3, () => C.ev.push('boss:shut'));
   P.on = t < E.shut;
   at(C, E.whisk, 4, () => say(C, 'handy', 'after', 'whisk', 2.4));

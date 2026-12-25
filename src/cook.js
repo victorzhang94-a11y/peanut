@@ -1,16 +1,16 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { bagsHeld } from './poo.js?v=e8f617c';
-import { clockHours, advanceClock } from './day.js?v=e8f617c';
-import { go, next } from './peanut/core.js?v=e8f617c';
-import { ownerOn, youIdle, comeable as comes, sendable as sends, openNear, note } from './ownerday.js?v=e8f617c';
-import { earned } from './laterpay.js?v=e8f617c';
-import { openCell } from './route.js?v=e8f617c';
-import { fridgeSpot } from './household.js?v=e8f617c';
-import { handsFull } from './feeding.js?v=e8f617c';
-import { textLine } from './texts.js?v=e8f617c';
-import { THOUGHTS } from './peanutwords.js?v=e8f617c';
-import { herWords } from './peanutvoice.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { bagsHeld } from './poo.js?v=49f6089';
+import { clockHours, advanceClock } from './day.js?v=49f6089';
+import { go, next } from './peanut/core.js?v=49f6089';
+import { ownerOn, youIdle, comeable as comes, sendable as sends, openNear, note } from './ownerday.js?v=49f6089';
+import { earned } from './laterpay.js?v=49f6089';
+import { openCell } from './route.js?v=49f6089';
+import { fridgeSpot } from './household.js?v=49f6089';
+import { handsFull } from './feeding.js?v=49f6089';
+import { textLine } from './texts.js?v=49f6089';
+import { THOUGHTS } from './peanutwords.js?v=49f6089';
+import { herWords } from './peanutvoice.js?v=49f6089';
 
 const EPS = 1e-9;
 const T = () => TUNE.ownerDay.cook;
@@ -145,10 +145,12 @@ function pickUp(game, phase) {
 export function startLunch(game) {
   if (!canLunch(game) || !within(game, fridgeSpot(game).at)) return false;
   cookOf(game).on = fresh('toBench');
+  cookOf(game).on.doors = H().doors;
   game.owner.hands = 'lunch';
   game.events.push('lunch:out');
   return true;
 }
+export const lunchDoors = game => { const C = cookOf(game); return !!(C && C.on && C.on.phase === 'toBench' && C.on.doors > 0); };
 export const chopLunch = game => putDown(game, 'toBench', H().bench, 'lunch:chop');
 export const eatLunch = game => putDown(game, 'toTable', H().table, 'cook:eat');
 
@@ -224,6 +226,7 @@ function stepLunch(game, dt, from) {
     return;
   }
   if (carried) {
+    if (on.doors > 0) on.doors -= dt;
     if (d.state === 'cookBeg') { spotsFor(game, on, d); begTo(d, on.begAt); }
     shares(game, on, from);
     on.begged = begging(d);

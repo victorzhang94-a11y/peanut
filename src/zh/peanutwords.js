@@ -1,4 +1,4 @@
-import { TUNE } from '../tune.js?v=e8f617c';
+import { TUNE } from '../tune.js?v=49f6089';
 
 const A = TUNE.asPeanut;
 
@@ -47,7 +47,7 @@ export const STORY = {
   wake: '醒了。已经饿了。',
   fed: '早饭。几秒钟就没了。',
   walk: '遛{him}去了公园。{He}表现不错。',
-  end: '睡觉。今天不错。',
+  end: '睡觉。今天不错。', endUp: '还没睡。今天更不错。',
 };
 export const LOST_NAMES = { keys: '钥匙', sunglasses: '墨镜' };
 
@@ -118,7 +118,8 @@ export const SAY = { wait: '等等……', ok: '好了！', feeder: '等等…�
   enough: '今天散步散够了！',
   react: { take: '……等等。刚才那是什么？', hands: 'Peanut！！', groan: '唉。Peanut。' },
   air: '哎！好滑！',
-  goodSit: '真乖！' };
+  goodSit: '真乖！',
+  notLap: 'Peanut，现在不行。' };
 
 export const STASH_WORDS = { sock: ['一只袜子', '两只袜子'], shoe: ['{his}一只鞋', '{his}两只鞋'], cushion: ['一个靠垫', '两个靠垫'],
   remote: ['遥控器', '遥控器'], ball: ['小孩的球', '小孩的球'], parcel: ['包裹', '包裹'],

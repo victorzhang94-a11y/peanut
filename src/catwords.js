@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/catwords.js?v=e8f617c';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/catwords.js?v=49f6089';
 
 export const CAT_EN = {
   wrapped: 'Round the lamppost! Follow the arrow back round.',

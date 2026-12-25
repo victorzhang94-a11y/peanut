@@ -1,18 +1,18 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { aiSide } from './tugmatch.js?v=e8f617c';
-import { IDS } from './thingwords.js?v=e8f617c';
-import { deskFor } from './work.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { moodK } from './parkwalk.js?v=e8f617c';
-import { tapBowl } from './parkplaces.js?v=e8f617c';
-import { RECORDINGS } from './recordings.js?v=e8f617c';
-import { inRect } from './geom.js?v=e8f617c';
-import { nextBox } from './nextparcel.js?v=e8f617c';
-import { distToPath, PATH_W, LOOP_W } from './scenery.js?v=e8f617c';
-import { lineOf, wordsOf, voiceOf, planOf } from './mumble.js?v=e8f617c';
-import { gustHeard } from './gusts.js?v=e8f617c';
-import { inLane } from './dodgyhouse.js?v=e8f617c';
-import { robotMade } from './jobs.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { aiSide } from './tugmatch.js?v=49f6089';
+import { IDS } from './thingwords.js?v=49f6089';
+import { deskFor } from './work.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { moodK } from './parkwalk.js?v=49f6089';
+import { tapBowl } from './parkplaces.js?v=49f6089';
+import { RECORDINGS } from './recordings.js?v=49f6089';
+import { inRect } from './geom.js?v=49f6089';
+import { nextBox } from './nextparcel.js?v=49f6089';
+import { distToPath, PATH_W, LOOP_W } from './scenery.js?v=49f6089';
+import { lineOf, wordsOf, voiceOf, planOf } from './mumble.js?v=49f6089';
+import { gustHeard } from './gusts.js?v=49f6089';
+import { inLane } from './dodgyhouse.js?v=49f6089';
+import { robotMade } from './jobs.js?v=49f6089';
 
 const S = TUNE.sound;
 export const BEDS = ['snore', 'birds', 'kids', 'tv', 'washer', 'hose', 'shower', 'vacuum', 'pool', 'putter', 'sprinkler', 'clippers', 'breeze', 'chimes', 'mower', 'crickets',
@@ -65,6 +65,7 @@ export const EVENTS = {
   'lead:walk': ['voice', 'you'], 'lead:after': ['voice', 'you'], 'lead:justWent': ['voice', 'you'], 'lead:enough': ['voice', 'you'],
   'court:loose': ['kick', 'courtBall'], 'court:nosed': ['kick', 'courtBall', 0.6], 'court:back': ['kidVoice', 'courtKid'],
   'lap:done': ['tailThump', 'her', 0.8],
+  'lap:up': ['tailThump', 'her', 0.8],
   'tap:drink': null, 'tap:splash': ['splash', 'her'], 'tap:dry': ['lick', 'her'], 'tap:hog': ['chuckle', 'tap'],
   'home:balk': ['grouch', 'her'], 'home:coaxed': null, 'home:gaveIn': ['sigh', 'her'], 'carry:up': ['oof', 'you'],
   'carry:down': ['huff', 'her', 0.6],

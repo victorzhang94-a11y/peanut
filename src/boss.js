@@ -1,21 +1,21 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { BOSS } from './bosswords.js?v=e8f617c';
-import { createFight, stepFight, placeFight, itemsOf, sendHome, goonsAt, handyman, LINES, START, YARD } from './bossfight.js?v=e8f617c';
-import { createScene, stepScene, skipScene, OUT, GATE } from './bossscene.js?v=e8f617c';
-import { PLACES, inYard, near, say, dodge } from './dodgyhouse.js?v=e8f617c';
-import { calm } from './dodgyyard.js?v=e8f617c';
-import { endDrama } from './dodgydrama.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { letGo, afresh } from './checkpoint.js?v=e8f617c';
-import { settle } from './game.js?v=e8f617c';
-import { stopChat } from './chat.js?v=e8f617c';
-import { resetOffers } from './offers.js?v=e8f617c';
-import { go, next } from './peanut/core.js?v=e8f617c';
-import { drop } from './peanutchaos.js?v=e8f617c';
-import { endCaught } from './ownerbrain.js?v=e8f617c';
-import { lang, labelLen } from './lang.js?v=e8f617c';
-import { NAMES } from './helper.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { BOSS } from './bosswords.js?v=49f6089';
+import { createFight, stepFight, placeFight, itemsOf, sendHome, goonsAt, handyman, LINES, START, YARD } from './bossfight.js?v=49f6089';
+import { createScene, stepScene, skipScene, OUT, GATE } from './bossscene.js?v=49f6089';
+import { PLACES, inYard, near, say, dodge } from './dodgyhouse.js?v=49f6089';
+import { calm } from './dodgyyard.js?v=49f6089';
+import { endDrama } from './dodgydrama.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { letGo, afresh } from './checkpoint.js?v=49f6089';
+import { settle } from './game.js?v=49f6089';
+import { stopChat } from './chat.js?v=49f6089';
+import { resetOffers } from './offers.js?v=49f6089';
+import { go, next } from './peanut/core.js?v=49f6089';
+import { drop } from './peanutchaos.js?v=49f6089';
+import { endCaught } from './ownerbrain.js?v=49f6089';
+import { lang, labelLen } from './lang.js?v=49f6089';
+import { NAMES } from './helper.js?v=49f6089';
 
 const T = () => TUNE.boss, DT = 1 / 60;
 export function boss(game) { return game.flags.boss || (game.flags.boss = { goes: T().goes, done: '', mid: false, lead: false, with: true, her: null, thong: '', told: {} }); }
@@ -70,7 +70,7 @@ function ready(game, S) {
   const put = (p, x, z, h) => { Object.assign(p, stand, { x, z, heading: h }); return p; };
   { const [x, z, h] = benchOf(D); put(D.handy, x, z, h); }
   PLACES.hang.forEach(([x, z], i) => put(i ? D.her : D.darren, x, z, 0.2));
-  S.crowd = S.watchers.map((p, i) => { put(p, i % 2 ? YARD[0] - 9 - i : YARD[2] + 9 + i, OUT + 0.15, 0); p.carry = null; p.tool = null; return { p, tx: [-3.6, 1.6, -1.5, 3.4][i], on: false }; });
+  S.crowd = S.watchers.map((p, i) => { put(p, i % 2 ? YARD[0] - 9 - i : YARD[2] + 9 + i, OUT + 0.15, 0); p.carry = null; p.tool = null; return { p, on: false }; });
   if (D.mates[0].look === D.mates[1].look) D.mates[1].look = D.mates[0].look === 'mateB' ? 'mateC' : 'mateB';
   S.cast = game.cast; game.cast = [D.handy, D.darren, D.her];
   calm(D.yard); D.yard.over = true; D.yard.peaceT = TUNE.dodgy.yard.peace;
@@ -150,10 +150,16 @@ function others(game, S, dt) {
   if (O.yap > 0) O.yap -= dt;
 }
 
+function spotOf(S, i) {
+  const X = T().crowd, side = i % 2 ? -1 : 1, n = i >> 1, O = S.other;
+  const near = side * Math.max(X.at[i % 2], O ? side * O.x + X.clear : 0);
+  return near + side * X.apart * n;
+}
+
 function crowd(game, S, dt) {
   const B = S.B, C = S.scene, D = game.dodgy, X = T().crowd, fell = !!C && C.name === 'lost', laugh = fell && C.t >= T().scene.lost.laugh, out = (B.round >= 3 || fell) && !(C && ((C.name === 'won' && C.t > T().scene.won.end - 3.4 && C.t < 1e3) || false));
   for (let i = 0; i < S.crowd.length; i++) {
-    const q = S.crowd[i], p = q.p, off = i % 2 ? YARD[0] - 9 - i : YARD[2] + 9 + i, tx = out ? q.tx : off, d = tx - p.x, s = Math.sign(d) * Math.min(fell ? X.speed * 1.7 : X.speed, Math.abs(d) / dt), act = laugh ? 'laugh' : 'film';
+    const q = S.crowd[i], p = q.p, off = i % 2 ? YARD[0] - 9 - i : YARD[2] + 9 + i, tx = out ? spotOf(S, i) : off, d = tx - p.x, s = Math.sign(d) * Math.min(fell ? X.speed * 1.7 : X.speed, Math.abs(d) / dt), act = laugh ? 'laugh' : 'film';
     if (out && !q.on) { q.on = true; game.cast.push(p); }
     if (!q.on) continue;
     const going = Math.abs(d) > 0.05;
@@ -216,6 +222,7 @@ function finish(game, S, how, C) {
   if (O && !P) { cue(d, 'wiggle', 3); }
   if (P && !win) { d.slinkT = T().after.slink; if (game.grubby) Object.assign(game.grubby, { on: true, washT: 0, rubT: 0 }); }
   cue(o, P ? (win ? 'hips' : 'sigh') : win ? 'armsUp' : 'headShake', 2.4);
+  if (game.work) game.work.hush = TUNE.cozy.work.hush;
   game.events.push('boss:done', 'boss:' + how + ':day');
 }
 

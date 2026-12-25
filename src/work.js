@@ -1,8 +1,10 @@
-import { clockHours, advanceClock, clockRunning, dropOwed } from './day.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { WORK } from './thingwords.js?v=e8f617c';
-import { WORK as POOL, phoneSafe } from './workwords.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { clockHours, advanceClock, clockRunning, dropOwed } from './day.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { WORK } from './thingwords.js?v=49f6089';
+import { WORK as POOL, phoneSafe } from './workwords.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { sayText } from './texts.js?v=49f6089';
+import { PUSHED } from './ownerwords.js?v=49f6089';
 
 const DESKS = { victor: 'desk', emily: 'bed2_desk' };
 const SESSIONS = ['meeting', 'call'];
@@ -50,6 +52,7 @@ export function createWork(game) {
     desk: [], phone: null, play: null, beats: [], beat: 0, brainT: 0,
     now: null, joined: false, over: { meeting: past(TUNE.work.meeting[0]), call: past(TUNE.work.call[0]) },
     reminded: { meeting: past(TUNE.work.meeting[0]), call: past(TUNE.work.call[0]) },
+    moved: null, kept: hour > TUNE.work.push.from + EPS,
     her: game.dog ? game.dog.state : null, line: '', lineT: 0, nudged: false, heardT: 0, ringT: 0, ringAt: 0, needT: 0,
     told: [], shown: '', coffeeT: 0,
     yawned: hour > TUNE.work.yawnAt + EPS, want: { kind: 'work', t: 0, at: true, urgent: false, whined: true },
@@ -83,7 +86,11 @@ export function stepWork(game, dt, from = 0) {
   const whined = !!d && d.state !== w.her && WHINE.has(d.state);
   w.her = d ? d.state : null;
   if (w.who !== whose(game.who)) { w.who = whose(game.who); pick(w); }
-  for (const m of w.today) if (!m.landed && hour >= m.at - EPS) land(game, w, m, on, push);
+  if (w.hush > 0) w.hush -= dt;
+  const away = !!game.parkChaosOn && !game.asPeanut && !on && (game.room === 'farstreet' || w.hush > 0);
+  if (away && w.phone) { w.desk.unshift(w.phone); w.phone = null; }
+  for (const m of w.today) if (!m.landed && hour >= m.at - EPS && !(away && m.urgent)) land(game, w, m, on, push);
+  moveMeeting(game, w, hour, W);
   for (let i = 0; i < SESSIONS.length; i++) session(game, w, SESSIONS[i], hour, on, push, W);
   if (w.ringT > 0) {
     if (on || !w.now) w.ringT = 0;
@@ -96,7 +103,8 @@ export function stepWork(game, dt, from = 0) {
   if (running !== !!game.day.run.ring) clockRunning(game, 'ring', running);
   if (on && w.phone) { w.desk.unshift(w.phone); w.phone = null; }
   if (w.play && (w.play.t += dt) >= Z.actFor + Z.punchFor - EPS) w.play = null;
-  if (on && w.now) {
+  const N = game.ownerDay && game.ownerDay.needs;
+  if (on && w.now && !(w.now === 'call' && N && N.chewed)) {
     if (w.heardT > 0) w.heardT -= dt;
     else if (d && (whined || barked(ev, from, n0)) && near(game, d, W.earshot)) {
       w.heardT = W.heardCool;
@@ -147,8 +155,18 @@ function land(game, w, m, on, push) {
   push('work:moment');
 }
 
+export const startOf = (game, s) => (s === 'meeting' && game.work && game.work.moved) || TUNE.work[s][0];
+function moveMeeting(game, w, hour, W) {
+  const P = W.push, out = !!game.day.out;
+  if (w.kept || !game.parkChaosOn || game.asPeanut || w.now || w.over.meeting || hour < (w.moved ? w.moved - W.remind / 60 : P.from) - EPS) return;
+  if (!(out || (!w.moved && !(game.day.walks > 0)))) return;
+  if (!w.moved) { w.moved = P.to; if (hour < P.to - P.home) { sayText(game, '💼 ' + PUSHED); return; } }
+  w.moved = Math.max(w.moved, hour + P.home);
+  if (w.moved >= P.till) { w.over.meeting = true; w.reminded.meeting = true; }
+}
+
 function session(game, w, s, hour, on, push, W) {
-  const start = W[s][0], end = start + W[s][1];
+  const start = startOf(game, s), end = start + W[s][1];
   if (w.now === s) {
     if (on && !w.joined) join(game, w, s, hour, push);
     if (!w.joined) w.stats[s + 'Late'] = Math.floor((Math.min(hour, end) - start) * 60 + EPS);
@@ -174,7 +192,8 @@ export function skipWork(game, from, to) {
   const w = game.work, W = TUNE.work;
   if (!w) return;
   for (const s of SESSIONS) {
-    if (w.over[s] || W[s][0] >= to - EPS) continue;
+    if (s === 'meeting' && !w.moved && Math.abs(W[s][0] - to) < EPS) w.kept = true;
+    if (w.over[s] || startOf(game, s) >= to - EPS) continue;
     w.over[s] = true; w.reminded[s] = true;
     if (w.now === s) { w.now = null; w.joined = false; w.ringT = 0; w.stats[s + 'Late'] = 0; }
   }
@@ -182,7 +201,7 @@ export function skipWork(game, from, to) {
   if (game.day && game.day.run.ring && !w.now) clockRunning(game, 'ring', false);
 }
 function join(game, w, s, hour, push) {
-  const o = game.owner, late = Math.max(0, Math.floor((hour - TUNE.work[s][0]) * 60 + EPS));
+  const o = game.owner, late = Math.max(0, Math.floor((hour - startOf(game, s)) * 60 + EPS));
   w.joined = true; w.ringT = 0;
   if (o.cue && o.cue.kind === 'phone') o.cue.kind = '';
   w.stats[s + 'Late'] = Math.min(late, Math.round(TUNE.work[s][1] * 60) - 1);
@@ -228,7 +247,7 @@ function play(game, w, c, i, push) {
   advanceClock(game, mins, Z.actFor + Z.punchFor);
 }
 function share(game, w) {
-  const S = TUNE.work[w.now], day = game.day, left = (S[0] + S[1] - clockHours(day)) * 60 - day.owed;
+  const S = TUNE.work[w.now], day = game.day, left = (startOf(game, w.now) + S[1] - clockHours(day)) * 60 - day.owed;
   return Math.max(0, left) / Math.max(1, w.beats.length - w.beat);
 }
 
@@ -261,6 +280,7 @@ export function workView(game) {
   V.mode = p ? p.src : c ? c.src : on && w.now ? w.now : 'clear';
   V.icon = ICON[V.mode];
   V.title = WORK[V.mode === 'clear' ? 'desk' : V.mode];
+  if (c && (c.src === 'desk' || c.src === 'phone') && game.parkChaosOn && game.pace === 'cozy') V.title += ' · ' + WORK.takes.replace('{n}', TUNE.cozy.work.minutes);
   V.punch = '';
   if (p) { V.say = p.m.say; if (p.t >= TUNE.cozy.work.actFor - EPS) V.punch = p.a.punch; }
   else if (c) { V.say = c.m.say; for (const a of c.m.answers) V.choices.push(a.pick); }

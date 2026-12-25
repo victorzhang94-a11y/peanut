@@ -1,8 +1,8 @@
-import { box, blob, post } from './batch.js?v=e8f617c';
+import { box, blob, post } from './batch.js?v=49f6089';
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { kitFor, OAK } from './furniture.js?v=e8f617c';
-import { PAL } from './palette.js?v=e8f617c';
+import { TUNE } from '../tune.js?v=49f6089';
+import { kitFor, OAK } from './furniture.js?v=49f6089';
+import { PAL } from './palette.js?v=49f6089';
 
 const HAIR = 0.003;
 export const RUGS = {

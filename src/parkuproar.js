@@ -1,12 +1,12 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { inRect, los, slideOn } from './geom.js?v=e8f617c';
-import { onLadder, runHome, dropCarry, layDrop, iceCreamBy, knockFlat } from './people.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { SCREAM, ROBBED, GRUMBLE, LOST, EW, MUD, WET, DRAGGED, EASY } from './parkwords.js?v=e8f617c';
-import { sees, startGetaway } from './ownerbrain.js?v=e8f617c';
-import { chaosAct, COURT, looseBall, ballDown, ballBack, ballTo, PICNIC, clothBack } from './peanutchaos.js?v=e8f617c';
-import { go } from './peanut/core.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { inRect, los, slideOn } from './geom.js?v=49f6089';
+import { onLadder, runHome, dropCarry, layDrop, iceCreamBy, knockFlat } from './people.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { SCREAM, ROBBED, GRUMBLE, LOST, EW, MUD, WET, DRAGGED, EASY } from './parkwords.js?v=49f6089';
+import { sees, startGetaway } from './ownerbrain.js?v=49f6089';
+import { chaosAct, COURT, looseBall, ballDown, ballBack, ballTo, PICNIC, clothBack } from './peanutchaos.js?v=49f6089';
+import { go } from './peanut/core.js?v=49f6089';
 
 export function createUproar() {
   return { pts: 0, level: 0, visit: false, best: { flat: 0, stolen: 0, wrecked: 0, hide: 0 }, hiding: false, hideT: 0, hideAt: null, shrub: null,

@@ -1,12 +1,12 @@
-import { CARD, funnyLine, chaosLine, wantsLine, moodLine, momentsLine, walkLine, stashLine, parkLine } from './peanutwords.js?v=e8f617c';
-import { skippedLine } from './skip.js?v=e8f617c';
-import { pictureOf, findsBlock, END } from './endcard.js?v=e8f617c';
-import { addShare, canShare } from './share.js?v=e8f617c';
-import { shareCard } from './draw/sharecard.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { SNIFF, hudSniff } from './hud.js?v=e8f617c';
-import { lang, overlay, overlayLabels } from './lang.js?v=e8f617c';
-import * as ZH from './zh/peanutcard.js?v=e8f617c';
+import { CARD, funnyLine, chaosLine, wantsLine, moodLine, momentsLine, walkLine, stashLine, parkLine } from './peanutwords.js?v=49f6089';
+import { skippedShort } from './skip.js?v=49f6089';
+import { pictureOf, findsBlock, END } from './endcard.js?v=49f6089';
+import { addShare, canShare } from './share.js?v=49f6089';
+import { shareCard } from './draw/sharecard.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { SNIFF, hudSniff } from './hud.js?v=49f6089';
+import { lang, overlay, overlayLabels } from './lang.js?v=49f6089';
+import * as ZH from './zh/peanutcard.js?v=49f6089';
 
 const BAR_TOP = { plain: 142, tug: 203 }, BAR_GAP = 8;
 const ASK = TUNE.asPeanut.wants.ask;
@@ -56,7 +56,7 @@ const STYLE = `
 .hud-btn.sniff.held { background: rgba(255, 211, 77, 0.7); transform: scale(0.94); box-shadow: 0 0 14px 3px rgba(255, 220, 120, 0.55); }
 .hud-btn.sprint.low { opacity: 0.6; }
 .pea-bar { position: absolute; left: 50%; top: calc(${BAR_TOP.plain}px + env(safe-area-inset-top)); width: 230px; margin-left: -115px;
-  padding: 6px 10px; border-radius: 16px; box-sizing: border-box; display: flex; align-items: center; gap: 7px; opacity: 0;
+  padding: 21px 10px 7px; border-radius: 16px; box-sizing: border-box; display: flex; align-items: center; gap: 7px; opacity: 0;   /* (Fix looks: its words inside the glass, over the track) */
   transform: translateY(-4px); transition: opacity 0.25s ease, transform 0.25s ease; }
 .tug-on .pea-bar { top: calc(${BAR_TOP.tug}px + env(safe-area-inset-top)); }   /* (a tug match's rope bar in its place: hud.js TUG_TOP) */
 .pea-bar.on { opacity: 1; transform: none; }
@@ -208,7 +208,11 @@ export function renderPeanutHud(ph, b, plan = '', chain = -1) {
     ph.bite.classList.toggle('drop', drop); last.drop = drop;
   }
   if (plan !== last.plan) {
-    if (plan) ph.plan.textContent = plan;
+    if (plan) {
+      const end = / (\S+ \d+ s)$/.exec(plan);
+      ph.plan.textContent = end ? plan.slice(0, -end[1].length) : plan;
+      if (end) { const s = ph.plan.ownerDocument.createElement('span'); s.style.whiteSpace = 'nowrap'; s.textContent = end[1]; ph.plan.append(s); }
+    }
     if (!plan !== !last.plan) ph.plan.classList.toggle('on', !!plan);
     last.plan = plan;
   }
@@ -304,7 +308,7 @@ export function showPeanutCard(root, score, owner, { again = () => location.relo
   card.append(rows);
   const moments = finds ? '' : momentsLine(score.moments);
   if (moments) card.appendChild(el('div', 'moments', moments));
-  if (skippedLine(score.skipped)) card.appendChild(el('div', 'moments', skippedLine(score.skipped)));
+  if (skippedShort(score.skipped)) card.appendChild(el('div', 'moments', skippedShort(score.skipped)));
   const funny = funnyLine(score, owner);
   card.append(el('div', 'funny', funny));
   if (finds) card.append(findsBlock(doc, finds));

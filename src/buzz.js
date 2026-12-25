@@ -1,4 +1,4 @@
-import { TUNE } from './tune.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
 
 export function createBuzz(win = globalThis.window, doc = globalThis.document) {
   const nav = win && win.navigator, bz = { how: '', nav, label: null, wantAt: -Infinity, ticks: 0 };

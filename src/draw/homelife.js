@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { Batch } from './batch.js?v=e8f617c';
-import { handAt } from './person.js?v=e8f617c';
-import { lunchPlace } from '../cook.js?v=e8f617c';
+import { TUNE } from '../tune.js?v=49f6089';
+import { Batch } from './batch.js?v=49f6089';
+import { handAt } from './person.js?v=49f6089';
+import { lunchPlace } from '../cook.js?v=49f6089';
 
 const LINKS = 5;
 const NAMES = ['sausages', 'pad', 'mug', 'mugThem', 'phone', 'phoneYou', 'light', 'book', 'bookYou'];

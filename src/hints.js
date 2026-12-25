@@ -1,24 +1,25 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/hints.js?v=e8f617c';
-import { needOver, outWithHer } from './ownerneeds.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { handsFull, foodNext, foodDue } from './feeding.js?v=e8f617c';
-import { bowlNext, stepNext, KINDS as JOB_KINDS } from './jobs.js?v=e8f617c';
-import { lunchAt } from './cook.js?v=e8f617c';
-import { nextBox } from './nextparcel.js?v=e8f617c';
-import { wantSpot as ownerSpot } from './peanut/wants.js?v=e8f617c';
-import { wantSpot as herSpot } from './peanutwants.js?v=e8f617c';
-import { createSpeech, stepSpeech, speechLine, hearer, nag, textable } from './speech.js?v=e8f617c';
-import { createHerMischief, stepHerMischief, stepHerAhead, stepHerChain, stepHerOut, stepHerUrge, stepOwnerLines, lessonShown, MISCHIEF_ICONS } from './herhints.js?v=e8f617c';
-import { createLoop, stepLoopPick, loopBubble, loopHeld, reachedAt, onLeadReach } from './herloop.js?v=e8f617c';
-import { couchFront } from './owner.js?v=e8f617c';
-import { createRoasts, stepRoasts } from './roasts.js?v=e8f617c';
-import { said, noisy } from './quiet.js?v=e8f617c';
-import { NAG } from './ownerwords.js?v=e8f617c';
-import { backWant, backDoor } from './peanut/backdoor.js?v=e8f617c';
-import { inRect } from './geom.js?v=e8f617c';
-import { sayable, words } from './withher.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/hints.js?v=49f6089';
+import { needOver, outWithHer } from './ownerneeds.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { handsFull, foodNext, foodDue } from './feeding.js?v=49f6089';
+import { bowlNext, stepNext, KINDS as JOB_KINDS } from './jobs.js?v=49f6089';
+import { lunchAt } from './cook.js?v=49f6089';
+import { nextBox } from './nextparcel.js?v=49f6089';
+import { wantSpot as ownerSpot } from './peanut/wants.js?v=49f6089';
+import { wantSpot as herSpot } from './peanutwants.js?v=49f6089';
+import { createSpeech, stepSpeech, speechLine, hearer, nag, textable } from './speech.js?v=49f6089';
+import { createHerMischief, stepHerMischief, stepHerAhead, stepHerChain, stepHerOut, stepHerUrge, stepOwnerLines, lessonShown, MISCHIEF_ICONS } from './herhints.js?v=49f6089';
+import { createLoop, stepLoopPick, loopBubble, loopHeld, reachedAt, onLeadReach } from './herloop.js?v=49f6089';
+import { couchFront } from './owner.js?v=49f6089';
+import { createRoasts, stepRoasts } from './roasts.js?v=49f6089';
+import { said, noisy } from './quiet.js?v=49f6089';
+import { NAG, NAG_MORE } from './ownerwords.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { backWant, backDoor } from './peanut/backdoor.js?v=49f6089';
+import { inRect } from './geom.js?v=49f6089';
+import { sayable, words } from './withher.js?v=49f6089';
 
 export const HINTS_EN = {
   getUp: "Time to get up. Peanut's been awake since 5 am.",
@@ -165,6 +166,10 @@ function tidy(h, now) {
 
 const NOW = new Set(), TMP = [0, 0], LAP_AT = [0, 0];
 const MEAL = ['feed', 'foodUp', 'foodFill', 'foodDown'];
+export function nagLine(game, k) {
+  const more = NAG_MORE[k], n = game.mornings || 0;
+  return !more || !n ? NAG[k] : more[(Math.floor(dateRand(game.date, 'nag:' + k)() * more.length) + n) % more.length];
+}
 const JARS = new WeakMap();
 function jarOf(world) { let j = JARS.get(world); if (!j) { const t = world.things.find(q => q.id === 'treat_jar'); JARS.set(world, j = t ? [t.x, t.z] : [0, 0]); } return j; }
 const GLOW = { treats: ['use:treats'], letOut: ['openCrate'], backOut: ['letHerOut'], backIn: ['letHerIn'], walk: ['leadOn'], breakfast: MEAL, park: ['openGate'], friend: ['leadOff'], parkOff: ['leadOff'],
@@ -272,7 +277,7 @@ function owner(h, game, v, dt) {
   if (!h.text && !busy && parkOff && !h.said.has('parkOff')) h.text = { key: 'parkOff', left: T.textFor };
   if (!h.text && !busy) for (const k of TEXTS) if (open.has(k) && !h.said.has(k)) {
     if (!them || !canReach(game, k)) { h.text = { key: k, left: T.textFor }; h.t0.set(k, h.t); }
-    else if (dt > 0 && nag(S, game, 'hint:' + k, NAG[k], { bed: true, for: T.textFor })) { h.said.add(k); h.t0.set(k, h.t); }
+    else if (dt > 0 && nag(S, game, 'hint:' + k, nagLine(game, k), { bed: true, for: T.textFor })) { h.said.add(k); h.t0.set(k, h.t); }
     break;
   }
   if (h.nudge && (!h.text || h.text.key !== 'nudge')) h.nudge = null;

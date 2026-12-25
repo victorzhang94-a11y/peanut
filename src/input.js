@@ -1,4 +1,4 @@
-import { TUNE } from './tune.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
 
 const WAY = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
 const SPACE = ['dodge', 'bossGrab', 'context', 'pull'], SIDE = ['bossGrab', 'bag', 'pat'];
@@ -71,6 +71,7 @@ export function createInput(root) {
     stick.push = keys.size && shift ? 1 : 0;
     stick.x = Math.max(-1, Math.min(1, x)) / Math.max(1, l); stick.y = Math.max(-1, Math.min(1, y)) / Math.max(1, l);
   };
+  forgets.push(() => { id = null; stick.x = 0; stick.y = 0; stick.push = 0; });
   forgets.push(() => { if (keys.size) { keys.clear(); steer(); } });
   const showing = (el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 0 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0.2 && s.pointerEvents !== 'none'; };
   const press = (el, type) => el.dispatchEvent(new PointerEvent(type, { pointerId: 900, bubbles: true, cancelable: true }));

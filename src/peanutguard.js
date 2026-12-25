@@ -1,9 +1,9 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { bitten } from './owner.js?v=e8f617c';
-import { hit } from './peanut/frenzy.js?v=e8f617c';
-import { go } from './peanut/core.js?v=e8f617c';
-import { los } from './geom.js?v=e8f617c';
-import { SAY } from './peanutwords.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { bitten } from './owner.js?v=49f6089';
+import { hit } from './peanut/frenzy.js?v=49f6089';
+import { go } from './peanut/core.js?v=49f6089';
+import { los } from './geom.js?v=49f6089';
+import { SAY } from './peanutwords.js?v=49f6089';
 
 const RING = { r: 0, green: false };
 

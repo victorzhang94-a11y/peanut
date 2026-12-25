@@ -1,12 +1,12 @@
-import { acting } from './doing.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { textLine } from './texts.js?v=e8f617c';
-import { herWords } from './peanutvoice.js?v=e8f617c';
-import { KINDS_MINE } from './ownervoice.js?v=e8f617c';
-import { QUIET as MINE, QUIET_ALONE } from './ownerwords.js?v=e8f617c';
-import { QUIET as HERS } from './peanutwords.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { alone, sayable } from './withher.js?v=e8f617c';
+import { acting } from './doing.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { textLine } from './texts.js?v=49f6089';
+import { herWords } from './peanutvoice.js?v=49f6089';
+import { KINDS_MINE } from './ownervoice.js?v=49f6089';
+import { QUIET as MINE, QUIET_ALONE } from './ownerwords.js?v=49f6089';
+import { QUIET as HERS } from './peanutwords.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { alone, sayable, fresh, once } from './withher.js?v=49f6089';
 
 const EPS = 1e-6;
 
@@ -64,7 +64,10 @@ export function stepQuiet(game, dt) {
   if (Q.since < (her ? T.herAfter : T.after) - EPS || Q.wait > EPS) return;
   const lines = her ? HERS : alone(game) ? QUIET_ALONE : MINE;
   if (!her && !lines.some(l => sayable(game, l))) return;
-  const i = quietIndex(game.date, Q.n, lines.length, Q.last);
+  let i = quietIndex(game.date, Q.n, lines.length, Q.last);
+  if (!fresh(game, lines[i])) i = lines.findIndex(l => fresh(game, l));
+  if (i < 0) return;
+  once(game, lines[i]);
   game.thought = her ? { text: herWords(lines[i], game.who), t: TUNE.asPeanut.thoughts.for, pop: true, quiet: true }
     : { text: lines[i], t: TUNE.ownerDay.thoughts.for, pop: true, who: 'you', quiet: true };
   game.events.push('quiet:thought');

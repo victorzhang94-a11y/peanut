@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { box, blob, strip } from './batch.js?v=e8f617c';
-import { kitFor } from './furniture.js?v=e8f617c';
-import { PAL } from './palette.js?v=e8f617c';
+import { box, blob, strip } from './batch.js?v=49f6089';
+import { kitFor } from './furniture.js?v=49f6089';
+import { PAL } from './palette.js?v=49f6089';
 
 export function drawYard(b, data, wallAt) {
   const small = (g, c) => b.props.add(g, c);

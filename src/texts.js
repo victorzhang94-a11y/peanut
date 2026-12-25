@@ -1,13 +1,14 @@
-import { roomAt } from './game.js?v=e8f617c';
-import { ownerPicks } from './ownerday.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { TEXTS, FROM, MISSED, VAC_AT, NOT_HOT_AT } from './ownerwords.js?v=e8f617c';
-import { named } from './lang.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { OTHER, NAMES } from './helper.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { sayable } from './withher.js?v=e8f617c';
-import { acting } from './doing.js?v=e8f617c';
+import { roomAt } from './game.js?v=49f6089';
+import { ownerPicks } from './ownerday.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { TEXTS, FROM, MISSED, VAC_AT, NOT_HOT_AT } from './ownerwords.js?v=49f6089';
+import { named } from './lang.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { OTHER, NAMES } from './helper.js?v=49f6089';
+import { startOf } from './work.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { sayable } from './withher.js?v=49f6089';
+import { acting } from './doing.js?v=49f6089';
 
 const EPS = 1e-6;
 export const ICON = { delivery: '📦 ', app: '📱 ', partner: '💬 ', meeting: '💼 ', call: '💼 ' };
@@ -100,7 +101,7 @@ function missedWork(game, T, X) {
   for (const s of SESSIONS) {
     if (T.missed[s] || !w.over[s] || !w.stats[s] || !(w.stats[s + 'Late'] >= Math.round(TUNE.work[s][1] * 60))) continue;
     T.missed[s] = true;
-    T.due.push({ at: TUNE.work[s][0] + TUNE.work[s][1] + X.missedAfter / 60, kind: s, i: missedPick(game.date, s), state: 'due' });
+    T.due.push({ at: startOf(game, s) + TUNE.work[s][1] + X.missedAfter / 60, kind: s, i: missedPick(game.date, s), state: 'due' });
   }
 }
 

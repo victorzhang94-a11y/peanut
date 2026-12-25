@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { followJoints } from './skin.js?v=e8f617c';
-import { popped } from './pop.js?v=e8f617c';
+import { followJoints } from './skin.js?v=49f6089';
+import { popped } from './pop.js?v=49f6089';
 
 const BLUE = '#35607a', DEEP = '#2b5069', CREAM = '#d8cfa8';
 const MID = -0.015;

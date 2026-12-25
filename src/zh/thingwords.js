@@ -25,7 +25,7 @@ export const DEFS = {
 };
 
 export const WORK = {
-  desk: '工作', phone: '看手机', meeting: '早会', call: '下午的电话会', leave: '离开', later: '等会儿',
+  desk: '工作', phone: '看手机', meeting: '早会', call: '下午的电话会', leave: '离开', later: '等会儿', takes: '要花{n}分钟',
   listening: '听着呢…', clear: '一切安静。没人找你。', heard: '他们听见她了！', nudge: '她在拱你',
   meetingOn: '开会了！', callOn: '电话会开始了！', late: '不好意思，我迟到了！', meetingMissed: '错过了早会', callMissed: '错过了电话会',
   coffee: '咖啡时间 ☕',

@@ -1,8 +1,8 @@
-import { slide, glide } from '../geom.js?v=e8f617c';
-import { createStall, unstick } from '../unstick.js?v=e8f617c';
-import { ease, easeAngle } from '../ease.js?v=e8f617c';
-import { route, herRects } from '../route.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
+import { slide, glide } from '../geom.js?v=49f6089';
+import { createStall, unstick } from '../unstick.js?v=49f6089';
+import { ease, easeAngle } from '../ease.js?v=49f6089';
+import { route, herRects } from '../route.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
 
 export const ACCEL = 4, STOP = 10;
 export const ARRIVE = 3;

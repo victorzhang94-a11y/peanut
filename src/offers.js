@@ -1,20 +1,24 @@
-import { los, inRect } from './geom.js?v=e8f617c';
-import { doorContext } from './context.js?v=e8f617c';
-import { manualReach } from './doors.js?v=e8f617c';
-import { feedDue, okayDue, atMeal } from './peanut.js?v=e8f617c';
-import { crateBreakfast } from './peanut/home.js?v=e8f617c';
-import { stepsMeal, foodDue, handsFull } from './feeding.js?v=e8f617c';
-import { bedSide } from './owner.js?v=e8f617c';
-import { canCuddle, canLieIn } from './liein.js?v=e8f617c';
-import { lazySpot } from './scenery.js?v=e8f617c';
-import { openNear, youIdle, youFree } from './ownerday.js?v=e8f617c';
-import { lostAt, lostAsked } from './lostthings.js?v=e8f617c';
-import { nextBox, parcelHeld, islandTop } from './nextparcel.js?v=e8f617c';
-import { openCell } from './route.js?v=e8f617c';
-import { cupOffer } from './coffee.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { fenceLocked } from './peanut/social.js?v=e8f617c';
-import { backDoor, backOffer } from './peanut/backdoor.js?v=e8f617c';
+import { los, inRect } from './geom.js?v=49f6089';
+import { doorContext } from './context.js?v=49f6089';
+import { manualReach } from './doors.js?v=49f6089';
+import { feedDue, okayDue, atMeal } from './peanut.js?v=49f6089';
+import { crateBreakfast } from './peanut/home.js?v=49f6089';
+import { inCrate } from './peanut/morning.js?v=49f6089';
+import { stepsMeal, foodDue, handsFull } from './feeding.js?v=49f6089';
+import { bedSide } from './owner.js?v=49f6089';
+import { canCuddle, canLieIn } from './liein.js?v=49f6089';
+import { lazySpot } from './scenery.js?v=49f6089';
+import { openNear, youIdle, youFree } from './ownerday.js?v=49f6089';
+import { lostAt, lostAsked } from './lostthings.js?v=49f6089';
+import { nextBox, parcelHeld, islandTop } from './nextparcel.js?v=49f6089';
+import { openCell } from './route.js?v=49f6089';
+import { cupOffer } from './coffee.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { fenceLocked } from './peanut/social.js?v=49f6089';
+import { backDoor, backOffer } from './peanut/backdoor.js?v=49f6089';
+import { chewDue } from './ownerneeds.js?v=49f6089';
+import { CHEW } from './ownerwords.js?v=49f6089';
+import { DODGY } from './dodgywords.js?v=49f6089';
 
 export function startOffers(game) {
   const you = [0, 0], her = [0, 0];
@@ -31,7 +35,7 @@ export function startOffers(game) {
     when: g => foodDue(g, 'foodFill'), rank: 3 };
   const foodDown = { key: 'foodDown', at: atBowl, reach: R, sight: true, when: g => foodDue(g, 'foodDown'), rank: 3 };
   const leadOn = { key: 'leadOn', at: atHer, reach: TUNE.peanut.leadReach, sight: g => g.leadRects,
-    when: g => g.leadAt === 'hand' && !g.dog.onLead && !g.owner.swimming && !atMeal(g.dog) && !handsFull(g) &&
+    when: g => g.leadAt === 'hand' && !g.dog.onLead && !g.owner.swimming && !atMeal(g.dog) && !handsFull(g) && !(g.parkChaosOn && !g.crate.door.open && inCrate(g, g.dog)) &&
       (crateBreakfast(g) || (howFar(g, feed, g.owner) < 0 && howFar(g, foodUp, g.owner) < 0)) };
   Object.defineProperty(leadOn, 'rank', { get: () => (wantsLead(game) ? 1 : TUNE.things.rank + 0.5), enumerable: true });
   list.push(leadOn);
@@ -199,6 +203,7 @@ export function contextOffer(game) {
 
 export function contextView(game, v) {
   const o = contextOffer(game), how = o && o.how;
+  v.word = !o ? null : o.key === 'use:treats' && chewDue(game) ? CHEW.get : o.key === 'dealYes' ? DODGY.take[game.dodgy.deal] : null;
   v.how = o ? how || 'tap' : null;
   v.progress = how === 'hold' && o.job ? o.job.progress : 0;
 }

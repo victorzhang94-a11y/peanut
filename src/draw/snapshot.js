@@ -1,17 +1,18 @@
 import * as THREE from 'three';
-import { createWarm, renderWarm, warmAt } from './warm.js?v=e8f617c';
-import { syncSky } from './sky.js?v=e8f617c';
-import { HOUSE_LAMP } from './houselamp.js?v=e8f617c';
-import { glintAt, marks } from './jobs.js?v=e8f617c';
-import { animateWater } from './ground.js?v=e8f617c';
-import { followSun } from './world.js?v=e8f617c';
-import { updateFade, SEE } from './fade.js?v=e8f617c';
-import { poseDog } from './dog.js?v=e8f617c';
-import { followJoints } from './skin.js?v=e8f617c';
-import { poseOwner } from './person.js?v=e8f617c';
-import { mouthLook } from './chaos.js?v=e8f617c';
-import { couchSeat, LAP } from '../owner.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
+import { createWarm, renderWarm, warmAt } from './warm.js?v=49f6089';
+import { syncSky } from './sky.js?v=49f6089';
+import { HOUSE_LAMP, HOUSE_SUN } from './houselamp.js?v=49f6089';
+import { glintAt, marks } from './jobs.js?v=49f6089';
+import { animateWater } from './ground.js?v=49f6089';
+import { followSun } from './world.js?v=49f6089';
+import { updateFade, SEE } from './fade.js?v=49f6089';
+import { poseDog } from './dog.js?v=49f6089';
+import { followJoints } from './skin.js?v=49f6089';
+import { poseOwner } from './person.js?v=49f6089';
+import { mouthLook } from './chaos.js?v=49f6089';
+import { couchSeat, LAP } from '../owner.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
+import { roundBox } from './rounded.js?v=49f6089';
 
 const GLOW = '#ffb35c', LAMP_Y = 0.05;
 const ASLEEP = { neck: 0.55, head: 0.35, turn: 0.6, tail: -0.9, round: -0.5 };
@@ -191,7 +192,7 @@ function back(kept) {
   }
 }
 function skyParts(sky, view, scene) {
-  const list = [[sky, 'tuck'], [HOUSE_LAMP, 'k'], [view, 'sunDir'], [view.sun, 'color'], [view.sun, 'intensity'], [scene, 'background'],
+  const list = [[sky, 'tuck'], [HOUSE_LAMP, 'k'], [HOUSE_SUN, 'k'], [view, 'sunDir'], [view.sun, 'color'], [view.sun, 'intensity'], [scene, 'background'],
     [scene.fog, 'color'], [view.haze && view.haze.material, 'color']];
   if (view.hemi) list.push([view.hemi, 'color'], [view.hemi, 'groundColor'], [view.hemi, 'intensity']);
   for (const m of sky.house) list.push([m, 'visible'], [m.material, 'opacity']);
@@ -264,14 +265,14 @@ function toURL(px, w, h, quality, ipx) {
   sg.putImageData(flipped(sg, ipx, iw, ih), 0, 0);
   g.save();
   g.shadowColor = 'rgba(20, 10, 0, 0.55)'; g.shadowBlur = I.round; g.fillStyle = '#000';
-  g.beginPath(); g.roundRect(x, y, iw, ih, I.round); g.fill();
+  g.beginPath(); roundBox(g, x, y, iw, ih, I.round); g.fill();
   g.restore();
   g.save();
-  g.beginPath(); g.roundRect(x, y, iw, ih, I.round); g.clip();
+  g.beginPath(); roundBox(g, x, y, iw, ih, I.round); g.clip();
   g.drawImage(small, x, y);
   g.restore();
   g.lineWidth = I.border; g.strokeStyle = 'rgba(255, 236, 205, 0.9)';
-  g.beginPath(); g.roundRect(x, y, iw, ih, I.round); g.stroke();
+  g.beginPath(); roundBox(g, x, y, iw, ih, I.round); g.stroke();
   return canvas.toDataURL('image/jpeg', quality);
 }
 function flipped(g, px, w, h) {

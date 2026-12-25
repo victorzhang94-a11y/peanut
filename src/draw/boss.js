@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { Batch, box } from './batch.js?v=e8f617c';
-import { makePerson, posePerson } from './person.js?v=e8f617c';
-import { makeStars, poseStars, mud } from './people.js?v=e8f617c';
-import { bossOn, limping, stained } from '../boss.js?v=e8f617c';
-import { YARD, windOf, thongAt, lidLane, inReach } from '../bossfight.js?v=e8f617c';
-import { PLACES } from '../dodgyhouse.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { spring } from '../ease.js?v=e8f617c';
-import { goonPiece, drawGoons, goonPoses, hideGoons, GOON_PIECES } from './bossgoons.js?v=e8f617c';
+import { Batch, box } from './batch.js?v=49f6089';
+import { makePerson, posePerson } from './person.js?v=49f6089';
+import { makeStars, poseStars, mud } from './people.js?v=49f6089';
+import { bossOn, limping, stained } from '../boss.js?v=49f6089';
+import { YARD, windOf, thongAt, lidLane, inReach } from '../bossfight.js?v=49f6089';
+import { PLACES } from '../dodgyhouse.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
+import { spring } from '../ease.js?v=49f6089';
+import { goonPiece, drawGoons, goonPoses, hideGoons, GOON_PIECES } from './bossgoons.js?v=49f6089';
 
 const LAM = new THREE.MeshLambertMaterial({ vertexColors: true });
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), sm = u => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a));

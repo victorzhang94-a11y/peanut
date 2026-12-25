@@ -1,14 +1,14 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { cue } from './react.js?v=e8f617c';
-import { los } from './geom.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { clockHours, setClock } from './day.js?v=e8f617c';
-import { atHome } from './peanut/player.js?v=e8f617c';
-import { indoorsAt } from './peanut/needs.js?v=e8f617c';
-import { said } from './quiet.js?v=e8f617c';
-import { openCell } from './route.js?v=e8f617c';
-import { PAIRS } from './ownlifewords.js?v=e8f617c';
-import { sayable } from './withher.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { los } from './geom.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { clockHours, setClock } from './day.js?v=49f6089';
+import { atHome } from './peanut/player.js?v=49f6089';
+import { indoorsAt } from './peanut/needs.js?v=49f6089';
+import { said } from './quiet.js?v=49f6089';
+import { openCell } from './route.js?v=49f6089';
+import { PAIRS } from './ownlifewords.js?v=49f6089';
+import { sayable, fresh, once } from './withher.js?v=49f6089';
 
 const EPS = 1e-9;
 const T = () => TUNE.ownLife;
@@ -279,10 +279,11 @@ function pairStep(game, L, moment, dt) {
   if (L.pend && (L.pend.t += dt) > X.wait + EPS) L.pend = null;
   if (L.pend && clear(game) && home(game)) {
     const kind = L.pend.kind, list = PAIRS[kind], n = L.pairN[kind] || 0;
-    const i = Math.floor(dateRand(game.date, 'pair:' + kind + ':' + n)() * list.length) % list.length;
+    let i = Math.floor(dateRand(game.date, 'pair:' + kind + ':' + n)() * list.length) % list.length;
+    for (let j = 0; j < list.length && !fresh(game, list[i][0]); j++) i = (i + 1) % list.length;
     const d = game.dog, o = game.owner, q = game.helper.p, first = apart(o, d) <= apart(q, d) ? o : q;
     L.pend = null;
-    if (!sayable(game, list[i][0], first)) return;
+    if (!sayable(game, list[i][0], first) || !once(game, list[i][0])) return;
     L.pairN[kind] = n + 1;
     L.pair = { kind, i, a: first, b: first === o ? q : o, phase: 'a', t: 0, line: null };
     L.pair.line = say(game, L.pair.a, list[i][0]);

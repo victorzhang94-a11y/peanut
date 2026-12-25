@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/thingwords.js?v=e8f617c';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/thingwords.js?v=49f6089';
 
 export const DEFS_EN = {
   couch: { name: 'couch', icon: '🛋️', label: 'Sit on the couch', off: 'Stand up', kind: 'sit', react: 'lap' },
@@ -29,7 +29,7 @@ export const DEFS_EN = {
 export const DEFS = overlay(DEFS_EN, ZH.DEFS);
 export const IDS = Object.keys(DEFS);
 export const WORK_EN = {
-  desk: 'Work', phone: 'On your phone', meeting: 'Morning meeting', call: 'Afternoon call', leave: 'Leave', later: 'Later',
+  desk: 'Work', phone: 'On your phone', meeting: 'Morning meeting', call: 'Afternoon call', leave: 'Leave', later: 'Later', takes: 'takes {n} min',
   listening: 'Listening…', clear: 'All quiet. Nothing needs you.', heard: 'They heard her!', nudge: "She's nudging you",
   meetingOn: 'Your meeting is on!', callOn: 'Your call is on!', late: 'Sorry I\'m late!', meetingMissed: 'Missed the meeting', callMissed: 'Missed the call',
   coffee: 'Coffee time ☕',

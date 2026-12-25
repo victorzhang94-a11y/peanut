@@ -1,12 +1,13 @@
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { NEEDS, NEEDS_EN } from './ownerwords.js?v=e8f617c';
-import { textLine } from './texts.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { deskFor } from './work.js?v=e8f617c';
-import { lunchAt } from './cook.js?v=e8f617c';
-import { placeOf } from './daily.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { sayable } from './withher.js?v=e8f617c';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { NEEDS, NEEDS_EN, CHEW } from './ownerwords.js?v=49f6089';
+import { cue } from './react.js?v=49f6089';
+import { textLine } from './texts.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { deskFor, startOf } from './work.js?v=49f6089';
+import { lunchAt } from './cook.js?v=49f6089';
+import { placeOf } from './daily.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { sayable } from './withher.js?v=49f6089';
 
 export const MOMENTS = ['coffee', 'walk', 'meeting', 'lunch', 'call', 'play', 'dinner'];
 const EPS = 1e-6;
@@ -18,6 +19,7 @@ const OVEN = NEEDS_EN.dinner.findIndex(x => x.includes('by the oven'));
 export const outWithHer = game => !!game.owner && Number.isFinite(game.fence) && game.owner.z < game.fence;
 
 export function needLine(date, kind, game = null) {
+  if (kind === 'meeting' && game && game.work && game.work.moved) return NEEDS.meetingPushed[0];
   if (kind === 'meeting' && game && outWithHer(game)) return NEEDS.meetingOut[0];
   const l = NEEDS[kind], i = Math.min(l.length - 1, Math.floor(dateRand(date, 'need:' + kind)() * l.length)), line = game && !sayable(game, l[i]) ? l.find(x => sayable(game, x)) || l[i] : l[i];
   if (kind !== 'dinner' || !game || !game.feed || i !== OVEN) return line;
@@ -48,6 +50,7 @@ function pointless(game, kind) {
     return !!(day && (day.out || (day.stats && day.stats.walks > 0))) || !!(game.dog && game.dog.onLead) || game.leadAt !== 'hook';
   }
   if (kind === 'lunch') return !!(game.ownerDay.cook && game.ownerDay.cook.done);
+  if (kind === 'call' && game.ownerDay.needs && game.ownerDay.needs.chewed) return true;
   if (kind === 'meeting' || kind === 'call') { const w = game.work; return !!(w && w.now === kind && w.joined); }
   return false;
 }
@@ -57,20 +60,35 @@ function show(game, kind, at) {
   game.events.push('my:need');
 }
 
+const atOf = (game, kind) => (kind === 'meeting' && game.work && game.work.moved ? startOf(game, kind) - TUNE.work.push.soon : TUNE.ownerDay.needs.at[kind]);
 export function needOver(game, kind) {
   const N = game.day && TUNE.ownerDay.needs;
-  return !N || clockHours(game.day) >= N.at[kind] + N.late - EPS || pointless(game, kind);
+  return !N || clockHours(game.day) >= atOf(game, kind) + N.late - EPS || pointless(game, kind);
 }
+
+export const chewDue = game => {
+  const N = game.ownerDay && game.ownerDay.needs;
+  return !!N && !!game.parkChaosOn && !game.asPeanut && N.spent.has('call') && !needOver(game, 'call');
+};
 
 export function stepNeeds(game) {
   const N = game.ownerDay && game.ownerDay.needs;
   if (!N || game.asPeanut || !game.day || game.day.ended) return;
+  if (N.jar) {
+    N.jar = false;
+    if (chewDue(game)) {
+      N.chewed = true;
+      cue(game.dog, 'chew', TUNE.ownerDay.needs.chewFor);
+      game.thought = { text: CHEW.got, t: TUNE.ownerDay.thoughts.for, pop: true, who: 'you' };
+      game.events.push('my:thought');
+    }
+  }
   const th = game.thought;
   if (th && th.need && near(game, th.at)) { game.thought = null; game.events.push('my:need:there'); }
   const T = TUNE.ownerDay.needs, hour = clockHours(game.day);
   for (const kind of MOMENTS) {
-    if (N.spent.has(kind) || hour < T.at[kind] - EPS) continue;
-    if (hour >= T.at[kind] + T.late - EPS || pointless(game, kind)) { N.spent.add(kind); continue; }
+    if (N.spent.has(kind) || hour < atOf(game, kind) - EPS || (kind === 'meeting' && game.work && game.work.moved && outWithHer(game))) continue;
+    if (hour >= atOf(game, kind) + T.late - EPS || pointless(game, kind)) { N.spent.add(kind); continue; }
     if (game.owner.inBed || game.thought || textLine(game)) return;
     const at = needPlace(game, kind);
     N.spent.add(kind);

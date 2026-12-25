@@ -1,12 +1,12 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { cue, crumbsAt, scuffsAt, TOYS, gateZ } from './react.js?v=e8f617c';
-import { los } from './geom.js?v=e8f617c';
-import { thingsOf } from './things.js?v=e8f617c';
-import { pester, walkAgain, busy, plateDown, mealOver, caughtWaits, freeForHer, dropForHer } from './ownerbrain.js?v=e8f617c';
-import { atHome } from './peanut/player.js?v=e8f617c';
-import { go } from './peanut/core.js?v=e8f617c';
-import { putLeadOn } from './peanut.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { cue, crumbsAt, scuffsAt, TOYS, gateZ } from './react.js?v=49f6089';
+import { los } from './geom.js?v=49f6089';
+import { thingsOf } from './things.js?v=49f6089';
+import { pester, walkAgain, busy, plateDown, mealOver, caughtWaits, freeForHer, dropForHer } from './ownerbrain.js?v=49f6089';
+import { atHome } from './peanut/player.js?v=49f6089';
+import { go } from './peanut/core.js?v=49f6089';
+import { putLeadOn } from './peanut.js?v=49f6089';
 
 export const MOMENTS_PEANUT = ['treatJar', 'secondWalk', 'onBed'];
 const EPS = 1e-9;
@@ -98,9 +98,9 @@ export function moodDoes(game) {
     if (home && S.doorRest <= 0 && !d.flapShut && !d.loose && herIn(game) && !busy(b, game) && !b.next) return 'shutDoor';
     return null;
   }
-  if (!good(M)) return null;
-  if (MORNING.has(b.phase)) return 'outEarly';
+  if (good(M) && MORNING.has(b.phase)) return 'outEarly';
   if (o.couch === 'sit') return 'couch';
+  if (!good(M)) return null;
   if (lunching(b) && !S.shared && d.state === 'steer' && Math.hypot(d.x - o.x, d.z - o.z) <= T.shareNear) return 'share';
   const W = P.wants, toy = !!W && !!W.up && W.up.id === 'toy' && Math.hypot(d.x - o.x, d.z - o.z) <= T.playNear;
   if (home && S.playRest <= 0 && (S.playDue || toy) && !busy(b, game) && !b.next && !d.onLead && !d.loose) return 'play';

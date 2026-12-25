@@ -1,7 +1,7 @@
-import { deskFor } from './work.js?v=e8f617c';
-import { OTHER } from './helper.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { deskFor } from './work.js?v=49f6089';
+import { OTHER } from './helper.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 const EPS = 1e-9;
 const T = () => TUNE.inUse;

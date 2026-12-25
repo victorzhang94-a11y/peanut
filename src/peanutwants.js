@@ -1,16 +1,17 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { cue, crumbsAt, scuffsAt, TOYS, gateZ } from './react.js?v=e8f617c';
-import { atDesk, deskFor } from './work.js?v=e8f617c';
-import { go, wrap } from './peanut/core.js?v=e8f617c';
-import { easeAngle } from './ease.js?v=e8f617c';
-import { atHome } from './peanut/player.js?v=e8f617c';
-import { couchFront, couchSeat, LAP } from './owner.js?v=e8f617c';
-import { moodDoes, askPlay } from './ownermood.js?v=e8f617c';
-import { HINTS, fillWho } from './peanutwords.js?v=e8f617c';
-import { tableSpot, swimmerIn } from './peanut/home.js?v=e8f617c';
-import { grubbyOn } from './grubby.js?v=e8f617c';
-import { uproarLevel } from './parkuproar.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { cue, crumbsAt, scuffsAt, TOYS, gateZ } from './react.js?v=49f6089';
+import { atDesk, deskFor } from './work.js?v=49f6089';
+import { go, wrap } from './peanut/core.js?v=49f6089';
+import { easeAngle } from './ease.js?v=49f6089';
+import { atHome } from './peanut/player.js?v=49f6089';
+import { couchFront, couchSeat, LAP } from './owner.js?v=49f6089';
+import { moodDoes, askPlay } from './ownermood.js?v=49f6089';
+import { HINTS, SAY, fillWho } from './peanutwords.js?v=49f6089';
+import { tableSpot, swimmerIn } from './peanut/home.js?v=49f6089';
+import { grubbyOn } from './grubby.js?v=49f6089';
+import { inRect } from './geom.js?v=49f6089';
+import { uproarLevel } from './parkuproar.js?v=49f6089';
 
 export const HER_WANTS = ['breakfast', 'walk', 'cat', 'lap', 'bed', 'bin', 'couch', 'toy', 'offComputer', 'hide'];
 const MORNING = new Set(['bed', 'letIn', 'coffee', 'grab', 'clip', 'out']);
@@ -23,7 +24,7 @@ const CUSHION = 0.4;
 export function createWants() {
   const got = {}, rest = {}, came = {};
   for (const id of HER_WANTS) { got[id] = false; rest[id] = 0; came[id] = false; }
-  return { up: null, got, rest, came, gapT: 0, nag: 0, out: [], thrown: false, noT: 0, look: [0, 0], whineAt: -Infinity,
+  return { up: null, got, rest, came, gapT: 0, nag: 0, out: [], thrown: false, noT: 0, lapT: 0, inLap: false, look: [0, 0], whineAt: -Infinity,
     voice: 0, toyAt: -Infinity, hinted: false, hint: null, hintText: null, ask: null };
 }
 
@@ -40,7 +41,7 @@ export function stepHerWants(game, dt) {
   for (const id of HER_WANTS) if (W.rest[id] > 0) W.rest[id] -= dt;
   if (ev.includes('thrown') || ev.includes('kicked')) W.thrown = true;
   nags(game, P, W, A, dt);
-  lap(game, P, W, A);
+  lap(game, P, W, A, dt);
   if (EATING.has(d.state) && game.meal.which !== 'dinner') P.ate = true;
   for (const id of HER_WANTS) if (!W.got[id] && W.came[id] && gotNow(game, P, W, id, ev)) got(game, P, W, id);
   if (!W.up && W.gapT <= 0) {
@@ -140,7 +141,7 @@ function due(game, P, W, id) {
     case 'breakfast': return home && !P.ate && (!P.meal.done || (game.meal.down && game.meal.left > 0));
     case 'walk': return MORNING.has(b.phase) && hour >= A.from.walk - EPS;
     case 'cat': { const c = game.calls && game.calls.list.cat; return home && !!c && c.on && (c.phase === 'walk' || c.phase === 'sit'); }
-    case 'lap': return home && o.couch === 'sit';
+    case 'lap': return home && o.couch === 'sit' && moodDoes(game) === 'couch';
     case 'bed': return home && hour >= A.from.bed - EPS && !o.inBed;
     case 'bin': { const w = P.chaos.wrecks.find(q => q.what === 'bin'); return home && hour >= A.from.bin - EPS && !!w && !w.done; }
     case 'couch': return home && hour >= A.from.couch - EPS && o.couch !== 'sit';
@@ -157,7 +158,7 @@ function gotNow(game, P, W, id, ev) {
     case 'breakfast': return EATING.has(d.state) && game.meal.which !== 'dinner';
     case 'walk': return b.phase === 'go' && d.z < gateZ(game);
     case 'cat': return ev.includes('calls:hiss') || ev.includes('chase:cat');
-    case 'lap': return d.state === 'lap' && !!d.thing && !!d.thing.at;
+    case 'lap': return d.state === 'lap' && !!d.thing && !!d.thing.at && d.thing.who === 'him';
     case 'bed': return d.state === 'bedJump';
     case 'bin': return ev.includes('wreck:bin');
     case 'couch': return ev.includes('wreck:couch') || ev.includes('hop:couch');
@@ -223,33 +224,68 @@ function voice(game, W, A, k) {
   else if (k > W.voice) { W.nag += k - W.voice; W.voice = k; }
 }
 
-function lap(game, P, W, A) {
+function lap(game, P, W, A, dt) {
   const d = game.dog, o = game.owner, s = game.steer;
-  if (!lapNear(game) || !s) return;
-  const dx = o.x - d.x, dz = o.z - d.z, r = Math.hypot(dx, dz);
-  if (r < 1e-6 || (s.x * dx + s.z * dz) / r < TUNE.asPeanut.bedPush) return;
-  lapUp(game, W, A);
+  if (d.state === 'lap' && d.thing.who === 'them' && !themSat(game)) go(d, 'steer', game);
+  const mine = d.state === 'lap' && !!d.thing.at && d.thing.who === 'him' && o.couch === 'sit';
+  if (mine !== W.inLap) { W.inLap = mine; o.handOn = mine; }
+  const at = s ? lapNear(game) : null, dx = at ? at.x - d.x : 0, dz = at ? at.z - d.z : 0, r = Math.hypot(dx, dz);
+  if (!at || r < 1e-6 || (s.x * dx + s.z * dz) / r < TUNE.asPeanut.bedPush) { W.lapT = 0; return; }
+  W.lapT += dt;
+  if (W.lapT >= A.lapPush - EPS) { W.lapT = 0; lapUp(game, W, A, at); }
+}
+const LAP_AT = { who: 'him', x: 0, z: 0, lapX: 0, lapZ: 0 };
+function themSat(game) {
+  const h = game.helper, q = h && h.at;
+  return !!q && (q === h.w.couch || q === h.w.couchMid) && h.seat === q && Math.hypot(h.p.x - q.x, h.p.z - q.z) < 0.05;
 }
 function lapNear(game) {
-  const d = game.dog, o = game.owner;
-  if (o.couch !== 'sit' || d.state !== 'steer' || d.onLead || !o.seat) return false;
-  const f = couchFront(o.seat);
-  return Math.hypot(f[0] - d.x, f[1] - d.z) <= TUNE.asPeanut.wants.lapReach;
+  const d = game.dog, o = game.owner, A = TUNE.asPeanut.wants, w = game.world, u = game.asPeanut.wants.up;
+  if (d.state !== 'steer' || d.onLead || d.collar) return null;
+  const seat = o.couch === 'sit' && o.seat ? couchSeat(o.seat) : null, f = seat && couchFront(o.seat);
+  let him = !!seat && Math.hypot(f[0] - d.x, f[1] - d.z) <= A.lapReach, them = false;
+  if (inRect(d.x, d.z, w.rooms.living) && couchGap(w, d.x, d.z) <= TUNE.asPeanut.grabReach + EPS) {
+    him = him || (!!seat && Math.hypot(seat[0] - d.x, seat[1] - d.z) <= A.lapFar);
+    them = themSat(game) && Math.hypot(game.helper.p.x - d.x, game.helper.p.z - d.z) <= A.lapFar;
+  }
+  if (!him && !them) return null;
+  const L = LAP_AT, h = them ? game.helper.p : null;
+  if (him && them && !(u && u.id === 'lap')) him = Math.hypot(seat[0] - d.x, seat[1] - d.z) <= Math.hypot(h.x - d.x, h.z - d.z) + A.lapHis;
+  L.who = him ? 'him' : 'them';
+  L.x = him ? seat[0] : h.x; L.z = him ? seat[1] : h.z;
+  L.lapX = L.x + (him ? LAP : -LAP); L.lapZ = L.z;
+  return L;
 }
+function couchGap(w, x, z) {
+  let g = Infinity;
+  for (const t of w.things) {
+    if (t.kind !== 'couch' && t.kind !== 'ottoman') continue;
+    g = Math.min(g, Math.hypot(Math.max(0, Math.abs(x - t.x) - t.w / 2), Math.max(0, Math.abs(z - t.z) - t.d / 2)));
+  }
+  return g;
+}
+export const lapHere = game => atHome(game, game.dog.x, game.dog.z) && !!lapNear(game);
 export function lapTry(game) {
-  const P = game.asPeanut, W = P && P.wants;
-  if (W && lapNear(game)) lapUp(game, W, TUNE.asPeanut.wants, P.ev);
+  const P = game.asPeanut, W = P && P.wants, at = W && lapNear(game);
+  if (at) lapUp(game, W, TUNE.asPeanut.wants, at, P.ev);
 }
-function lapUp(game, W, A, evs = game.events) {
-  const d = game.dog, o = game.owner, f = couchFront(o.seat);
-  if (moodDoes(game) === 'couch') {
-    const th = d.thing, seat = couchSeat(o.seat);
-    th.id = 'couch'; th.wind = 0; th.x = f[0]; th.z = f[1]; th.lapX = seat[0] + LAP; th.lapZ = seat[1]; th.lx = seat[0]; th.lz = seat[1];
-    th.at = false; th.carry = false; th.left = 0;
-    go(d, 'lap', game);
+export function lapDown(game) {
+  if (game.dog.state !== 'lap') return false;
+  go(game.dog, 'steer', game);
+  return true;
+}
+function lapUp(game, W, A, at, evs = game.events) {
+  const d = game.dog, th = d.thing, p = at.who === 'him' ? game.owner : game.helper.p;
+  if (at.who === 'him' && moodDoes(game) !== 'couch') {
+    if (!(W.noT > 0)) { game.msg.text = SAY.notLap; game.msg.left = TUNE.game.msgSeconds; }
+    no(game, W, A, evs);
     return;
   }
-  no(game, W, A, evs);
+  Object.assign(th, { id: 'couch', who: at.who, wind: 0, x: d.x, z: d.z, lapX: at.lapX, lapZ: at.lapZ, lx: at.x, lz: at.z, carry: false, left: 0 });
+  go(d, 'lap', game);
+  th.at = true;
+  cue(p, 'smile'); cue(d, 'wiggle');
+  evs.push('lap:up');
 }
 function no(game, W, A, evs = game.events) {
   if (W.noT > 0) return;
@@ -294,14 +330,14 @@ function ask(game, P, W, A, d, ev, dt) {
 export function wantKey(game, P, upOnly) {
   const d = game.dog, u = P.wants && P.wants.up ? P.wants.up.id : null;
   if (d.state !== 'steer' || d.onLead || d.collar || !atHome(game, d.x, d.z)) return null;
+  if ((!upOnly || u === 'lap') && lapNear(game)) return 'pLap';
   if ((!upOnly || u === 'couch') && couchHop(game, P)) { P.chaosAt = P.chaos.couch; return 'pHop'; }
   if ((!upOnly || u === 'bed') && bedNear(game, P)) return 'pBed';
-  if ((!upOnly || u === 'lap') && lapNear(game)) return 'pLap';
   return null;
 }
 function couchHop(game, P) {
   const C = P.chaos, w = C && C.couch, d = game.dog;
-  if (!w || game.owner.couch || (!w.done && (C.muddy > 0 || P.sandy > 0 || grubbyOn(game)))) return false;
+  if (!w || game.owner.couch || !inRect(d.x, d.z, game.world.rooms.living) || (!w.done && (C.muddy > 0 || P.sandy > 0 || grubbyOn(game)))) return false;
   const r = w.rect, gx = Math.max(r[0] - d.x, 0, d.x - r[2]), gz = Math.max(r[1] - d.z, 0, d.z - r[3]);
   return Math.hypot(gx, gz) <= TUNE.asPeanut.grabReach;
 }

@@ -1,8 +1,8 @@
-import { clockHours } from './day.js?v=e8f617c';
-import { scheduleOf } from './helper.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { inRect } from './geom.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { clockHours } from './day.js?v=49f6089';
+import { scheduleOf } from './helper.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { inRect } from './geom.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 const EPS = 1e-6;
 const T = () => TUNE.houseDay;

@@ -1,32 +1,32 @@
-import { inRect, slide } from './geom.js?v=e8f617c';
-import { go } from './peanut/core.js?v=e8f617c';
-import { following } from './peanut/player.js?v=e8f617c';
-import { onLawn } from './peanut/needs.js?v=e8f617c';
-import { sceneryLayout } from './scenery.js?v=e8f617c';
-import { neighbourLayout } from './neighbours.js?v=e8f617c';
-import { tableEdge, tableGap, familySays, tapBowl, clothPulled } from './parkplaces.js?v=e8f617c';
-import { placeOf, binsOut } from './daily.js?v=e8f617c';
-import { stashDrop } from './peanutschemes.js?v=e8f617c';
-import { walkContext } from './peanutwalk.js?v=e8f617c';
-import { soilStep } from './nextdoor.js?v=e8f617c';
-import { keepIn, cue, fxSlot } from './react.js?v=e8f617c';
-import { grabMail } from './postmail.js?v=e8f617c';
-import { knockFlat, onLadder, layDrop, muddy, benchCouple, coupleAbout, wetted, standUp, frisbeeMate, frisbeeAbout, MATE, courtKids, kickabout, kickHours } from './people.js?v=e8f617c';
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { giveBack, parkWreck } from './parkuproar.js?v=e8f617c';
-import { grubbyOn } from './grubby.js?v=e8f617c';
-import { NAMES } from './helper.js?v=e8f617c';
-import { SAY } from './peanutwords.js?v=e8f617c';
-import { walkOpen } from './herwalks.js?v=e8f617c';
-import { areaRects, areaAt } from './areas.js?v=e8f617c';
-import { dodgyItems, farBack } from './dodgydeal.js?v=e8f617c';
-import { lapAt } from './farstreet.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
-import { tossing, untoss, pointOf, discY } from './ballplay.js?v=e8f617c';
+import { inRect, slide } from './geom.js?v=49f6089';
+import { go } from './peanut/core.js?v=49f6089';
+import { following } from './peanut/player.js?v=49f6089';
+import { onLawn } from './peanut/needs.js?v=49f6089';
+import { sceneryLayout } from './scenery.js?v=49f6089';
+import { neighbourLayout } from './neighbours.js?v=49f6089';
+import { tableEdge, tableGap, familySays, tapBowl, clothPulled } from './parkplaces.js?v=49f6089';
+import { placeOf, binsOut } from './daily.js?v=49f6089';
+import { stashDrop } from './peanutschemes.js?v=49f6089';
+import { walkContext } from './peanutwalk.js?v=49f6089';
+import { soilStep } from './nextdoor.js?v=49f6089';
+import { keepIn, cue, fxSlot } from './react.js?v=49f6089';
+import { grabMail } from './postmail.js?v=49f6089';
+import { knockFlat, onLadder, layDrop, muddy, benchCouple, coupleAbout, wetted, standUp, frisbeeMate, frisbeeAbout, MATE, courtKids, kickabout, kickHours } from './people.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { giveBack, parkWreck } from './parkuproar.js?v=49f6089';
+import { grubbyOn } from './grubby.js?v=49f6089';
+import { NAMES } from './helper.js?v=49f6089';
+import { SAY } from './peanutwords.js?v=49f6089';
+import { walkOpen, leadShows } from './herwalks.js?v=49f6089';
+import { areaRects, areaAt } from './areas.js?v=49f6089';
+import { dodgyItems, farBack } from './dodgydeal.js?v=49f6089';
+import { lapAt } from './farstreet.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
+import { tossing, untoss, pointOf, discY } from './ballplay.js?v=49f6089';
 const smooth = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/peanutchaos.js?v=e8f617c';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/peanutchaos.js?v=49f6089';
 
 export const CRASH_EN = { you: 'Oof! Peanut!', kid: 'Hee hee! Peanut!', visitor: 'Ha! Hello to you too!' };
 export const CRASH = overlay(CRASH_EN, ZH.CRASH);
@@ -281,6 +281,15 @@ function leadNow(game, P, C) {
 }
 const LEAD_GRAB = new Set(['bed', 'letIn', 'coffee', 'grab']);
 const leadOpen = (game, P) => (game.leadAt === 'hook' ? !!P.brain && (LEAD_GRAB.has(P.brain.phase) || walkOpen(game, P.brain)) && !game.dog.onLead : game.leadAt === 'her');
+const TO_TAKE = { x: 0, z: 0, floor: false };
+export function leadToTake(game) {
+  const P = game.asPeanut, L = P && P.chaos && P.chaos.lead;
+  if (!L || !game.day || game.day.ended || !leadOpen(game, P)) return null;
+  const floor = game.leadAt === 'her';
+  if (floor ? L.state !== 'lying' : !leadShows(game)) return null;
+  TO_TAKE.x = L.x; TO_TAKE.z = L.z; TO_TAKE.floor = floor;
+  return TO_TAKE;
+}
 export function takeLead(game, P) {
   take(game, P, P.chaos.lead);
   game.leadAt = 'her';

@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { Batch, box } from './batch.js?v=e8f617c';
-import { screenPoint } from './characters.js?v=e8f617c';
-import { oncoming } from '../cars.js?v=e8f617c';
-import { ease } from '../ease.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
+import { Batch, box } from './batch.js?v=49f6089';
+import { screenPoint } from './characters.js?v=49f6089';
+import { oncoming } from '../cars.js?v=49f6089';
+import { ease } from '../ease.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
 
 const GLASS = '#26313a', TYRE = '#1b1c1e', RIM = '#8d9195', LAMP = '#f3ecc8', GRILLE = '#2a2b2d';
 export const CAR_LOOK = { GLASS, TYRE, RIM, LAMP, GRILLE };

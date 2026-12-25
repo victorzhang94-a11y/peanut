@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/dodgywords.js?v=e8f617c';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/dodgywords.js?v=49f6089';
 
 export const DODGY_EN = {
   names: { bloke: 'the man in the dressing gown', handy: 'the 3 am handyman', darren: 'Darren', her: "Darren's girlfriend", cop: 'a police officer', mate: 'somebody seeing a mate' },
@@ -8,8 +8,9 @@ export const DODGY_EN = {
     shoe: "One shoe. Good as new. The other one's on its way.",
     telly: "Good telly, that. Don't ask about the remote.",
     gnome: "Take the gnome. Please. He's been looking at me.",
-    fish: "He sings. You can't stop him. That's the beauty of it.",
+    fish: "Singing fish. You can't stop him. That's the beauty of it.",
   },
+  take: { mangoes: 'Take the mangoes', shoe: 'Take the shoe', telly: 'Take the telly', gnome: 'Take the gnome', fish: 'Take the fish' },
   yes: "Done. I'll drop it round. No returns.",
   no: "Suit yourself. It'll be gone by lunch.",
   stolen: 'Oi! She drives a hard bargain, that dog.',

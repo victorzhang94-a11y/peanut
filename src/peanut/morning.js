@@ -1,6 +1,7 @@
-import { easeAngle } from '../ease.js?v=e8f617c';
-import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=e8f617c';
-import { plan } from '../route.js?v=e8f617c';
+import { easeAngle } from '../ease.js?v=49f6089';
+import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=49f6089';
+import { plan, crateOpen } from '../route.js?v=49f6089';
+import { indoorsAt } from './needs.js?v=49f6089';
 
 export const ALFRESCO = 'dining-right-1';
 
@@ -22,6 +23,7 @@ export const states = {
       if (!dog.wiggling) {
         if (Math.hypot(t.x - dog.x, t.z - dog.z) > THERE) {
           const want = dog.stateT < GIVE_UP ? seek(dog, ctx, t.x, t.z, T.run) : null;
+          if (!want && ctx.parkChaosOn && ctx.crate && ctx.crate.door.open && !crateOpen(ctx)) { Object.assign(dog.nav, { fail: false, repathT: 0, bad: [] }); return move(dog, ctx, dt, [0, 0], STOP); }
           if (!want) return done(dog, ctx);
           return move(dog, ctx, dt, want, ACCEL);
         }
@@ -40,6 +42,23 @@ function done(dog, ctx) {
   dog.wiggling = false;
   dog.via = null;
   go(dog, next(dog), ctx);
+}
+
+export const inCrate = (ctx, dog) => { const c = ctx.world.crate; return Math.abs(dog.x - c.x) <= c.w / 2 && Math.abs(dog.z - c.z) <= c.d / 2; };
+
+export function upFirst(dog, ctx, ev) {
+  const crate = ctx.crate;
+  if (!ctx.parkChaosOn || !ctx.ownerDayOn || ctx.asPeanut || dog.player || !crate || !ctx.day || !ctx.owner) return;
+  if (!dog.letIn && !crate.door.open && !ctx.flags.crate && !dog.onLead && !dog.loose && !inCrate(ctx, dog)) {
+    Object.assign(crate.door, { open: true, t: 1 });
+    dog.letIn = 'self'; dog.gateShut = false;
+    if (dog.saidHi) dog.back = 'done';
+  }
+  if (dog.letIn !== 'self' || dog.saidHi || ctx.owner.inBed || dog.back || !indoorsAt(ctx, dog.x, dog.z)) return;
+  if (dog.state !== 'sleep' && dog.state !== 'roam') return;
+  dog.saidHi = true;
+  if (dog.state === 'sleep') ev.push('woke');
+  go(dog, 'hi', ctx);
 }
 
 export const comingIn = dog => (dog.state === 'hi' && dog.via) || null;

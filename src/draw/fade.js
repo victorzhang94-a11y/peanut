@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { spring, springRate } from '../ease.js?v=e8f617c';
-import { segHits } from '../geom.js?v=e8f617c';
-import { swaying, swayingShadow } from './wind.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
+import { spring, springRate } from '../ease.js?v=49f6089';
+import { segHits } from '../geom.js?v=49f6089';
+import { swaying, swayingShadow } from './wind.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
 
 export const GHOST = TUNE.walls.ghost, SEE = TUNE.walls.see, FADE_RATE = 10, GROW = 0.3;
 const SOLID = 0.999;
@@ -71,8 +71,9 @@ export function updateFade(view, cam, targets, indoors, dt, room = null) {
       const hit = targets.some(([x, z, y]) => f.near.some(r => (sight ? below(cam, x, y, z, r, f.top ?? Infinity) : segHits(cam.x, cam.z, x, z, r))));
       f.hitFor = hit ? (f.hitFor || 0) + dt : 0;
       f.wayFor = hit && (f.hitFor >= W.enter - 1e-9 || f.opacity < 0.5) ? W.hold : hit ? (f.wayFor || 0) : Math.max(0, (f.wayFor || 0) - dt);
+      if (f.over) f.overFor = !sight && covered(f.over, targets) ? W.hold : Math.max(0, (f.overFor || 0) - dt);
       const inWay = f.wayFor > 0;
-      to = f.held ? 1 : indoors && f.indoors && !f.leaf ? GHOST :
+      to = f.held ? 1 : (indoors && f.indoors && !f.leaf) || f.overFor > 0 || (f.roof && inWay && !sight) ? GHOST :
          (indoors && f.indoors) || inWay ? SEE : 1;
     }
     const V = f.vel || (f.vel = { opacity: 0 });
@@ -81,6 +82,11 @@ export function updateFade(view, cam, targets, indoors, dt, room = null) {
     for (const m of f.materials) setOpacity(m, f.opacity * (m.userData.base ?? 1));
   }
   for (const fb of view.fadeBatches) syncBatch(fb);
+}
+
+function covered(r, targets) {
+  for (let i = 0; i < targets.length; i++) { const t = targets[i]; if (t[0] >= r[0] && t[0] <= r[2] && t[1] >= r[1] && t[1] <= r[3]) return true; }
+  return false;
 }
 
 function below(cam, x, y, z, r, top) {

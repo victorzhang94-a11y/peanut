@@ -1,7 +1,7 @@
-import { TUNE } from './tune.js?v=e8f617c';
-import { STORY, TITLES, LOST_NAMES, fillWho } from './peanutwords.js?v=e8f617c';
-import { TRICKS } from './tricks.js?v=e8f617c';
-import { stashList } from './ownerday.js?v=e8f617c';
+import { TUNE } from './tune.js?v=49f6089';
+import { STORY, TITLES, LOST_NAMES, fillWho } from './peanutwords.js?v=49f6089';
+import { TRICKS } from './tricks.js?v=49f6089';
+import { stashList } from './ownerday.js?v=49f6089';
 
 export function fill(line, who, extra = {}) {
   return fillWho(line
@@ -47,7 +47,8 @@ export function ownerStory(game) {
   }
   top.sort((a, b) => a.show - b.show || a.i - b.i);
 
-  const lines = top.map(k => fill(STORY[k.key], who, k.extra));
+  const up = !!game.parkChaosOn && game.day.stats.bedtime === 'late';
+  const lines = top.map(k => fill(STORY[k.key === 'end' && up ? 'endUp' : k.key], who, k.extra));
   const foundN = found.reduce((n, l) => n + (l.items ? l.items.length : 0), 0);
   const title = first('binTipped') ? TITLES.bin : windy ? TITLES.sock : first('potDug') ? TITLES.pot : first('sausages') ? TITLES.sausages
     : first('gotOut') ? TITLES.gotOut : first('parcelShred') ? TITLES.parcelShred : first('power') ? TITLES.power : click ? TITLES.trick[click.trick]

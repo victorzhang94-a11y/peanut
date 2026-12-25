@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=e8f617c';
-import * as ZH from './zh/chatwords.js?v=e8f617c';
+import { overlay } from './lang.js?v=49f6089';
+import * as ZH from './zh/chatwords.js?v=49f6089';
 
 export const LINES_EN = [
   ['Morning! Sleep okay?', 'Like a log. You?'],

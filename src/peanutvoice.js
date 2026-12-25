@@ -1,11 +1,11 @@
-import { dateRand } from './parkwalk.js?v=e8f617c';
-import { THOUGHTS, ROUTINE, fillWho } from './peanutwords.js?v=e8f617c';
-import { lang } from './lang.js?v=e8f617c';
-import { clockHours } from './day.js?v=e8f617c';
-import { atDesk } from './work.js?v=e8f617c';
-import { indoorsAt } from './peanut/needs.js?v=e8f617c';
-import { tableSpot, dinnerDue, atMeal } from './peanut/home.js?v=e8f617c';
-import { TUNE } from './tune.js?v=e8f617c';
+import { dateRand } from './parkwalk.js?v=49f6089';
+import { THOUGHTS, ROUTINE, fillWho } from './peanutwords.js?v=49f6089';
+import { lang } from './lang.js?v=49f6089';
+import { clockHours } from './day.js?v=49f6089';
+import { atDesk } from './work.js?v=49f6089';
+import { indoorsAt } from './peanut/needs.js?v=49f6089';
+import { tableSpot, dinnerDue, atMeal } from './peanut/home.js?v=49f6089';
+import { TUNE } from './tune.js?v=49f6089';
 
 const EPS = 1e-6;
 export const KINDS_HERS = {
@@ -44,7 +44,7 @@ function hears(game, s) {
   const w = game.work, d = game.dog, o = game.owner;
   return !!w && w.now === s && !!w.joined && atDesk(game) && Math.hypot(d.x - o.x, d.z - o.z) <= TUNE.asPeanut.thoughts.hear + EPS;
 }
-const onCouch = game => { const d = game.dog; return d.state === 'lap' && !!d.thing && d.thing.id === 'couch' && !!d.thing.at && game.owner.couch === 'sit'; };
+const onCouch = game => { const d = game.dog; return d.state === 'lap' && !!d.thing && d.thing.id === 'couch' && !!d.thing.at && d.thing.who !== 'them' && game.owner.couch === 'sit'; };
 
 function atDinner(game) {
   const d = game.dog, m = game.meal;

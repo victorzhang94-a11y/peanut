@@ -1,9 +1,9 @@
-import { screenPoint } from './characters.js?v=e8f617c';
-import { ease } from '../ease.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { HUD } from '../hud.js?v=e8f617c';
-import { statusIcon } from '../hermoments.js?v=e8f617c';
-import { ICONS, bubbleFor } from '../hints.js?v=e8f617c';
+import { screenPoint } from './characters.js?v=49f6089';
+import { ease } from '../ease.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
+import { HUD } from '../hud.js?v=49f6089';
+import { statusIcon } from '../hermoments.js?v=49f6089';
+import { ICONS, bubbleFor } from '../hints.js?v=49f6089';
 
 export { ICONS, bubbleFor };
 export const TELL = '💩💢';
@@ -83,12 +83,12 @@ function layer(view, root) {
   lp.append(li, lt);
   el.appendChild(lp);
   L.loop = { el: lp, icon: li, words: lt, text: '', a: 0, on: false, style: '', op: '', w: 0, h: 0,
-    rec: { who: 'dog', kind: 'loop', x: 0, y: 0, feet: { x: 0, y: 0 }, mid: { x: 0, y: 0 } } };
+    rec: { who: 'dog', kind: 'loop', hw: 0, hh: 0, x: 0, y: 0, feet: { x: 0, y: 0 }, mid: { x: 0, y: 0 } } };
   LAYERS.set(view, L);
   return L;
 }
 
-export function drawBubbles(view, game, dt = 0, root = typeof document !== 'undefined' ? document.body : null, loop = null, held = false) {
+export function drawBubbles(view, game, dt = 0, root = typeof document !== 'undefined' ? document.body : null, loop = null, held = false, lapAt = null) {
   if (!root || !view.camera) return [];
   const L = layer(view, root), B = TUNE.wants.bubble;
   if (!L.sized) { L.w = root.clientWidth || innerWidth; L.h = root.clientHeight || innerHeight; L.sized = true; }
@@ -100,7 +100,8 @@ export function drawBubbles(view, game, dt = 0, root = typeof document !== 'unde
     it.a = dt > 0 ? ease(it.a, kind ? 1 : 0, B.pop, dt) : (kind ? 1 : 0);
     if (!kind && it.a < 0.02) it.a = 0;
     if (!(it.a > 0 && it.kind)) { hide(it); continue; }
-    screenPoint(view, body.x, body.z, B[who], view.camera, _p);
+    const spot = who === 'dog' && lapAt ? lapAt : body;
+    screenPoint(view, spot.x, spot.z, B[who], view.camera, _p);
     if (_p.behind) { hide(it); continue; }
     it.x = (_p.x + 1) / 2 * W; it.y = (1 - _p.y) / 2 * H;
     const k = it.a, pop = k < 1 ? 0.6 + 0.4 * k + 0.12 * Math.sin(Math.PI * k) : 1;
@@ -112,7 +113,7 @@ export function drawBubbles(view, game, dt = 0, root = typeof document !== 'unde
     if (!it.on) { it.el.classList.add('on'); it.on = true; }
     if (!kind) continue;
     const r = it.rec;
-    screenPoint(view, body.x, body.z, 0, view.camera, _p);
+    screenPoint(view, spot.x, spot.z, 0, view.camera, _p);
     r.kind = kind; r.x = it.x; r.y = it.y; r.feet.x = (_p.x + 1) / 2 * W; r.feet.y = (1 - _p.y) / 2 * H;
     r.mid.x = it.x; r.mid.y = it.y - MID;
     L.shown.push(r);
@@ -179,7 +180,7 @@ function loopBubble(L, view, game, dt, W, H, B, loop) {
   if (it.op !== op) { it.el.style.opacity = op; it.op = op; }
   if (!loop) return;
   const r = it.rec;
-  r.x = cx; r.y = top + it.h; r.mid.x = cx; r.mid.y = top + it.h / 2;
+  r.x = cx; r.y = top + it.h; r.mid.x = x + it.w / 2; r.mid.y = top + it.h / 2; r.hw = it.w / 2; r.hh = it.h / 2;
   screenPoint(view, d.x, d.z, 0, view.camera, _p);
   r.feet.x = (_p.x + 1) / 2 * W; r.feet.y = (1 - _p.y) / 2 * H;
   L.shown.push(r);

@@ -1,11 +1,11 @@
-import { los } from '../geom.js?v=e8f617c';
-import { easeAngle } from '../ease.js?v=e8f617c';
-import { plan, openCell, herRects } from '../route.js?v=e8f617c';
-import { ACCEL, STOP, go, next, seek, move, tune, wrap, backOff } from './core.js?v=e8f617c';
-import { region, FENCE } from './escape.js?v=e8f617c';
-import { leadEnd } from './frenzy.js?v=e8f617c';
-import { setOff } from './social.js?v=e8f617c';
-import { dropCarry } from './outing.js?v=e8f617c';
+import { los } from '../geom.js?v=49f6089';
+import { easeAngle } from '../ease.js?v=49f6089';
+import { plan, openCell, herRects } from '../route.js?v=49f6089';
+import { ACCEL, STOP, go, next, seek, move, tune, wrap, backOff } from './core.js?v=49f6089';
+import { region, FENCE } from './escape.js?v=49f6089';
+import { leadEnd } from './frenzy.js?v=49f6089';
+import { setOff } from './social.js?v=49f6089';
+import { dropCarry } from './outing.js?v=49f6089';
 
 const FROM = new Set(['roam', 'follow', 'sit', 'plant', 'watch', 'comeSit', 'wanderIn', 'lap', 'chase', 'snap', 'tug', 'ask', 'content', 'stick']);
 const AT = 0.2;
@@ -63,7 +63,7 @@ export const states = {
     enter: clear,
     step(dog, ctx, dt) {
       const th = dog.thing, o = ctx.owner, T = tune(ctx).things;
-      if (dog.loose || !o || o.couch !== 'sit') return go(dog, next(dog), ctx);
+      if (dog.loose || !o || (o.couch !== 'sit' && !(dog.player && th.who === 'them'))) return go(dog, dog.player ? 'steer' : next(dog), ctx);
       if (!th.at && !to(dog, ctx, dt, th.x, th.z, T.run)) return;
       move(dog, ctx, dt, STILL, STOP);
       dog.heading = wrap(easeAngle(dog.heading, Math.atan2(th.lx - th.lapX, th.lz - th.lapZ), 10, dt));

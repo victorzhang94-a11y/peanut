@@ -1,19 +1,20 @@
 import * as THREE from 'three';
-import { ease, easeAngle, smoothstep } from '../ease.js?v=e8f617c';
-import { Batch, box, blob } from './batch.js?v=e8f617c';
-import { drawnBy } from './parts.js?v=e8f617c';
-import { ropeWobble } from './lead.js?v=e8f617c';
-import { thingsOf } from '../things.js?v=e8f617c';
-import { cupFill } from '../coffee.js?v=e8f617c';
-import { fridgeOpen } from '../household.js?v=e8f617c';
-import { placeOf } from '../daily.js?v=e8f617c';
-import { TUNE } from '../tune.js?v=e8f617c';
-import { TV_SCREEN, fridgeLeaf, washerShape, kitFor, islandSpout, TAP_STREAM_R } from './furniture.js?v=e8f617c';
-import { showFridgeFront } from './world.js?v=e8f617c';
-import { WATER_Y } from './outdoor.js?v=e8f617c';
-import { PAL } from './palette.js?v=e8f617c';
-import { FIND_BALL } from './finds.js?v=e8f617c';
-import { CUDDLE, handAt } from './person.js?v=e8f617c';
+import { ease, easeAngle, smoothstep } from '../ease.js?v=49f6089';
+import { Batch, box, blob } from './batch.js?v=49f6089';
+import { drawnBy } from './parts.js?v=49f6089';
+import { ropeWobble } from './lead.js?v=49f6089';
+import { thingsOf } from '../things.js?v=49f6089';
+import { cupFill } from '../coffee.js?v=49f6089';
+import { fridgeOpen } from '../household.js?v=49f6089';
+import { lunchDoors } from '../cook.js?v=49f6089';
+import { placeOf } from '../daily.js?v=49f6089';
+import { TUNE } from '../tune.js?v=49f6089';
+import { TV_SCREEN, fridgeLeaf, washerShape, kitFor, islandSpout, TAP_STREAM_R } from './furniture.js?v=49f6089';
+import { showFridgeFront } from './world.js?v=49f6089';
+import { WATER_Y } from './outdoor.js?v=49f6089';
+import { PAL } from './palette.js?v=49f6089';
+import { FIND_BALL } from './finds.js?v=49f6089';
+import { CUDDLE, handAt } from './person.js?v=49f6089';
 
 const RIPPLE_Y = WATER_Y + 0.01, FOLLOW = 8, GROW = 4;
 const LOOKS = TUNE.rewardWorld.find.look;
@@ -252,7 +253,7 @@ export function syncThings(fx, game, dt, t, drip = null) {
   }
   rain(fx, u, id, dt, t);
   cup(fx, game);
-  const fk = fade(fx, 'fridge', id === 'fridge' || fridgeOpen(game), dt), fr = fx.fridge;
+  const fk = fade(fx, 'fridge', id === 'fridge' || fridgeOpen(game) || lunchDoors(game), dt), fr = fx.fridge;
   fx.glow.visible = fk > GONE && !!fr;
   if (fx.glow.visible) {
     fx.glow.material.opacity = 0.45 * fk;
