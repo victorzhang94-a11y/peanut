@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=0da81a3';
-import { POP, popGLSL, popUniforms, popLight } from './pop.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=f075809';
+import { POP, popGLSL, popUniforms, popLight } from './pop.js?v=f075809';
 
 const VERT = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 const FRAG = `
@@ -139,4 +139,4 @@ export function warmOn(warm, part) {
   warm.mat.needsUpdate = true;
 }
 
-export { createFrameWatch, frameTooSlow } from '../slowsteps.js?v=0da81a3';
+export { createFrameWatch, frameTooSlow } from '../slowsteps.js?v=f075809';

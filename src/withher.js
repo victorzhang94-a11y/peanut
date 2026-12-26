@@ -1,19 +1,19 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { los, inRect } from './geom.js?v=0da81a3';
-import { FUNNY, FUNNY_EN } from './funnywords.js?v=0da81a3';
-import { FAR_WORDS, FAR_WORDS_EN } from './farwords.js?v=0da81a3';
-import { DODGY, DODGY_EN } from './dodgywords.js?v=0da81a3';
-import { BOSS, BOSS_EN } from './bosswords.js?v=0da81a3';
-import { GOWN, GOWN_EN } from './gownwords.js?v=0da81a3';
-import * as PARK from './parkwords.js?v=0da81a3';
-import { LINES as CHAT, LINES_EN as CHAT_EN } from './chatwords.js?v=0da81a3';
-import { PAIRS, PAIRS_EN } from './ownlifewords.js?v=0da81a3';
-import * as OW from './ownerwords.js?v=0da81a3';
-import { YOU, YOU_EN } from './discoverwords.js?v=0da81a3';
-import { FIND, FIND_EN, FRIENDS, FRIENDS_EN } from './rewardwords.js?v=0da81a3';
-import { LOOK, LOOK_EN, WHINE, WHINE_EN, TOSS, TOSS_EN, CAVE, CAVE_EN } from './smallfunwords.js?v=0da81a3';
-import { CAT, CAT_EN } from './catwords.js?v=0da81a3';
-import { SAY, SAY_EN } from './thingwords.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { los, inRect } from './geom.js?v=f075809';
+import { FUNNY, FUNNY_EN } from './funnywords.js?v=f075809';
+import { FAR_WORDS, FAR_WORDS_EN } from './farwords.js?v=f075809';
+import { DODGY, DODGY_EN } from './dodgywords.js?v=f075809';
+import { BOSS, BOSS_EN } from './bosswords.js?v=f075809';
+import { GOWN, GOWN_EN } from './gownwords.js?v=f075809';
+import * as PARK from './parkwords.js?v=f075809';
+import { LINES as CHAT, LINES_EN as CHAT_EN } from './chatwords.js?v=f075809';
+import { PAIRS, PAIRS_EN } from './ownlifewords.js?v=f075809';
+import * as OW from './ownerwords.js?v=f075809';
+import { YOU, YOU_EN } from './discoverwords.js?v=f075809';
+import { FIND, FIND_EN, FRIENDS, FRIENDS_EN } from './rewardwords.js?v=f075809';
+import { LOOK, LOOK_EN, WHINE, WHINE_EN, TOSS, TOSS_EN, CAVE, CAVE_EN } from './smallfunwords.js?v=f075809';
+import { CAT, CAT_EN } from './catwords.js?v=f075809';
+import { SAY, SAY_EN } from './thingwords.js?v=f075809';
 
 export const TAGS = {
   FUNNY: { dogVoice: 'here', strangers: 'here', alone: 'alone', bench: 'alone', jokes: 'fine', fence: 'fine', dogs: 'here' },

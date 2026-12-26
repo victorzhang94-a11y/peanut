@@ -1,8 +1,8 @@
 
-import { DEFS } from './thingwords.js?v=0da81a3';
-import { LOST, LOST_EN } from './ownerwords.js?v=0da81a3';
-import { overlayLabels } from './lang.js?v=0da81a3';
-import * as ZH from './zh/context.js?v=0da81a3';
+import { DEFS } from './thingwords.js?v=f075809';
+import { LOST, LOST_EN } from './ownerwords.js?v=f075809';
+import { overlayLabels } from './lang.js?v=f075809';
+import * as ZH from './zh/context.js?v=f075809';
 
 export const CONTEXT_EN = {
   getUp: ['🛏️', 'Get up'],

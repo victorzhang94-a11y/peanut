@@ -1,8 +1,8 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { roomAt } from './game.js?v=0da81a3';
-import { bagsHeld } from './poo.js?v=0da81a3';
-import { createSpeech, hearer, speak, nag, stepSpeech, frenzied } from './speech.js?v=0da81a3';
-import { ROASTS, THEIRS } from './ownerwords.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { roomAt } from './game.js?v=f075809';
+import { bagsHeld } from './poo.js?v=f075809';
+import { createSpeech, hearer, speak, nag, stepSpeech, frenzied } from './speech.js?v=f075809';
+import { ROASTS, THEIRS } from './ownerwords.js?v=f075809';
 
 export const ROAST_KINDS = ['swim', 'drip', 'coffee', 'stove', 'tap'];
 export const ROAST_ICONS = { stove: '🔥', tap: '🚰' };

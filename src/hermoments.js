@@ -1,8 +1,8 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { onErrand } from './jobs.js?v=0da81a3';
-import { dateRand } from './parkwalk.js?v=0da81a3';
-import { go } from './peanut/core.js?v=0da81a3';
-import { going } from './peanut/needs.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { onErrand } from './jobs.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=f075809';
+import { go } from './peanut/core.js?v=f075809';
+import { going } from './peanut/needs.js?v=f075809';
 
 export const ICON = { wee: '💧', poo: '💩', graze: '🌿', roll: '🌀' };
 export const HER = {

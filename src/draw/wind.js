@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=0da81a3';
-import { windAt } from '../daily.js?v=0da81a3';
-import { WAY, leanAt } from '../gusts.js?v=0da81a3';
-import { patchShader } from './patch.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=f075809';
+import { windAt } from '../daily.js?v=f075809';
+import { WAY, leanAt } from '../gusts.js?v=f075809';
+import { patchShader } from './patch.js?v=f075809';
 
 export const WIND = { uWind: { value: 0 }, uTime: { value: 0 }, uGust: { value: new THREE.Vector2() }, uClothes: { value: 0 }, uSun: { value: new THREE.Vector2() }, gust: null };
 export const leanNow = (x, z) => leanAt(WIND.gust, x, z);

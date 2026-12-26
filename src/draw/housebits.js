@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { triangles } from './batch.js?v=0da81a3';
+import { triangles } from './batch.js?v=f075809';
 
 export const vary = (x, k = 0) => { const v = Math.sin(x * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };
 export const front = (h, z = h[3]) => ({ x0: h[0], z0: z, x1: h[2], z1: z, out: [0, 1] });

@@ -1,13 +1,13 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { DODGY } from './dodgywords.js?v=0da81a3';
-import { PLACES, dodge, inYard, hourOf, say, think, who } from './dodgyhouse.js?v=0da81a3';
-import { SOCKS, landed, lands, worse } from './dodgydrama.js?v=0da81a3';
-import { crossed } from './dodgyyard.js?v=0da81a3';
-import { sendable, openNear, youThink } from './ownerday.js?v=0da81a3';
-import { errand, atErrand, onErrand } from './jobs.js?v=0da81a3';
-import { cue } from './react.js?v=0da81a3';
-import { inRect } from './geom.js?v=0da81a3';
-import { goneIn } from './boss.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { DODGY } from './dodgywords.js?v=f075809';
+import { PLACES, dodge, inYard, hourOf, say, think, who } from './dodgyhouse.js?v=f075809';
+import { SOCKS, landed, lands, worse } from './dodgydrama.js?v=f075809';
+import { crossed } from './dodgyyard.js?v=f075809';
+import { sendable, openNear, youThink } from './ownerday.js?v=f075809';
+import { errand, atErrand, onErrand } from './jobs.js?v=f075809';
+import { cue } from './react.js?v=f075809';
+import { inRect } from './geom.js?v=f075809';
+import { goneIn } from './boss.js?v=f075809';
 
 const T = () => TUNE.dodgy.deal, EPS = 1e-9;
 export const DEAL_AT = PLACES.lot;

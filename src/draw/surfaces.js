@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { box, flat } from './batch.js?v=0da81a3';
-import { PAL } from './palette.js?v=0da81a3';
-import { TUNE } from '../tune.js?v=0da81a3';
-import { WALL_H } from './doormesh.js?v=0da81a3';
+import { box, flat } from './batch.js?v=f075809';
+import { PAL } from './palette.js?v=f075809';
+import { TUNE } from '../tune.js?v=f075809';
+import { WALL_H } from './doormesh.js?v=f075809';
 
 export const FLOOR_SIZE = { tiles: 0.6, boards: 0.18, bath: 0.6 };
 const SURFACE = { '#eeeeea': 'tiles', '#cbb79b': 'boards', '#dcdcd6': 'bath' };

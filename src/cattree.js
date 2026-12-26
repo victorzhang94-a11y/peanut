@@ -1,8 +1,8 @@
-import { neighbourLayout } from './neighbours.js?v=0da81a3';
-import { los, slide } from './geom.js?v=0da81a3';
-import { cue } from './react.js?v=0da81a3';
-import { roomAt } from './game.js?v=0da81a3';
-import { TUNE } from './tune.js?v=0da81a3';
+import { neighbourLayout } from './neighbours.js?v=f075809';
+import { los, slide } from './geom.js?v=f075809';
+import { cue } from './react.js?v=f075809';
+import { roomAt } from './game.js?v=f075809';
+import { TUNE } from './tune.js?v=f075809';
 
 const STREET = new Set(['footpath', 'verge', 'street']);
 const NONE = [], EPS = 1e-6;

@@ -1,12 +1,12 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { cue } from './react.js?v=0da81a3';
-import { los } from './geom.js?v=0da81a3';
-import { clockHours, setClock } from './day.js?v=0da81a3';
-import { dateRand } from './parkwalk.js?v=0da81a3';
-import { PARTNER } from './ownerwords.js?v=0da81a3';
-import { sitChair, robotMade } from './jobs.js?v=0da81a3';
-import { scheduleOf, sayInPerson } from './helper.js?v=0da81a3';
-import { note, CRIMES } from './ownerday.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { cue } from './react.js?v=f075809';
+import { los } from './geom.js?v=f075809';
+import { clockHours, setClock } from './day.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=f075809';
+import { PARTNER } from './ownerwords.js?v=f075809';
+import { sitChair, robotMade } from './jobs.js?v=f075809';
+import { scheduleOf, sayInPerson } from './helper.js?v=f075809';
+import { note, CRIMES } from './ownerday.js?v=f075809';
 
 const T = () => TUNE.ownerDay.partner;
 const partnerOf = game => (game.ownerDay && game.ownerDay.partner) || null;

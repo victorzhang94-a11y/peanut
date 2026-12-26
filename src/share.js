@@ -1,5 +1,5 @@
-import { lang } from './lang.js?v=0da81a3';
-import { END } from './endcard.js?v=0da81a3';
+import { lang } from './lang.js?v=f075809';
+import { END } from './endcard.js?v=f075809';
 
 export function shareLink(loc) {
   return loc.origin + loc.pathname.replace(/index\.html$/, '');

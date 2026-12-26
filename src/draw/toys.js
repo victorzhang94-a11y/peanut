@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { box, blob, post } from './batch.js?v=0da81a3';
-import { TUNE } from '../tune.js?v=0da81a3';
+import { box, blob, post } from './batch.js?v=f075809';
+import { TUNE } from '../tune.js?v=f075809';
 
 const C = { ball: '#2f7fd8', band: '#f2cf3a', kraft: '#b98d5a', tape: '#d9c79a', inside: '#8a6640', pillow: '#efe6d2', piping: '#c9a66b',
   sole: '#f0ede6', slipper: '#e58aa6', pom: '#fbe3ea', bottle: '#9fd3ee', cap: '#2a6fb0', label: '#d8453a' };

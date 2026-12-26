@@ -1,7 +1,7 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { lang, overlay, langStore } from './lang.js?v=0da81a3';
-import { START } from './zh/cards.js?v=0da81a3';
-import { HOOKS } from './coachstore.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { lang, overlay, langStore } from './lang.js?v=f075809';
+import { START } from './zh/cards.js?v=f075809';
+import { HOOKS } from './coachstore.js?v=f075809';
 
 export const COPY_EN = {
   title: "Peanut's Day",

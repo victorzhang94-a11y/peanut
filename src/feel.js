@@ -1,6 +1,6 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { pokeSpot } from './touch.js?v=0da81a3';
-import { surfaceAt } from './soundmap.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { pokeSpot } from './touch.js?v=f075809';
+import { surfaceAt } from './soundmap.js?v=f075809';
 
 export const SEEN = {
   'opened:': 'door', 'closed:': 'door', 'leftOpen:': 'door', 'call:postie': 'bed', 'call:sprinklers': 'bed', 'call:gardener': 'bed',

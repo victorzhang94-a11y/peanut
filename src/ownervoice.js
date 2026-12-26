@@ -1,13 +1,13 @@
-import { dateRand } from './parkwalk.js?v=0da81a3';
-import { MINE, TWIST_THOUGHT } from './ownerwords.js?v=0da81a3';
-import { textLine } from './texts.js?v=0da81a3';
-import { said } from './quiet.js?v=0da81a3';
-import { HER } from './hermoments.js?v=0da81a3';
-import { surgedAt } from './bikesurge.js?v=0da81a3';
-import { NAMES } from './helper.js?v=0da81a3';
-import { clockHours } from './day.js?v=0da81a3';
-import { TUNE } from './tune.js?v=0da81a3';
-import { sayable } from './withher.js?v=0da81a3';
+import { dateRand } from './parkwalk.js?v=f075809';
+import { MINE, TWIST_THOUGHT } from './ownerwords.js?v=f075809';
+import { textLine } from './texts.js?v=f075809';
+import { said } from './quiet.js?v=f075809';
+import { HER } from './hermoments.js?v=f075809';
+import { surgedAt } from './bikesurge.js?v=f075809';
+import { NAMES } from './helper.js?v=f075809';
+import { clockHours } from './day.js?v=f075809';
+import { TUNE } from './tune.js?v=f075809';
+import { sayable } from './withher.js?v=f075809';
 
 const HERS = HER.owner;
 const DAY = {

@@ -1,13 +1,13 @@
-import { los } from '../geom.js?v=0da81a3';
-import { easeAngle } from '../ease.js?v=0da81a3';
-import { LOOK, route, plan, walkClear, openCell, herRects } from '../route.js?v=0da81a3';
-import { ACCEL, STOP, ARRIVE, go, next, seek, move, toward, tune, wrap, pulled, isClose } from './core.js?v=0da81a3';
-import { waysOut, bolt, inPark } from './escape.js?v=0da81a3';
-import { eaten } from './treats.js?v=0da81a3';
-import { mischief, grumpy } from './wants.js?v=0da81a3';
-import { bondK } from '../bond.js?v=0da81a3';
-import { roamAt } from '../areas.js?v=0da81a3';
-import { TUNE } from '../tune.js?v=0da81a3';
+import { los } from '../geom.js?v=f075809';
+import { easeAngle } from '../ease.js?v=f075809';
+import { LOOK, route, plan, walkClear, openCell, herRects } from '../route.js?v=f075809';
+import { ACCEL, STOP, ARRIVE, go, next, seek, move, toward, tune, wrap, pulled, isClose } from './core.js?v=f075809';
+import { waysOut, bolt, inPark } from './escape.js?v=f075809';
+import { eaten } from './treats.js?v=f075809';
+import { mischief, grumpy } from './wants.js?v=f075809';
+import { bondK } from '../bond.js?v=f075809';
+import { roamAt } from '../areas.js?v=f075809';
+import { TUNE } from '../tune.js?v=f075809';
 
 const AHEAD = 1, TRACK = 3;
 const MOVING = 0.3;

@@ -1,9 +1,9 @@
-import { fridgeOpen } from './household.js?v=0da81a3';
-import { lang, overlay } from './lang.js?v=0da81a3';
-import { BOSS } from './bosswords.js?v=0da81a3';
-import { ITEM_NAMES } from './peanutwords.js?v=0da81a3';
-import * as G from './zh/grammar.js?v=0da81a3';
-import * as ZH from './zh/statusline.js?v=0da81a3';
+import { fridgeOpen } from './household.js?v=f075809';
+import { lang, overlay } from './lang.js?v=f075809';
+import { BOSS } from './bosswords.js?v=f075809';
+import { ITEM_NAMES } from './peanutwords.js?v=f075809';
+import * as G from './zh/grammar.js?v=f075809';
+import * as ZH from './zh/statusline.js?v=f075809';
 
 export const PLACES_EN = {
   bed1: 'Bedroom', wir: 'Walk-in robe', ens: 'Ensuite', entry: 'Entry', living: 'Living room', bed3: 'Yoga room',

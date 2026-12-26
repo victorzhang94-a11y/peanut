@@ -1,13 +1,13 @@
-import { clockHours } from './day.js?v=0da81a3';
-import { los } from './geom.js?v=0da81a3';
-import { cue, fxSlot } from './react.js?v=0da81a3';
-import { sceneryLayout } from './scenery.js?v=0da81a3';
-import { startPostie, stepPostie, startCourier, stepCourier } from './visitor.js?v=0da81a3';
-import { createMail, stepMail, outFront, mailLine } from './postmail.js?v=0da81a3';
-import { kidsArrive, kidsPlay, gardenerOut, dropPerson } from './people.js?v=0da81a3';
-import { TUNE } from './tune.js?v=0da81a3';
-import { overlay } from './lang.js?v=0da81a3';
-import * as ZH from './zh/calls.js?v=0da81a3';
+import { clockHours } from './day.js?v=f075809';
+import { los } from './geom.js?v=f075809';
+import { cue, fxSlot } from './react.js?v=f075809';
+import { sceneryLayout } from './scenery.js?v=f075809';
+import { startPostie, stepPostie, startCourier, stepCourier } from './visitor.js?v=f075809';
+import { createMail, stepMail, outFront, mailLine } from './postmail.js?v=f075809';
+import { kidsArrive, kidsPlay, gardenerOut, dropPerson } from './people.js?v=f075809';
+import { TUNE } from './tune.js?v=f075809';
+import { overlay } from './lang.js?v=f075809';
+import * as ZH from './zh/calls.js?v=f075809';
 
 export const CALLS = {
   postie: { what: 'the postie, on their motorbike', where: 'our letterbox', sound: 'putter' },

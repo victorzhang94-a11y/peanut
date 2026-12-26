@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=0da81a3';
-import { Batch } from './batch.js?v=0da81a3';
-import { catGeometry } from './ownerc.js?v=0da81a3';
-import { wrapAt } from '../catwrap.js?v=0da81a3';
-import { treeCat } from '../cattree.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=f075809';
+import { Batch } from './batch.js?v=f075809';
+import { catGeometry } from './ownerc.js?v=f075809';
+import { wrapAt } from '../catwrap.js?v=f075809';
+import { treeCat } from '../cattree.js?v=f075809';
 
 const LEAD = '#f5a524';
 const SEG = 24;

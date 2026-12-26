@@ -1,5 +1,5 @@
-import { easeAngle } from '../ease.js?v=0da81a3';
-import { ACCEL, STOP, go, next, move, tune, wrap } from './core.js?v=0da81a3';
+import { easeAngle } from '../ease.js?v=f075809';
+import { ACCEL, STOP, go, next, move, tune, wrap } from './core.js?v=f075809';
 
 const BUSY = new Set(['sniff', 'graze', 'eat', 'roll', 'squat', 'munch', 'lunge', 'jump', 'wait', 'breakfast', 'puzzle', 'hide',
   'proll', 'scoff', 'grab', 'bedJump']);

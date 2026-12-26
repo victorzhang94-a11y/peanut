@@ -1,5 +1,5 @@
-import { inRect } from './geom.js?v=0da81a3';
-import { sceneryLayout } from './scenery.js?v=0da81a3';
+import { inRect } from './geom.js?v=f075809';
+import { sceneryLayout } from './scenery.js?v=f075809';
 
 export const LINES = {
   catchHer: 'catch Peanut', grab: 'grab the lead', leadOn: 'put the lead on Peanut', door: 'open the front door',

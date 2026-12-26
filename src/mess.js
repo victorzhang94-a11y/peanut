@@ -1,8 +1,8 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { addJob, messGone, dropJob } from './jobs.js?v=0da81a3';
-import { clockHours } from './day.js?v=0da81a3';
-import { keep } from './react.js?v=0da81a3';
-import { spotOf } from './touch.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { addJob, messGone, dropJob } from './jobs.js?v=f075809';
+import { clockHours } from './day.js?v=f075809';
+import { keep } from './react.js?v=f075809';
+import { spotOf } from './touch.js?v=f075809';
 
 const M = () => TUNE.mess;
 const HER = new Set(['chewed', 'mud', 'spill', 'repot']);

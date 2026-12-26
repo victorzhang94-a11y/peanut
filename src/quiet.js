@@ -1,12 +1,12 @@
-import { acting } from './doing.js?v=0da81a3';
-import { dateRand } from './parkwalk.js?v=0da81a3';
-import { textLine } from './texts.js?v=0da81a3';
-import { herWords } from './peanutvoice.js?v=0da81a3';
-import { KINDS_MINE } from './ownervoice.js?v=0da81a3';
-import { QUIET as MINE, QUIET_ALONE } from './ownerwords.js?v=0da81a3';
-import { QUIET as HERS } from './peanutwords.js?v=0da81a3';
-import { TUNE } from './tune.js?v=0da81a3';
-import { alone, sayable, fresh, once } from './withher.js?v=0da81a3';
+import { acting } from './doing.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=f075809';
+import { textLine } from './texts.js?v=f075809';
+import { herWords } from './peanutvoice.js?v=f075809';
+import { KINDS_MINE } from './ownervoice.js?v=f075809';
+import { QUIET as MINE, QUIET_ALONE } from './ownerwords.js?v=f075809';
+import { QUIET as HERS } from './peanutwords.js?v=f075809';
+import { TUNE } from './tune.js?v=f075809';
+import { alone, sayable, fresh, once } from './withher.js?v=f075809';
 
 const EPS = 1e-6;
 

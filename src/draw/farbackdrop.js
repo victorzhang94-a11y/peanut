@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { box, hipRoof, blob, flat } from './batch.js?v=0da81a3';
-import { TUNE } from '../tune.js?v=0da81a3';
+import { box, hipRoof, blob, flat } from './batch.js?v=f075809';
+import { TUNE } from '../tune.js?v=f075809';
 
 const F = TUNE.farStreet, [, Z0, , Z1] = F.rect, WEST = 35, EAST = -26.5, SIDE = 125, BACK = -165, NEAR = Z1 + 5, Y = 0.045;
 const GROUND = [[EAST - SIDE, BACK, WEST + SIDE, Z0 - 0.02], [WEST, Z0 - 0.02, WEST + SIDE, NEAR], [EAST - SIDE, Z0 - 0.02, EAST, NEAR]];

@@ -1,11 +1,11 @@
-import { inRect } from './geom.js?v=0da81a3';
-import { sceneryLayout } from './scenery.js?v=0da81a3';
-import { dateRand, tapDogDay } from './parkwalk.js?v=0da81a3';
-import { clockHours } from './day.js?v=0da81a3';
-import { dropPerson, benchCouple, coupleAbout, frisbeeMate, MATE } from './people.js?v=0da81a3';
-import { frisbeeNow, kickNow, rollBall, kidsToday } from './peanutchaos.js?v=0da81a3';
-import { stepPlayKids } from './playkids.js?v=0da81a3';
-import { TUNE } from './tune.js?v=0da81a3';
+import { inRect } from './geom.js?v=f075809';
+import { sceneryLayout } from './scenery.js?v=f075809';
+import { dateRand, tapDogDay } from './parkwalk.js?v=f075809';
+import { clockHours } from './day.js?v=f075809';
+import { dropPerson, benchCouple, coupleAbout, frisbeeMate, MATE } from './people.js?v=f075809';
+import { frisbeeNow, kickNow, rollBall, kidsToday } from './peanutchaos.js?v=f075809';
+import { stepPlayKids } from './playkids.js?v=f075809';
+import { TUNE } from './tune.js?v=f075809';
 
 const BESIDE = 0.6;
 const NOBODY = { carry: null };

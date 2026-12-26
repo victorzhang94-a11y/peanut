@@ -1,9 +1,9 @@
-import { easeAngle } from '../ease.js?v=0da81a3';
-import { inRect } from '../geom.js?v=0da81a3';
-import { herRects, walkClear } from '../route.js?v=0da81a3';
-import { TUNE } from '../tune.js?v=0da81a3';
-import { move, go, next, tune, wrap, ACCEL, STOP } from './core.js?v=0da81a3';
-import { atHome } from './player.js?v=0da81a3';
+import { easeAngle } from '../ease.js?v=f075809';
+import { inRect } from '../geom.js?v=f075809';
+import { herRects, walkClear } from '../route.js?v=f075809';
+import { TUNE } from '../tune.js?v=f075809';
+import { move, go, next, tune, wrap, ACCEL, STOP } from './core.js?v=f075809';
+import { atHome } from './player.js?v=f075809';
 
 const STILL = [0, 0], _want = [0, 0];
 const STOOD = new WeakMap();

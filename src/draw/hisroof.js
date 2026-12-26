@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, blob } from './batch.js?v=0da81a3';
+import { box, blob } from './batch.js?v=f075809';
 
 export const PANELS = [[0, 0.75, 3.95, 4, 1], [2, 10.3, 3.95, 5, 2]];
 const P = { w: 1.02, d: 1.62, gap: 0.05, tilt: 0.3 };

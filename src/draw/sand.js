@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=f075809';
 
 const PAD = 0.035, TOE = 0.016, SIDE = 0.05, Y = 0.014;
 const TOES = [[-0.03, 0.045], [0, 0.055], [0.03, 0.045]];

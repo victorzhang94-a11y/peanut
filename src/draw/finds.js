@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Batch } from './batch.js?v=0da81a3';
+import { Batch } from './batch.js?v=f075809';
 
 export const FIND_BALL = { r: 0.034, colour: '#e0483c' };
 export const FIND_STICK = { len: 0.42, h: 0.028, w: 0.03, wood: '#7a5434', twig: '#8a6440' };

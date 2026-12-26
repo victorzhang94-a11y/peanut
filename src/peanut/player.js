@@ -1,10 +1,10 @@
-import { easeAngle } from '../ease.js?v=0da81a3';
-import { STOP, ACCEL, go, move, tune, wrap } from './core.js?v=0da81a3';
-import { pulledOff, calmNear } from './social.js?v=0da81a3';
-import { alongside, closeBy } from './everyday.js?v=0da81a3';
-import { inRect } from '../geom.js?v=0da81a3';
-import { atHome } from '../withher.js?v=0da81a3';
-import { indoorsAt } from './needs.js?v=0da81a3';
+import { easeAngle } from '../ease.js?v=f075809';
+import { STOP, ACCEL, go, move, tune, wrap } from './core.js?v=f075809';
+import { pulledOff, calmNear } from './social.js?v=f075809';
+import { alongside, closeBy } from './everyday.js?v=f075809';
+import { inRect } from '../geom.js?v=f075809';
+import { atHome } from '../withher.js?v=f075809';
+import { indoorsAt } from './needs.js?v=f075809';
 
 const AUTO = new Set(['follow', 'roam', 'loose', 'plant']);
 const PICKED = new Set(['lunge', 'jump', 'eat', 'brace', 'chew', 'dig', 'wreck', 'lap', 'sniff', 'lookback', 'pflop', 'pdrink']);

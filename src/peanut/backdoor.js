@@ -1,9 +1,9 @@
-import { easeAngle } from '../ease.js?v=0da81a3';
-import { STOP, ACCEL, go, next, seek, move, tune, wrap } from './core.js?v=0da81a3';
-import { going, toiletAt, indoorsAt } from './needs.js?v=0da81a3';
-import { clockHours } from '../day.js?v=0da81a3';
-import { cue } from '../react.js?v=0da81a3';
-import { ALFRESCO } from './morning.js?v=0da81a3';
+import { easeAngle } from '../ease.js?v=f075809';
+import { STOP, ACCEL, go, next, seek, move, tune, wrap } from './core.js?v=f075809';
+import { going, toiletAt, indoorsAt } from './needs.js?v=f075809';
+import { clockHours } from '../day.js?v=f075809';
+import { cue } from '../react.js?v=f075809';
+import { ALFRESCO } from './morning.js?v=f075809';
 
 const THERE = 0.3;
 const THROUGH = 0.35;
@@ -101,7 +101,7 @@ function sitAt(dog, ctx, dt, ev, d, sign, B) {
 export function backWant(game) {
   const d = game.dog;
   if (!d || !on(d, game) || (d.letIn !== 'crate' && d.letIn !== 'self') || d.back === 'done') return null;
-  if (d.back === 'out' || (d.back === 'back' && !d.backAt)) return 'busy';
+  if (d.back === 'out' || (d.back === 'back' && !d.backAt && d.letIn !== 'self')) return 'busy';
   return d.back === 'back' || d.back === 'coming' ? 'in' : 'out';
 }
 export function backOffer(game) {

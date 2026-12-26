@@ -1,6 +1,6 @@
 import raw from '../data/world.json' with { type: 'json' };
-import { overlay } from './lang.js?v=0da81a3';
-import * as ZH from './zh/worlddata.js?v=0da81a3';
+import { overlay } from './lang.js?v=f075809';
+import * as ZH from './zh/worlddata.js?v=f075809';
 
 export const DROPPED = new Set(['bar_stool']);
 

@@ -1,8 +1,8 @@
-import { los } from '../geom.js?v=0da81a3';
-import { LOOK, plan, walkClear, herRects } from '../route.js?v=0da81a3';
-import { go, tune } from './core.js?v=0da81a3';
-import { pulledOff, calmNear } from './social.js?v=0da81a3';
-import { bondK } from '../bond.js?v=0da81a3';
+import { los } from '../geom.js?v=f075809';
+import { LOOK, plan, walkClear, herRects } from '../route.js?v=f075809';
+import { go, tune } from './core.js?v=f075809';
+import { pulledOff, calmNear } from './social.js?v=f075809';
+import { bondK } from '../bond.js?v=f075809';
 
 const FREE = new Set(['roam', 'follow', 'loose', 'growl', 'frenzy', 'ask', 'content']);
 

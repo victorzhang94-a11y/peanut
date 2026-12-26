@@ -1,7 +1,7 @@
-import { easeAngle } from '../ease.js?v=0da81a3';
-import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=0da81a3';
-import { plan, crateOpen } from '../route.js?v=0da81a3';
-import { indoorsAt } from './needs.js?v=0da81a3';
+import { easeAngle } from '../ease.js?v=f075809';
+import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=f075809';
+import { plan, crateOpen } from '../route.js?v=f075809';
+import { indoorsAt } from './needs.js?v=f075809';
 
 export const ALFRESCO = 'dining-right-1';
 
@@ -52,13 +52,14 @@ export function upFirst(dog, ctx, ev) {
   if (!dog.letIn && !crate.door.open && !ctx.flags.crate && !dog.onLead && !dog.loose && !inCrate(ctx, dog)) {
     Object.assign(crate.door, { open: true, t: 1 });
     dog.letIn = 'self'; dog.gateShut = false;
-    if (dog.saidHi) dog.back = 'done';
+    if (dog.saidHi) { dog.back = 'done'; return; }
+    if (dog.state === 'sleep' && indoorsAt(ctx, dog.x, dog.z)) {
+      const at = tune(ctx).backDoor.upAt;
+      Object.assign(dog, { x: at[0], z: at[1], vx: 0, vz: 0, path: null, target: null });
+      dog.been = true;
+      go(dog, 'roam', ctx);
+    }
   }
-  if (dog.letIn !== 'self' || dog.saidHi || ctx.owner.inBed || dog.back || !indoorsAt(ctx, dog.x, dog.z)) return;
-  if (dog.state !== 'sleep' && dog.state !== 'roam') return;
-  dog.saidHi = true;
-  if (dog.state === 'sleep') ev.push('woke');
-  go(dog, 'hi', ctx);
 }
 
 export const comingIn = dog => (dog.state === 'hi' && dog.via) || null;

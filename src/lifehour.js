@@ -1,13 +1,13 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { clockHours } from './day.js?v=0da81a3';
-import { dateRand } from './parkwalk.js?v=0da81a3';
-import { createPerson, addPerson, dropPerson, placePeople } from './people.js?v=0da81a3';
-import { neighbourLayout } from './neighbours.js?v=0da81a3';
-import { cue } from './react.js?v=0da81a3';
-import { los } from './geom.js?v=0da81a3';
-import { overlay } from './lang.js?v=0da81a3';
-import { sayable, words, once } from './withher.js?v=0da81a3';
-import * as ZH from './zh/lifehour.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { clockHours } from './day.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=f075809';
+import { createPerson, addPerson, dropPerson, placePeople } from './people.js?v=f075809';
+import { neighbourLayout } from './neighbours.js?v=f075809';
+import { cue } from './react.js?v=f075809';
+import { los } from './geom.js?v=f075809';
+import { overlay } from './lang.js?v=f075809';
+import { sayable, words, once } from './withher.js?v=f075809';
+import * as ZH from './zh/lifehour.js?v=f075809';
 
 export const LIFE_WORDS_EN = {
   pram: "Oh, hello! Gentle, gentle. That's the baby.",

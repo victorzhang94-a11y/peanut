@@ -1,9 +1,9 @@
-import { clockHours } from './day.js?v=0da81a3';
-import { dateRand } from './parkwalk.js?v=0da81a3';
-import { DIARY, FILLERS, fillWho } from './peanutwords.js?v=0da81a3';
-import { TUNE } from './tune.js?v=0da81a3';
-import { lang } from './lang.js?v=0da81a3';
-import * as G from './zh/grammar.js?v=0da81a3';
+import { clockHours } from './day.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=f075809';
+import { DIARY, FILLERS, fillWho } from './peanutwords.js?v=f075809';
+import { TUNE } from './tune.js?v=f075809';
+import { lang } from './lang.js?v=f075809';
+import * as G from './zh/grammar.js?v=f075809';
 
 const BIGS = new Set(['kid', 'visitor', 'slipped', 'ripped', 'beat', 'dodged', 'chase', 'pockets', 'picnic', 'pen', 'bench', 'parcel', 'rat', 'secret', 'lead']);
 const CAUGHT = new Set(['gotAway', 'caughtOut', 'stared', 'accident']);

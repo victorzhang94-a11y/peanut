@@ -1,11 +1,11 @@
-import { dateRand } from './parkwalk.js?v=0da81a3';
-import { THOUGHTS, ROUTINE, fillWho } from './peanutwords.js?v=0da81a3';
-import { lang } from './lang.js?v=0da81a3';
-import { clockHours } from './day.js?v=0da81a3';
-import { atDesk } from './work.js?v=0da81a3';
-import { indoorsAt } from './peanut/needs.js?v=0da81a3';
-import { tableSpot, dinnerDue, atMeal } from './peanut/home.js?v=0da81a3';
-import { TUNE } from './tune.js?v=0da81a3';
+import { dateRand } from './parkwalk.js?v=f075809';
+import { THOUGHTS, ROUTINE, fillWho } from './peanutwords.js?v=f075809';
+import { lang } from './lang.js?v=f075809';
+import { clockHours } from './day.js?v=f075809';
+import { atDesk } from './work.js?v=f075809';
+import { indoorsAt } from './peanut/needs.js?v=f075809';
+import { tableSpot, dinnerDue, atMeal } from './peanut/home.js?v=f075809';
+import { TUNE } from './tune.js?v=f075809';
 
 const EPS = 1e-6;
 export const KINDS_HERS = {

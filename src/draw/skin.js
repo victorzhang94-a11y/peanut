@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { GLTFLoader } from '../../vendor/GLTFLoader.js?v=0da81a3';
-import { popped } from './pop.js?v=0da81a3';
+import { GLTFLoader } from '../../vendor/GLTFLoader.js?v=f075809';
+import { popped } from './pop.js?v=f075809';
 
 const PREFIX = /^Bip001-/;
 const FILES = new Map();

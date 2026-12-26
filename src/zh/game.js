@@ -1,4 +1,4 @@
-import { PARK } from './parkwords.js?v=0da81a3';
+import { PARK } from './parkwords.js?v=f075809';
 
 export const MESSAGES = {
   'treat:empty': '零食在餐桌上的罐子里',

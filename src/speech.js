@@ -1,14 +1,14 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { los } from './geom.js?v=0da81a3';
-import { said } from './quiet.js?v=0da81a3';
-import { named } from './lang.js?v=0da81a3';
-import { NAMES } from './helper.js?v=0da81a3';
-import { busy, sight } from './partner.js?v=0da81a3';
-import { partnerOk, textLine, ICON } from './texts.js?v=0da81a3';
-import { roomAt } from './game.js?v=0da81a3';
-import { doorways } from './doorways.js?v=0da81a3';
-import { roomSet } from './wallrooms.js?v=0da81a3';
-import { sayable } from './withher.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { los } from './geom.js?v=f075809';
+import { said } from './quiet.js?v=f075809';
+import { named } from './lang.js?v=f075809';
+import { NAMES } from './helper.js?v=f075809';
+import { busy, sight } from './partner.js?v=f075809';
+import { partnerOk, textLine, ICON } from './texts.js?v=f075809';
+import { roomAt } from './game.js?v=f075809';
+import { doorways } from './doorways.js?v=f075809';
+import { roomSet } from './wallrooms.js?v=f075809';
+import { sayable } from './withher.js?v=f075809';
 
 const EPS = 1e-6;
 const xOf = at => (Array.isArray(at) ? at[0] : at.x), zOf = at => (Array.isArray(at) ? at[1] : at.z);

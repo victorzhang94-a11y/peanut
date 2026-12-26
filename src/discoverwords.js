@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=0da81a3';
-import * as ZH from './zh/discoverwords.js?v=0da81a3';
+import { overlay } from './lang.js?v=f075809';
+import * as ZH from './zh/discoverwords.js?v=f075809';
 
 export const YOU_EN = {
   coin: "Huh, a coin. I'm rich.",

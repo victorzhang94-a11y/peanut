@@ -1,6 +1,6 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { PLACES } from './dodgyhouse.js?v=0da81a3';
-import { START, YARD, sendTo } from './bossfight.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { PLACES } from './dodgyhouse.js?v=f075809';
+import { START, YARD, sendTo } from './bossfight.js?v=f075809';
 
 const DASH = 11;
 const T = () => TUNE.boss.scene, wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), clamp = (v, a, b) => Math.max(a, Math.min(b, v));

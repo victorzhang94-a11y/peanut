@@ -1,5 +1,5 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { RECORDINGS, DIR, VARY } from './recordings.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { RECORDINGS, DIR, VARY } from './recordings.js?v=f075809';
 
 export const KEY = 'peanutsDay.muted';
 const S = TUNE.sound;

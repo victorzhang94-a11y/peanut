@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Peanut's Day</title>
 <link rel="icon" href="data:,">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js?v=0da81a3"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js?v=f075809"}}</script>
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1a1a; touch-action: none; }
   #game { position: fixed; inset: 0; }
@@ -79,14 +79,14 @@ window.__errors = [];
 <script type="module">
 // (Language Switch) The language, before main.js's modules run (module scripts run in order): ?lang=en|zh, else the
 // one kept on this phone (the start card's English / 中文), else English. lang.js reads globalThis.PEANUT_LANG.
-import { pickLang } from './src/lang.js?v=0da81a3';
-import { START } from './src/zh/cards.js?v=0da81a3';
+import { pickLang } from './src/lang.js?v=f075809';
+import { START } from './src/zh/cards.js?v=f075809';
 let store = null;
 try { store = localStorage; } catch { /* no storage: nothing kept */ }
 const l = globalThis.PEANUT_LANG = pickLang(new URLSearchParams(location.search), store);
 document.documentElement.lang = l === 'zh' ? 'zh-Hans' : 'en';
 if (l === 'zh') { document.title = START.title; const n = document.querySelector('#loading .name'); if (n) n.textContent = START.title; }
 </script>
-<script type="module" src="src/main.js?v=0da81a3"></script>
+<script type="module" src="src/main.js?v=f075809"></script>
 </body>
 </html>

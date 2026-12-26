@@ -1,7 +1,7 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { lang, overlay, ZH_PRONOUN } from './lang.js?v=0da81a3';
-import * as G from './zh/grammar.js?v=0da81a3';
-import * as ZH from './zh/peanutwords.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { lang, overlay, ZH_PRONOUN } from './lang.js?v=f075809';
+import * as G from './zh/grammar.js?v=f075809';
+import * as ZH from './zh/peanutwords.js?v=f075809';
 
 const PRONOUN = { victor: { him: 'him', he: 'he', his: 'his' }, emily: { him: 'her', he: 'she', his: 'her' } };
 export function fillWho(line, who) {

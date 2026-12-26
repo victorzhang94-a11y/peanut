@@ -1,17 +1,18 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=0da81a3';
-import { Batch, box, blob } from './batch.js?v=0da81a3';
-import { boxGeometry } from './bigday.js?v=0da81a3';
-import { drawnBy } from './parts.js?v=0da81a3';
-import { handAt, BIKE as AT } from './person.js?v=0da81a3';
-import { riderOf, streetCat } from '../walkday.js?v=0da81a3';
-import { lostAt } from '../lostthings.js?v=0da81a3';
-import { powerOut } from '../powercut.js?v=0da81a3';
-import { nextBox, parcelHeld } from '../nextparcel.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=f075809';
+import { Batch, box, blob } from './batch.js?v=f075809';
+import { boxGeometry } from './bigday.js?v=f075809';
+import { drawnBy } from './parts.js?v=f075809';
+import { handAt, BIKE as AT } from './person.js?v=f075809';
+import { riderOf, streetCat } from '../walkday.js?v=f075809';
+import { lostAt } from '../lostthings.js?v=f075809';
+import { powerOut } from '../powercut.js?v=f075809';
+import { nextBox, parcelHeld } from '../nextparcel.js?v=f075809';
 
 const BIKE = { frame: '#1f9e9a', tyre: '#1c1c1e', rim: '#b9bec4', saddle: '#18191b', bar: '#2b2d31' };
 const CAT = { coat: '#d98a3a', dark: '#b8692a', white: '#f3eee4', eyes: '#b8d24a', nose: '#e59a9a' };
 const KEYS = { ring: '#c7ccd1', key: '#d4ad45', key2: '#b9bec4' };
+const KEYS_UP = { ring: '#ffffff', key: '#ffffff', key2: '#eef2f6', tag: '#e02f2f' };
 const SHADES = { lens: '#1b1d22', frame: '#6b3f22' };
 const PARCEL = { body: '#8a5a34', tape: '#3d8fe0', seam: '#5e3c20', inside: '#b0835a' };
 const CONE = '#fff1c4';
@@ -73,7 +74,7 @@ export function catGeometry() {
 }
 
 function lostGeometry(kind, up = false) {
-  const b = new Batch(), L = TUNE.ownerDay.look, y = up ? 0.001 : L.patch, big = up ? L.bigUp : L.big;
+  const b = new Batch(), L = TUNE.ownerDay.look, y = up ? 0.001 : L.patch, big = up ? L.bigUp[kind] : L.big;
   if (!up) b.add(new THREE.CylinderGeometry(0.5, 0.5, L.patch, 14).scale(L.shade[0] + LYING * 0.4, 1, L.shade[1] + LYING * 0.4).translate(0, L.patch / 2, 0), L.shadeCol);
   if (kind === 'sunglasses') {
     for (const s of [1, -1]) {
@@ -83,8 +84,10 @@ function lostGeometry(kind, up = false) {
     b.add(box(-0.064, y + 0.006, -0.026, 0.064, y + 0.012, -0.018), SHADES.frame);
     b.add(box(-0.01, y + 0.006, -0.02, 0.01, y + 0.012, -0.008), SHADES.frame);
   } else {
-    b.add(new THREE.TorusGeometry(0.022, 0.004, 5, 16).rotateX(Math.PI / 2).translate(0, y + 0.004, 0), KEYS.ring);
-    for (const [a, c] of [[0.5, KEYS.key], [-0.7, KEYS.key2]]) {
+    const K = up ? KEYS_UP : KEYS;
+    b.add(new THREE.TorusGeometry(0.022, 0.004, 5, 16).rotateX(Math.PI / 2).translate(0, y + 0.004, 0), K.ring);
+    if (up) b.add(box(-0.017, y, -0.082, 0.017, y + 0.008, -0.022), K.tag);
+    for (const [a, c] of [[0.5, K.key], [-0.7, K.key2]]) {
       const sx = Math.sin(a), sz = Math.cos(a), hx = sx * 0.04, hz = sz * 0.04;
       b.add(new THREE.CylinderGeometry(0.014, 0.014, 0.005, 10).translate(hx, y + 0.004, hz), c);
       b.add(box(-0.006, y + 0.001, 0, 0.006, y + 0.006, 0.055).rotateY(a).translate(sx * 0.052, 0, sz * 0.052), c);
@@ -171,12 +174,12 @@ export function makeOwnerC(group, game) {
   const cat = make(catGeometry(), 'ocCat');
   const tail = cat.geometry.userData.tail;
   cat.geometry.attributes.position.setUsage(THREE.DynamicDrawUsage);
-  const lostGeo = { keys: lostGeometry('keys'), sunglasses: lostGeometry('sunglasses') }, shadesUp = lostGeometry('sunglasses', true);
+  const lostGeo = { keys: lostGeometry('keys'), sunglasses: lostGeometry('sunglasses') }, lostUp = { keys: lostGeometry('keys', true), sunglasses: lostGeometry('sunglasses', true) };
   const cone = make(coneGeometry(), 'ocCone', new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: TUNE.ownerDay.look.coneOpacity,
     depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 }));
   cone.receiveShadow = false; cone.renderOrder = 2;
   const oc = { bike: make(bikeGeometry(), 'ocBike'), cat, lost: make(lostGeo.keys, 'ocLost'), box: make(parcelGeometry(), 'ocBox'), cone,
-    shred: make(shredGeometry(), 'ocShred'), lostGeo, shadesUp, tail, catOn: false, catOff: 0, catYaw: 0 };
+    shred: make(shredGeometry(), 'ocShred'), lostGeo, lostUp, tail, catOn: false, catOff: 0, catYaw: 0 };
   oc.meshes = [oc.bike, oc.cat, oc.lost, oc.box, oc.cone, oc.shred];
   return oc;
 }
@@ -202,7 +205,7 @@ export function syncOwnerC(oc, game, dt, t) {
   } else oc.catOn = false;
   const q = live ? lostAt(game) : null;
   if (show(oc.lost, !!q)) {
-    const g = q.up > 0 ? oc.shadesUp : oc.lostGeo[q.kind] || oc.lostGeo.keys;
+    const G = q.up > 0 ? oc.lostUp : oc.lostGeo, g = G[q.kind] || G.keys;
     if (oc.lost.geometry !== g) oc.lost.geometry = g;
     oc.lost.position.set(q.x, q.up, q.z); oc.lost.rotation.y = q.up > 0 ? 0.25 : 0.6;
   }

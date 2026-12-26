@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=0da81a3';
-import { UP } from './furniture.js?v=0da81a3';
-import { patchShader } from './patch.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=f075809';
+import { UP } from './furniture.js?v=f075809';
+import { patchShader } from './patch.js?v=f075809';
 
 const SKIP = new Set(['pillar', 'shower', 'mat', 'dog_crate', 'robot_vacuum', 'toy_ball', 'tug_toy', 'wall_unit']);
 export const LEGGED = new Set(['oak_table', 'round_table', 'side_table', 'x_bench', 'bar_stool', 'stool', 'office_chair', 'desk', 'standing_desk',

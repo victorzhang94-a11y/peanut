@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { LOOT } from '../homeloot.js?v=0da81a3';
-import { SKYLIGHT } from './hisroof.js?v=0da81a3';
-import { TUNE } from '../tune.js?v=0da81a3';
+import { LOOT } from '../homeloot.js?v=f075809';
+import { SKYLIGHT } from './hisroof.js?v=f075809';
+import { TUNE } from '../tune.js?v=f075809';
 
 export function makeHomeLights(roof = null, xmas = null, panes = []) {
   const pos = [], col = [], runs = [], c = new THREE.Color();

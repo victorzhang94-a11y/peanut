@@ -1,13 +1,13 @@
-import { TUNE } from './tune.js?v=0da81a3';
-import { los } from './geom.js?v=0da81a3';
-import { dateRand } from './parkwalk.js?v=0da81a3';
-import { clockHours } from './day.js?v=0da81a3';
-import { said } from './quiet.js?v=0da81a3';
-import { atHome } from './peanut/player.js?v=0da81a3';
-import { acting } from './doing.js?v=0da81a3';
-import { FUNNY, DOG_WHO } from './funnywords.js?v=0da81a3';
-import { frenzied } from './speech.js?v=0da81a3';
-import { hereWith, hears, sayable, fresh, once } from './withher.js?v=0da81a3';
+import { TUNE } from './tune.js?v=f075809';
+import { los } from './geom.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=f075809';
+import { clockHours } from './day.js?v=f075809';
+import { said } from './quiet.js?v=f075809';
+import { atHome } from './peanut/player.js?v=f075809';
+import { acting } from './doing.js?v=f075809';
+import { FUNNY, DOG_WHO } from './funnywords.js?v=f075809';
+import { frenzied } from './speech.js?v=f075809';
+import { hereWith, hears, sayable, fresh, once } from './withher.js?v=f075809';
 
 const EPS = 1e-9;
 const X = () => TUNE.funny;

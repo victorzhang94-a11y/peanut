@@ -1,8 +1,8 @@
-import { following } from './peanut/player.js?v=0da81a3';
-import { stepSpot } from './visitor.js?v=0da81a3';
-import { clockHours } from './day.js?v=0da81a3';
-import { cue } from './react.js?v=0da81a3';
-import { TUNE } from './tune.js?v=0da81a3';
+import { following } from './peanut/player.js?v=f075809';
+import { stepSpot } from './visitor.js?v=f075809';
+import { clockHours } from './day.js?v=f075809';
+import { cue } from './react.js?v=f075809';
+import { TUNE } from './tune.js?v=f075809';
 
 export function createSurprises(game) {
   if (!game.daily) return null;

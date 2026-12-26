@@ -1,14 +1,14 @@
-import { note, openNear, youThink, youIdle } from './ownerday.js?v=0da81a3';
-import { dateRand } from './parkwalk.js?v=0da81a3';
-import { LOST } from './ownerwords.js?v=0da81a3';
-import { CONTEXT } from './context.js?v=0da81a3';
-import { cue } from './react.js?v=0da81a3';
-import { go, next } from './peanut/core.js?v=0da81a3';
-import { openCell } from './route.js?v=0da81a3';
-import { findPath } from './nav.js?v=0da81a3';
-import { crateHas } from './crate.js?v=0da81a3';
-import { inRect } from './geom.js?v=0da81a3';
-import { TUNE } from './tune.js?v=0da81a3';
+import { note, openNear, youThink, youIdle } from './ownerday.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=f075809';
+import { LOST } from './ownerwords.js?v=f075809';
+import { CONTEXT } from './context.js?v=f075809';
+import { cue } from './react.js?v=f075809';
+import { go, next } from './peanut/core.js?v=f075809';
+import { openCell } from './route.js?v=f075809';
+import { findPath } from './nav.js?v=f075809';
+import { crateHas } from './crate.js?v=f075809';
+import { inRect } from './geom.js?v=f075809';
+import { TUNE } from './tune.js?v=f075809';
 
 const EPS = 1e-6;
 const PEN = 'laundry';
@@ -57,11 +57,13 @@ export const lostAsked = game => { const L = lostOf(game); return !!L && L.state
 export const lostBlocks = game => lostAsked(game) && lostOf(game).kind === 'keys';
 export const lostLine = (game, which) => { const L = lostOf(game); return (L && LOST[L.kind] && LOST[L.kind][which]) || ''; };
 
-const ON_BOOKS = [-0.1, -0.03, 0.092];
-function bedsideOf(game, L) {
-  if (L.kind !== 'sunglasses' || !game.parkChaosOn) return null;
+const PUT = { sunglasses: { on: 'bed1_bedside', at: [-0.1, -0.03, 0.092], room: 'bed1' }, keys: { on: 'dining_table', at: [-0.76, -0.04, 0], room: 'dining' } };
+const ON = { x: 0, z: 0, up: 0, room: '' };
+function putOn(game, L) {
+  const P = PUT[L.kind];
+  if (!P || !game.parkChaosOn) return null;
   const T = game.world.things || [];
-  for (let i = 0; i < T.length; i++) if (T[i].id === 'bed1_bedside') return T[i];
+  for (let i = 0; i < T.length; i++) if (T[i].id === P.on) { ON.x = T[i].x + P.at[0]; ON.z = T[i].z + P.at[1]; ON.up = T[i].h + P.at[2]; ON.room = P.room; return ON; }
   return null;
 }
 
@@ -69,8 +71,8 @@ const SPOT = { kind: '', x: 0, z: 0, up: 0 };
 export function lostAt(game) {
   const L = lostOf(game);
   if (!L || L.state === 'found' || game.asPeanut) return null;
-  const b = bedsideOf(game, L);
-  if (b) { SPOT.kind = L.kind; SPOT.x = b.x + ON_BOOKS[0]; SPOT.z = b.z + ON_BOOKS[1]; SPOT.up = b.h + ON_BOOKS[2]; return SPOT; }
+  const b = putOn(game, L);
+  if (b) { SPOT.kind = L.kind; SPOT.x = b.x; SPOT.z = b.z; SPOT.up = b.up; return SPOT; }
   if (L.state !== 'asked' || !L.at) return null;
   SPOT.kind = L.kind; SPOT.x = L.at[0]; SPOT.z = L.at[1]; SPOT.up = 0;
   return SPOT;
@@ -98,8 +100,8 @@ function ask(game, L) {
 }
 
 function place(game, L) {
-  const b = bedsideOf(game, L);
-  if (b) { L.at = [b.x + ON_BOOKS[0], b.z + ON_BOOKS[1]]; Object.assign(side(L), { room: 'bed1', hintT: 0 }); return true; }
+  const b = putOn(game, L);
+  if (b) { L.at = [b.x, b.z]; Object.assign(side(L), { room: b.room, hintT: 0 }); return true; }
   const s = side(L), list = floorRooms(game.world).filter(r => L.rooms.has(r)), rooms = game.world.rooms;
   const people = game.personGrid || game.grid, hall = openNear(game, mid(rooms.entry)), r = dateRand(game.date, 'lostSpot');
   const fits = (room, p) => floorAt(game, p[0], p[1]) === room && openCell(game.grid, p[0], p[1]) && openCell(people, p[0], p[1]) &&
@@ -191,7 +193,7 @@ export function lostHook(game, arg) {
     L.rooms.clear(); L.rooms.add('living');
     place(game, L);
     L.state = 'asked';
-    if (!bedsideOf(game, L)) seen(game, L);
+    if (!putOn(game, L)) seen(game, L);
   }
   if (Number.isFinite(game.fence) && o.z < game.fence) return;
   const p = L.at, room = floorAt(game, p[0], p[1]), open = q => floorAt(game, q[0], q[1]) === room && openCell(game.grid, q[0], q[1]);
