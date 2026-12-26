@@ -1,14 +1,14 @@
-import { note, openNear, youThink, youIdle } from './ownerday.js?v=f075809';
-import { dateRand } from './parkwalk.js?v=f075809';
-import { LOST } from './ownerwords.js?v=f075809';
-import { CONTEXT } from './context.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { go, next } from './peanut/core.js?v=f075809';
-import { openCell } from './route.js?v=f075809';
-import { findPath } from './nav.js?v=f075809';
-import { crateHas } from './crate.js?v=f075809';
-import { inRect } from './geom.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { note, openNear, youThink, youIdle } from './ownerday.js?v=dc17f8a';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { LOST } from './ownerwords.js?v=dc17f8a';
+import { CONTEXT } from './context.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { go, next } from './peanut/core.js?v=dc17f8a';
+import { openCell } from './route.js?v=dc17f8a';
+import { findPath } from './nav.js?v=dc17f8a';
+import { crateHas } from './crate.js?v=dc17f8a';
+import { inRect } from './geom.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 const EPS = 1e-6;
 const PEN = 'laundry';
@@ -57,7 +57,7 @@ export const lostAsked = game => { const L = lostOf(game); return !!L && L.state
 export const lostBlocks = game => lostAsked(game) && lostOf(game).kind === 'keys';
 export const lostLine = (game, which) => { const L = lostOf(game); return (L && LOST[L.kind] && LOST[L.kind][which]) || ''; };
 
-const PUT = { sunglasses: { on: 'bed1_bedside', at: [-0.1, -0.03, 0.092], room: 'bed1' }, keys: { on: 'dining_table', at: [-0.76, -0.04, 0], room: 'dining' } };
+const PUT = { sunglasses: { on: 'bed1_bedside', at: [-0.1, -0.03, 0.092], room: 'bed1' }, keys: { on: 'dining_table', at: [-0.8, -0.02, 0], room: 'dining' } };
 const ON = { x: 0, z: 0, up: 0, room: '' };
 function putOn(game, L) {
   const P = PUT[L.kind];

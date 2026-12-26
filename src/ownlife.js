@@ -1,14 +1,14 @@
-import { TUNE } from './tune.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { los } from './geom.js?v=f075809';
-import { dateRand } from './parkwalk.js?v=f075809';
-import { clockHours, setClock } from './day.js?v=f075809';
-import { atHome } from './peanut/player.js?v=f075809';
-import { indoorsAt } from './peanut/needs.js?v=f075809';
-import { said } from './quiet.js?v=f075809';
-import { openCell } from './route.js?v=f075809';
-import { PAIRS } from './ownlifewords.js?v=f075809';
-import { sayable, fresh, once } from './withher.js?v=f075809';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { los } from './geom.js?v=dc17f8a';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { clockHours, setClock } from './day.js?v=dc17f8a';
+import { atHome } from './peanut/player.js?v=dc17f8a';
+import { indoorsAt } from './peanut/needs.js?v=dc17f8a';
+import { said } from './quiet.js?v=dc17f8a';
+import { openCell } from './route.js?v=dc17f8a';
+import { PAIRS } from './ownlifewords.js?v=dc17f8a';
+import { sayable, fresh, once } from './withher.js?v=dc17f8a';
 
 const EPS = 1e-9;
 const T = () => TUNE.ownLife;

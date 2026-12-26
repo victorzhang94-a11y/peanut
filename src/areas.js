@@ -1,5 +1,5 @@
-import { inRect } from './geom.js?v=f075809';
-import { FARSTREET } from './farstreet.js?v=f075809';
+import { inRect } from './geom.js?v=dc17f8a';
+import { FARSTREET } from './farstreet.js?v=dc17f8a';
 
 const AREAS = [FARSTREET];
 

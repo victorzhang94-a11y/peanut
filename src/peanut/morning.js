@@ -1,7 +1,7 @@
-import { easeAngle } from '../ease.js?v=f075809';
-import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=f075809';
-import { plan, crateOpen } from '../route.js?v=f075809';
-import { indoorsAt } from './needs.js?v=f075809';
+import { easeAngle } from '../ease.js?v=dc17f8a';
+import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=dc17f8a';
+import { plan, crateOpen } from '../route.js?v=dc17f8a';
+import { indoorsAt } from './needs.js?v=dc17f8a';
 
 export const ALFRESCO = 'dining-right-1';
 

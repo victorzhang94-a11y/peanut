@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=f075809';
-import { PAL } from './palette.js?v=f075809';
-import { OAK } from './furniture.js?v=f075809';
-import { patchShader } from './patch.js?v=f075809';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { PAL } from './palette.js?v=dc17f8a';
+import { OAK } from './furniture.js?v=dc17f8a';
+import { patchShader } from './patch.js?v=dc17f8a';
 
 export const GRAIN = { none: 0, FABRIC: 1, WOOD: 2, PAINTED: 5, LAWN: 8, BARK: 9 };
 const hex = c => '#' + new THREE.Color(c).getHexString();

@@ -1,11 +1,11 @@
-import { dateRand } from './parkwalk.js?v=f075809';
-import { TOILET } from './ownerwords.js?v=f075809';
-import { textLine } from './texts.js?v=f075809';
-import { onToilet as on, victorsMorning } from './helper.js?v=f075809';
-import { sendable } from './ownerday.js?v=f075809';
-import { go, next } from './peanut/core.js?v=f075809';
-import { inRect } from './geom.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { TOILET } from './ownerwords.js?v=dc17f8a';
+import { textLine } from './texts.js?v=dc17f8a';
+import { onToilet as on, victorsMorning } from './helper.js?v=dc17f8a';
+import { sendable } from './ownerday.js?v=dc17f8a';
+import { go, next } from './peanut/core.js?v=dc17f8a';
+import { inRect } from './geom.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 export const onToilet = game => victorsMorning(game) && on(game);
 const T = () => TUNE.toilet;

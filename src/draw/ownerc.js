@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=f075809';
-import { Batch, box, blob } from './batch.js?v=f075809';
-import { boxGeometry } from './bigday.js?v=f075809';
-import { drawnBy } from './parts.js?v=f075809';
-import { handAt, BIKE as AT } from './person.js?v=f075809';
-import { riderOf, streetCat } from '../walkday.js?v=f075809';
-import { lostAt } from '../lostthings.js?v=f075809';
-import { powerOut } from '../powercut.js?v=f075809';
-import { nextBox, parcelHeld } from '../nextparcel.js?v=f075809';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { Batch, box, blob } from './batch.js?v=dc17f8a';
+import { boxGeometry } from './bigday.js?v=dc17f8a';
+import { drawnBy } from './parts.js?v=dc17f8a';
+import { handAt, BIKE as AT } from './person.js?v=dc17f8a';
+import { riderOf, streetCat } from '../walkday.js?v=dc17f8a';
+import { lostAt } from '../lostthings.js?v=dc17f8a';
+import { powerOut } from '../powercut.js?v=dc17f8a';
+import { nextBox, parcelHeld } from '../nextparcel.js?v=dc17f8a';
 
 const BIKE = { frame: '#1f9e9a', tyre: '#1c1c1e', rim: '#b9bec4', saddle: '#18191b', bar: '#2b2d31' };
 const CAT = { coat: '#d98a3a', dark: '#b8692a', white: '#f3eee4', eyes: '#b8d24a', nose: '#e59a9a' };

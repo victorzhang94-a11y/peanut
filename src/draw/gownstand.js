@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { Batch } from './batch.js?v=f075809';
-import { roundBox } from './parts.js?v=f075809';
-import { gownWon } from '../gown.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
+import { Batch } from './batch.js?v=dc17f8a';
+import { roundBox } from './parts.js?v=dc17f8a';
+import { gownWon } from '../gown.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
 
 const BLUE = '#35607a', DEEP = '#2b5069', CREAM = '#d8cfa8', WOOD = '#8a623f';
 const cyl = (r0, r1, h, n = 12) => new THREE.CylinderGeometry(r0, r1, h, n);

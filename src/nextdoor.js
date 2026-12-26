@@ -1,7 +1,7 @@
-import { TUNE } from './tune.js?v=f075809';
-import { LEVEL, friendOk, friendThing } from './parkdogs.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { take } from './peanutchaos.js?v=f075809';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { LEVEL, friendOk, friendThing } from './parkdogs.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { take } from './peanutchaos.js?v=dc17f8a';
 
 export function createNextDoor(game) {
   const f = game.fenceDog;

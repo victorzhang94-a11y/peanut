@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=f075809';
+import { TUNE } from '../tune.js?v=dc17f8a';
 
 const SEG = 40;
 const OVER = 7;

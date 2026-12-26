@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=f075809';
-import * as ZH from './zh/bosswords.js?v=f075809';
+import { overlay } from './lang.js?v=dc17f8a';
+import * as ZH from './zh/bosswords.js?v=dc17f8a';
 
 export const BOSS_EN = {
   name: 'THE BOSS.', goal: "Take everything he's got.", dodge: 'Dodge', hit: 'Hit', pull: 'PULL!', throw: 'Throw', bark: 'Bark', skip: 'Skip', you: 'You', her: 'Peanut', knock: 'Knock',

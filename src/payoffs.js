@@ -1,6 +1,6 @@
-import { note } from './ownerday.js?v=f075809';
-import { HITS } from './ownerwords.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { note } from './ownerday.js?v=dc17f8a';
+import { HITS } from './ownerwords.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 const EPS = 1e-6;
 

@@ -1,25 +1,26 @@
-import { TUNE } from './tune.js?v=f075809';
-import { overlay } from './lang.js?v=f075809';
-import * as ZH from './zh/hints.js?v=f075809';
-import { needOver, outWithHer } from './ownerneeds.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { handsFull, foodNext, foodDue } from './feeding.js?v=f075809';
-import { bowlNext, stepNext, KINDS as JOB_KINDS } from './jobs.js?v=f075809';
-import { lunchAt } from './cook.js?v=f075809';
-import { nextBox } from './nextparcel.js?v=f075809';
-import { wantSpot as ownerSpot } from './peanut/wants.js?v=f075809';
-import { wantSpot as herSpot } from './peanutwants.js?v=f075809';
-import { createSpeech, stepSpeech, speechLine, hearer, nag, textable } from './speech.js?v=f075809';
-import { createHerMischief, stepHerMischief, stepHerAhead, stepHerChain, stepHerOut, stepHerUrge, stepOwnerLines, lessonShown, MISCHIEF_ICONS } from './herhints.js?v=f075809';
-import { createLoop, stepLoopPick, loopBubble, loopHeld, reachedAt, onLeadReach } from './herloop.js?v=f075809';
-import { couchFront } from './owner.js?v=f075809';
-import { createRoasts, stepRoasts } from './roasts.js?v=f075809';
-import { said, noisy } from './quiet.js?v=f075809';
-import { NAG, NAG_MORE } from './ownerwords.js?v=f075809';
-import { dateRand } from './parkwalk.js?v=f075809';
-import { backWant, backDoor } from './peanut/backdoor.js?v=f075809';
-import { inRect } from './geom.js?v=f075809';
-import { sayable, words } from './withher.js?v=f075809';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { overlay } from './lang.js?v=dc17f8a';
+import * as ZH from './zh/hints.js?v=dc17f8a';
+import { needOver, outWithHer } from './ownerneeds.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { handsFull, foodNext, foodDue } from './feeding.js?v=dc17f8a';
+import { lostBlocks, lostAt } from './lostthings.js?v=dc17f8a';
+import { bowlNext, stepNext, KINDS as JOB_KINDS } from './jobs.js?v=dc17f8a';
+import { lunchAt } from './cook.js?v=dc17f8a';
+import { nextBox } from './nextparcel.js?v=dc17f8a';
+import { wantSpot as ownerSpot } from './peanut/wants.js?v=dc17f8a';
+import { wantSpot as herSpot } from './peanutwants.js?v=dc17f8a';
+import { createSpeech, stepSpeech, speechLine, hearer, nag, textable } from './speech.js?v=dc17f8a';
+import { createHerMischief, stepHerMischief, stepHerAhead, stepHerChain, stepHerOut, stepHerUrge, stepOwnerLines, lessonShown, MISCHIEF_ICONS } from './herhints.js?v=dc17f8a';
+import { createLoop, stepLoopPick, loopBubble, loopHeld, reachedAt, onLeadReach } from './herloop.js?v=dc17f8a';
+import { couchFront } from './owner.js?v=dc17f8a';
+import { createRoasts, stepRoasts } from './roasts.js?v=dc17f8a';
+import { said, noisy } from './quiet.js?v=dc17f8a';
+import { NAG, NAG_MORE } from './ownerwords.js?v=dc17f8a';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { backWant, backDoor } from './peanut/backdoor.js?v=dc17f8a';
+import { inRect } from './geom.js?v=dc17f8a';
+import { sayable, words } from './withher.js?v=dc17f8a';
 
 export const HINTS_EN = {
   getUp: "Time to get up. Peanut's been awake since 5 am.",
@@ -64,7 +65,7 @@ export const NUDGE_EN = { want: 'The day\'s slipping by. She wants something.', 
   walk: 'The day\'s slipping by. A walk, maybe?' };
 export const NUDGE = overlay(NUDGE_EN, ZH.NUDGE);
 words('NUDGE', NUDGE_EN, NUDGE);
-export const MARKS = { treats: '🦴', letOut: '🐕', backOut: '🚪', backIn: '🚪', breakfast: '🥣', walk: '🦮', park: '🌳', meeting: '💻', call: '📞', hands: '🤲', box: '📦' };
+export const MARKS = { treats: '🦴', letOut: '🐕', backOut: '🚪', backIn: '🚪', breakfast: '🥣', walk: '🦮', park: '🌳', meeting: '💻', call: '📞', hands: '🤲', box: '📦', keys: '🔑' };
 export const ICONS = { thirsty: '💧', hot: '☀️', hungry: '🍖', play: '🎾', tired: '💤', out: '🚪', company: '🤗', go: '🌿', work: '💻',
   tick: '✓', breakfast: '🍖', walk: '🦮', cat: '🐈', lap: '🤗', bed: '🛏️', bin: '🗑️', couch: '🛋️', toy: '🎾', offComputer: '💻', hide: '🙈' };
 export function bubbleFor(person) {
@@ -172,7 +173,7 @@ export function nagLine(game, k) {
 }
 const JARS = new WeakMap();
 function jarOf(world) { let j = JARS.get(world); if (!j) { const t = world.things.find(q => q.id === 'treat_jar'); JARS.set(world, j = t ? [t.x, t.z] : [0, 0]); } return j; }
-const GLOW = { treats: ['use:treats'], letOut: ['openCrate'], backOut: ['letHerOut'], backIn: ['letHerIn'], walk: ['leadOn'], breakfast: MEAL, park: ['openGate'], friend: ['leadOff'], parkOff: ['leadOff'],
+const GLOW = { keys: ['lostGet'], treats: ['use:treats'], letOut: ['openCrate'], backOut: ['letHerOut'], backIn: ['letHerIn'], walk: ['leadOn'], breakfast: MEAL, park: ['openGate'], friend: ['leadOff'], parkOff: ['leadOff'],
   'need:walk': ['leadOn'], 'need:meeting': ['use:computer'], 'need:call': ['use:treats'],
   'roast:stove': ['use:stove', 'towel'], 'roast:tap': ['use:sink'],
   'want:hungry': MEAL, 'want:out': ['leadOn'], 'want:thirsty': ['job:bowl*', 'use:water'], 'want:play': ['use:ball', 'use:tug'],
@@ -230,6 +231,14 @@ export function nextBowlSpot(game) {
   if (hh.kind === 'foodDown') return put(hh.kind, game.meal.x, game.meal.z, 0.12);
   const s = game.jobs.bowl.spot, look = s.look || s.at;
   return put(hh.kind, look[0], look[1], s.top || 0.12);
+}
+
+const KB = { x: 0, z: 0, y: 0, icon: MARKS.keys, held: false };
+export function lostKeysSpot(game) {
+  const p = game.parkChaosOn && lostBlocks(game) && !!game.day && !game.day.ended ? lostAt(game) : null;
+  if (!p) return null;
+  KB.x = p.x; KB.z = p.z; KB.y = p.up;
+  return KB;
 }
 
 function owner(h, game, v, dt) {
@@ -311,6 +320,8 @@ function owner(h, game, v, dt) {
   if (parkOff && !v.key) { NOW.add('parkOff'); v.key = 'parkOff'; v.icon = TEACH_ICONS.parkOff; }
   const rp = R && R.point;
   if (rp) { NOW.add(rp.key); if (!h.t0.has(rp.key)) h.t0.set(rp.key, h.t); point(h, v, rp.key, rp.icon, rp.at[0], rp.at[1]); mark(h, v, rp.icon, rp.at[0], rp.at[1]); }
+  const lk = lostKeysSpot(game);
+  if (lk) { NOW.add('keys'); h.t0.set('keys', h.t); point(h, v, 'keys', MARKS.keys, lk.x, lk.z); mark(h, v, MARKS.keys, lk.x, lk.z); }
   if (need && h.needs.has(need)) { const at = h.needs.get(need); point(h, v, 'need:' + need, MARKS[need], at[0], at[1]); }
   if (open.has('letOut')) { const c = game.crate.at; point(h, v, 'letOut', MARKS.letOut, c[0], c[1]); mark(h, v, MARKS.letOut, c[0], c[1]); }
   const bdoor = open.has('backOut') || open.has('backIn') ? backDoor(game) : null;

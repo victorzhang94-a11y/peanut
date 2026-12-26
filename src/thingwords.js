@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=f075809';
-import * as ZH from './zh/thingwords.js?v=f075809';
+import { overlay } from './lang.js?v=dc17f8a';
+import * as ZH from './zh/thingwords.js?v=dc17f8a';
 
 export const DEFS_EN = {
   couch: { name: 'couch', icon: '🛋️', label: 'Sit on the couch', off: 'Stand up', kind: 'sit', react: 'lap' },

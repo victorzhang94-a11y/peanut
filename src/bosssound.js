@@ -1,5 +1,5 @@
-import { bossOn } from './boss.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { bossOn } from './boss.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 const T0 = 0.0001;
 const freq = n => 55 * Math.pow(2, n / 12);

@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=f075809';
-import { Batch, box, blob, post } from './batch.js?v=f075809';
-import { bikeGeometry } from './ownerc.js?v=f075809';
-import { LOOKS as SURPRISE } from './surprises.js?v=f075809';
-import { birdWalk } from '../birdwalk.js?v=f075809';
-import { pramOf, bikeOf, hoseOf, bucketOf } from '../lifehour.js?v=f075809';
-import { farHose } from '../farlife.js?v=f075809';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { Batch, box, blob, post } from './batch.js?v=dc17f8a';
+import { bikeGeometry } from './ownerc.js?v=dc17f8a';
+import { LOOKS as SURPRISE } from './surprises.js?v=dc17f8a';
+import { birdWalk } from '../birdwalk.js?v=dc17f8a';
+import { pramOf, bikeOf, hoseOf, bucketOf } from '../lifehour.js?v=dc17f8a';
+import { farHose } from '../farlife.js?v=dc17f8a';
 
 const PRAM = { body: '#2c3e5c', hood: '#22314a', tyre: '#1c1c1e', bar: '#c9cdd1' };
 const SCOOT = { deck: '#2aa198', tyre: '#222222', stem: '#c9cdd1', bars: '#1c1c1e' };

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { Batch, box, blob } from './batch.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
+import { Batch, box, blob } from './batch.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
 
 export function boxGeometry() {
   const [w, h, d] = TUNE.daily.bigLook.box, b = new Batch();

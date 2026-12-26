@@ -1,12 +1,12 @@
-import { note, youThink, eventPick } from './ownerday.js?v=f075809';
-import { dateRand } from './parkwalk.js?v=f075809';
-import { OUT } from './ownerwords.js?v=f075809';
-import { waysOut, bolt } from './peanut/escape.js?v=f075809';
-import { atHome } from './peanut/player.js?v=f075809';
-import { go } from './peanut/core.js?v=f075809';
-import { locked } from './checkpoint.js?v=f075809';
-import { occupied } from './doors.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { note, youThink, eventPick } from './ownerday.js?v=dc17f8a';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { OUT } from './ownerwords.js?v=dc17f8a';
+import { waysOut, bolt } from './peanut/escape.js?v=dc17f8a';
+import { atHome } from './peanut/player.js?v=dc17f8a';
+import { go } from './peanut/core.js?v=dc17f8a';
+import { locked } from './checkpoint.js?v=dc17f8a';
+import { occupied } from './doors.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 const EPS = 1e-6;
 const FREE = new Set(['roam', 'follow']);

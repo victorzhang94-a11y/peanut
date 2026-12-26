@@ -1,13 +1,13 @@
-import { TUNE } from './tune.js?v=f075809';
-import { lang, overlay } from './lang.js?v=f075809';
-import * as G from './zh/grammar.js?v=f075809';
-import { TWISTS } from './ownerwords.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { inRect } from './geom.js?v=f075809';
-import { go, next } from './peanut/core.js?v=f075809';
-import { CUES } from './peanut/tricks.js?v=f075809';
-import { bagsHeld } from './poo.js?v=f075809';
-import { ownerOn, ownerPicks, note, youFree } from './ownerday.js?v=f075809';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { lang, overlay } from './lang.js?v=dc17f8a';
+import * as G from './zh/grammar.js?v=dc17f8a';
+import { TWISTS } from './ownerwords.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { inRect } from './geom.js?v=dc17f8a';
+import { go, next } from './peanut/core.js?v=dc17f8a';
+import { CUES } from './peanut/tricks.js?v=dc17f8a';
+import { bagsHeld } from './poo.js?v=dc17f8a';
+import { ownerOn, ownerPicks, note, youFree } from './ownerday.js?v=dc17f8a';
 
 export { CUES };
 export const TRICKS_EN = { shake: 'shake', spin: 'spin', dead: 'play dead', five: 'high five' };

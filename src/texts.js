@@ -1,14 +1,14 @@
-import { roomAt } from './game.js?v=f075809';
-import { ownerPicks } from './ownerday.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { TEXTS, FROM, MISSED, VAC_AT, NOT_HOT_AT } from './ownerwords.js?v=f075809';
-import { named } from './lang.js?v=f075809';
-import { dateRand } from './parkwalk.js?v=f075809';
-import { OTHER, NAMES } from './helper.js?v=f075809';
-import { startOf } from './work.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
-import { sayable } from './withher.js?v=f075809';
-import { acting } from './doing.js?v=f075809';
+import { roomAt } from './game.js?v=dc17f8a';
+import { ownerPicks } from './ownerday.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { TEXTS, FROM, MISSED, VAC_AT, NOT_HOT_AT } from './ownerwords.js?v=dc17f8a';
+import { named } from './lang.js?v=dc17f8a';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { OTHER, NAMES } from './helper.js?v=dc17f8a';
+import { startOf } from './work.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { sayable } from './withher.js?v=dc17f8a';
+import { acting } from './doing.js?v=dc17f8a';
 
 const EPS = 1e-6;
 export const ICON = { delivery: '📦 ', app: '📱 ', partner: '💬 ', meeting: '💼 ', call: '💼 ' };

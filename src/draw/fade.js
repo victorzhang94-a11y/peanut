@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { spring, springRate } from '../ease.js?v=f075809';
-import { segHits } from '../geom.js?v=f075809';
-import { swaying, swayingShadow } from './wind.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
+import { spring, springRate } from '../ease.js?v=dc17f8a';
+import { segHits } from '../geom.js?v=dc17f8a';
+import { swaying, swayingShadow } from './wind.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
 
 export const GHOST = TUNE.walls.ghost, SEE = TUNE.walls.see, FADE_RATE = 10, GROW = 0.3;
 const SOLID = 0.999;

@@ -1,9 +1,9 @@
-import { snapshot, restore } from './checkpoint.js?v=f075809';
-import { jump } from './skip.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { resumeBoss } from './boss.js?v=f075809';
-import { recordOf, putRecord } from './dayrecord.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { snapshot, restore } from './checkpoint.js?v=dc17f8a';
+import { jump } from './skip.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { resumeBoss } from './boss.js?v=dc17f8a';
+import { recordOf, putRecord } from './dayrecord.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 export const KEY = 'peanutsDay.resume';
 const V = 1;

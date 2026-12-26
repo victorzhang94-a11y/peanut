@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { Batch, box } from './batch.js?v=f075809';
-import { makeFader } from './fade.js?v=f075809';
-import { cratePose } from '../crate.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
-import { smoothstep } from '../ease.js?v=f075809';
-import { doorwayDepth, doorways } from '../doorways.js?v=f075809';
-import { roomSet } from '../wallrooms.js?v=f075809';
-import { PAL } from './palette.js?v=f075809';
-import { grained, GRAIN } from './grain.js?v=f075809';
+import { Batch, box } from './batch.js?v=dc17f8a';
+import { makeFader } from './fade.js?v=dc17f8a';
+import { cratePose } from '../crate.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { smoothstep } from '../ease.js?v=dc17f8a';
+import { doorwayDepth, doorways } from '../doorways.js?v=dc17f8a';
+import { roomSet } from '../wallrooms.js?v=dc17f8a';
+import { PAL } from './palette.js?v=dc17f8a';
+import { grained, GRAIN } from './grain.js?v=dc17f8a';
 
 export const WALL_H = 2.4, DOOR_H = 2.1, GARAGE_H = 2.3, GATE_H = 1.4;
 const SWING = Math.PI / 2 * 0.95, WALL = PAL.wall, FRAME = '#c4c8ca', CRATE_H = 0.8;

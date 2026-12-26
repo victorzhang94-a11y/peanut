@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=f075809';
-import { hoseOf } from '../lifehour.js?v=f075809';
-import { windowLine } from './surfaces.js?v=f075809';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { hoseOf } from '../lifehour.js?v=dc17f8a';
+import { windowLine } from './surfaces.js?v=dc17f8a';
 
 const LP = () => TUNE.lightPlay;
 const clamp01 = v => Math.min(1, Math.max(0, v));

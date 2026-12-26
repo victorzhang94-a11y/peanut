@@ -1,6 +1,6 @@
-import { easeAngle } from '../ease.js?v=f075809';
-import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=f075809';
-import { plan, openCell } from '../route.js?v=f075809';
+import { easeAngle } from '../ease.js?v=dc17f8a';
+import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=dc17f8a';
+import { plan, openCell } from '../route.js?v=dc17f8a';
 
 const THERE = 0.3;
 const GIVE_UP = 4;

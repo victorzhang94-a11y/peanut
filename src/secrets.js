@@ -1,7 +1,7 @@
-import { dateRand } from './parkwalk.js?v=f075809';
-import { sceneryLayout } from './scenery.js?v=f075809';
-import { following } from './peanut/player.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { sceneryLayout } from './scenery.js?v=dc17f8a';
+import { following } from './peanut/player.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 export const SECRETS = ['bone', 'glove', 'oldball'];
 const r2 = v => Math.round(v * 100) / 100;

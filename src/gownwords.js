@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=f075809';
-import * as ZH from './zh/gownwords.js?v=f075809';
+import { overlay } from './lang.js?v=dc17f8a';
+import * as ZH from './zh/gownwords.js?v=dc17f8a';
 
 export const GOWN_EN = {
   partner: { you: "You won it. You're washing it.", her: "She's got a gown. I haven't got a gown." },

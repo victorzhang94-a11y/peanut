@@ -1,11 +1,11 @@
-import { los } from '../geom.js?v=f075809';
-import { easeAngle } from '../ease.js?v=f075809';
-import { plan, openCell, herRects } from '../route.js?v=f075809';
-import { ACCEL, STOP, go, next, seek, move, tune, wrap, backOff } from './core.js?v=f075809';
-import { region, FENCE } from './escape.js?v=f075809';
-import { leadEnd } from './frenzy.js?v=f075809';
-import { setOff } from './social.js?v=f075809';
-import { dropCarry } from './outing.js?v=f075809';
+import { los } from '../geom.js?v=dc17f8a';
+import { easeAngle } from '../ease.js?v=dc17f8a';
+import { plan, openCell, herRects } from '../route.js?v=dc17f8a';
+import { ACCEL, STOP, go, next, seek, move, tune, wrap, backOff } from './core.js?v=dc17f8a';
+import { region, FENCE } from './escape.js?v=dc17f8a';
+import { leadEnd } from './frenzy.js?v=dc17f8a';
+import { setOff } from './social.js?v=dc17f8a';
+import { dropCarry } from './outing.js?v=dc17f8a';
 
 const FROM = new Set(['roam', 'follow', 'sit', 'plant', 'watch', 'comeSit', 'wanderIn', 'lap', 'chase', 'snap', 'tug', 'ask', 'content', 'stick']);
 const AT = 0.2;

@@ -1,7 +1,7 @@
-import { sceneryLayout, distToPath, PATH_W, LOOP_W } from './scenery.js?v=f075809';
-import { moodK } from './parkwalk.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { sceneryLayout, distToPath, PATH_W, LOOP_W } from './scenery.js?v=dc17f8a';
+import { moodK } from './parkwalk.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 export const TRAIL = 0, SHOE = 1, PAW = 2, MOST = 1024;
 const FIELDS = ['x', 'z', 'a', 'len', 'wide', 'kind', 'press', 'dew', 'at'];

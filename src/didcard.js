@@ -1,7 +1,7 @@
-import { DEFS, IDS } from './thingwords.js?v=f075809';
-import { CARD, FIRSTS } from './rewardwords.js?v=f075809';
-import { EXTRAS } from './firsts.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { DEFS, IDS } from './thingwords.js?v=dc17f8a';
+import { CARD, FIRSTS } from './rewardwords.js?v=dc17f8a';
+import { EXTRAS } from './firsts.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 const ORDER = ['earned', 'foiled', 'trick', 'friend', 'found', 'fed', 'hands', 'fetch', 'heel', 'moments'];
 const NEVER = [...new Set(['find', 'friends', 'lazy', 'tug', 'hose', 'ball', 'pool', 'vacuum', 'longWay', 'bench', 'doorbell', 'shower', ...IDS])];

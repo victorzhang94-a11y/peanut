@@ -1,9 +1,9 @@
-import { los } from '../geom.js?v=f075809';
-import { easeAngle } from '../ease.js?v=f075809';
-import { STOP, go, next, seek, move, tune, wrap, backOff } from './core.js?v=f075809';
-import { overlay } from '../lang.js?v=f075809';
-import * as ZH from '../zh/peanut/frenzy.js?v=f075809';
-import { aim, bitOther } from '../parkloose.js?v=f075809';
+import { los } from '../geom.js?v=dc17f8a';
+import { easeAngle } from '../ease.js?v=dc17f8a';
+import { STOP, go, next, seek, move, tune, wrap, backOff } from './core.js?v=dc17f8a';
+import { overlay } from '../lang.js?v=dc17f8a';
+import * as ZH from '../zh/peanut/frenzy.js?v=dc17f8a';
+import { aim, bitOther } from '../parkloose.js?v=dc17f8a';
 
 const FRENZY = new Set(['growl', 'frenzy']);
 const PAUSE = new Set(['sit', 'come', 'munch', 'hide', 'tug']);

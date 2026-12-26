@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Batch, box, blob, post } from './batch.js?v=f075809';
+import { Batch, box, blob, post } from './batch.js?v=dc17f8a';
 
 const made = new Map();
 const once = (key, make) => () => { let g = made.get(key); if (!g) { const b = new Batch(); make(b); made.set(key, g = b.geometry()); } return g; };

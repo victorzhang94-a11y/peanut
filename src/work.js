@@ -1,10 +1,10 @@
-import { clockHours, advanceClock, clockRunning, dropOwed } from './day.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { WORK } from './thingwords.js?v=f075809';
-import { WORK as POOL, phoneSafe } from './workwords.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
-import { sayText } from './texts.js?v=f075809';
-import { PUSHED } from './ownerwords.js?v=f075809';
+import { clockHours, advanceClock, clockRunning, dropOwed } from './day.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { WORK } from './thingwords.js?v=dc17f8a';
+import { WORK as POOL, phoneSafe } from './workwords.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { sayText } from './texts.js?v=dc17f8a';
+import { PUSHED } from './ownerwords.js?v=dc17f8a';
 
 const DESKS = { victor: 'desk', emily: 'bed2_desk' };
 const SESSIONS = ['meeting', 'call'];

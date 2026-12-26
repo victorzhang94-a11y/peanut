@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=f075809';
+import { TUNE } from '../tune.js?v=dc17f8a';
 
 const L = TUNE.light.lamp, GAP = 0.13;
 const COLOUR = new THREE.Color(L.colour);

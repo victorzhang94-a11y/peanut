@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=f075809';
-import { backDoor } from '../peanut/backdoor.js?v=f075809';
-import { leanTo, smooth } from './leanin.js?v=f075809';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { backDoor } from '../peanut/backdoor.js?v=dc17f8a';
+import { leanTo, smooth } from './leanin.js?v=dc17f8a';
 
 const UP = 0.035;
 const WARM = [1, 0.86, 0.58];

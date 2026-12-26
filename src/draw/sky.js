@@ -1,14 +1,14 @@
 import * as THREE from 'three';
-import { skyAt } from '../light.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
-import { sceneryLayout } from '../scenery.js?v=f075809';
-import { Batch, box } from './batch.js?v=f075809';
-import { LAMP } from './park.js?v=f075809';
-import { moodK } from '../parkwalk.js?v=f075809';
-import { streetLights } from '../catwrap.js?v=f075809';
-import { HOUSE_LAMP, HOUSE_SUN, sunShare, lampRooms } from './houselamp.js?v=f075809';
-import { syncFarGlow } from './farstreet.js?v=f075809';
-import { syncBackdrop } from './farbackdrop.js?v=f075809';
+import { skyAt } from '../light.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { sceneryLayout } from '../scenery.js?v=dc17f8a';
+import { Batch, box } from './batch.js?v=dc17f8a';
+import { LAMP } from './park.js?v=dc17f8a';
+import { moodK } from '../parkwalk.js?v=dc17f8a';
+import { streetLights } from '../catwrap.js?v=dc17f8a';
+import { HOUSE_LAMP, HOUSE_SUN, sunShare, lampRooms } from './houselamp.js?v=dc17f8a';
+import { syncFarGlow } from './farstreet.js?v=dc17f8a';
+import { syncBackdrop } from './farbackdrop.js?v=dc17f8a';
 
 const WARM = '#ffb35c';
 const UNLIT = ['garage'];

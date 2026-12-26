@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { ease } from '../ease.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
-import { birdWalk, walkReach, walkBlend } from '../birdwalk.js?v=f075809';
+import { ease } from '../ease.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { birdWalk, walkReach, walkBlend } from '../birdwalk.js?v=dc17f8a';
 
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), V = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 const COL = new THREE.Color(), E = new THREE.Euler();

@@ -1,9 +1,9 @@
-import { note } from './ownerday.js?v=f075809';
-import { showHit } from './payoffs.js?v=f075809';
-import { DEFS } from './thingwords.js?v=f075809';
-import { FIRSTS } from './rewardwords.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { note } from './ownerday.js?v=dc17f8a';
+import { showHit } from './payoffs.js?v=dc17f8a';
+import { DEFS } from './thingwords.js?v=dc17f8a';
+import { FIRSTS } from './rewardwords.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 export const EXTRAS = ['find', 'friends', 'lazy', 'longWay', 'bench'];
 const OWN_WORD = new Set(['find', 'friends']);

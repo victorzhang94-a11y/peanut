@@ -1,10 +1,10 @@
-import { note, youThink } from './ownerday.js?v=f075809';
-import { showHit } from './payoffs.js?v=f075809';
-import { firstGo } from './firsts.js?v=f075809';
-import { FRIENDS } from './rewardwords.js?v=f075809';
-import { startChase, endChase } from './parkdogs.js?v=f075809';
-import { dateRand } from './parkwalk.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { note, youThink } from './ownerday.js?v=dc17f8a';
+import { showHit } from './payoffs.js?v=dc17f8a';
+import { firstGo } from './firsts.js?v=dc17f8a';
+import { FRIENDS } from './rewardwords.js?v=dc17f8a';
+import { startChase, endChase } from './parkdogs.js?v=dc17f8a';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 export function createFriends() {
   return { phase: null, dog: null, t: 0, made: false, romp: null };

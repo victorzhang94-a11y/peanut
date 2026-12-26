@@ -1,5 +1,5 @@
-import { TUNE } from '../tune.js?v=f075809';
-import { painter } from './farbackdrop.js?v=f075809';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { painter } from './farbackdrop.js?v=dc17f8a';
 
 export const HOME_HAZE = { out: 6, back: 31.5, from: -42 };
 const EAST = 35 + HOME_HAZE.out, WEST = -20 - HOME_HAZE.out, BACK = HOME_HAZE.back - 0.1, SIDE = 105, FAR = 122, Y = 0.045;

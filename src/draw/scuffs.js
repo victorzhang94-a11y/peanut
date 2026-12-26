@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { losing } from '../tugmatch.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
+import { losing } from '../tugmatch.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
 
 const SIZE = [0.09, 0.3], LIFT = 0.013, JUMP = 0.5;
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), V = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=f075809';
-import { ease, spring } from '../ease.js?v=f075809';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { ease, spring } from '../ease.js?v=dc17f8a';
 
 const M = () => TUNE.peopleMotion;
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));

@@ -1,8 +1,8 @@
-import { slide } from './geom.js?v=f075809';
-import { go, next } from './peanut/core.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { CAT } from './catwords.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { slide } from './geom.js?v=dc17f8a';
+import { go, next } from './peanut/core.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { CAT } from './catwords.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 const LIGHTS = [-14, 1.5, 19, 33];
 const IN = 0.25;

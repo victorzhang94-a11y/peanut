@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { ease } from '../ease.js?v=f075809';
-import { Batch } from './batch.js?v=f075809';
-import { clothed } from './wind.js?v=f075809';
-import { popped } from './pop.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
+import { ease } from '../ease.js?v=dc17f8a';
+import { Batch } from './batch.js?v=dc17f8a';
+import { clothed } from './wind.js?v=dc17f8a';
+import { popped } from './pop.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
 
 export const MATERIAL = popped(clothed(new THREE.MeshLambertMaterial({ vertexColors: true })));
 const SHAPES = new Map();

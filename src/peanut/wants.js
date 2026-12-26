@@ -1,15 +1,15 @@
-import { inRect } from '../geom.js?v=f075809';
-import { easeAngle } from '../ease.js?v=f075809';
-import { plan, openCell } from '../route.js?v=f075809';
-import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=f075809';
-import { indoorsAt, hold } from './needs.js?v=f075809';
-import { clockHours } from '../day.js?v=f075809';
-import { sceneryLayout } from '../scenery.js?v=f075809';
-import { dinnerDue } from './home.js?v=f075809';
-import { foodNext } from '../feeding.js?v=f075809';
-import { overlay } from '../lang.js?v=f075809';
-import { words } from '../withher.js?v=f075809';
-import * as ZH from '../zh/peanut/wants.js?v=f075809';
+import { inRect } from '../geom.js?v=dc17f8a';
+import { easeAngle } from '../ease.js?v=dc17f8a';
+import { plan, openCell } from '../route.js?v=dc17f8a';
+import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=dc17f8a';
+import { indoorsAt, hold } from './needs.js?v=dc17f8a';
+import { clockHours } from '../day.js?v=dc17f8a';
+import { sceneryLayout } from '../scenery.js?v=dc17f8a';
+import { dinnerDue } from './home.js?v=dc17f8a';
+import { foodNext } from '../feeding.js?v=dc17f8a';
+import { overlay } from '../lang.js?v=dc17f8a';
+import { words } from '../withher.js?v=dc17f8a';
+import * as ZH from '../zh/peanut/wants.js?v=dc17f8a';
 
 export const KINDS = ['go', 'hungry', 'out', 'play', 'company', 'tired', 'thirsty', 'hot', 'couch', 'bed'];
 export const HINTS_EN = { go: "She's sniffing about: she needs to go", hungry: "She's staring at her bowl",

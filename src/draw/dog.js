@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { ease, spring } from '../ease.js?v=f075809';
-import { moodColour } from '../mood.js?v=f075809';
-import { part, joint, seal, sealOne, drawnBy, place, newFollow, strideSwing, strideAt, JUMP } from './parts.js?v=f075809';
-import { loadRig, bindRig, followJoints, restOf } from './skin.js?v=f075809';
-import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js?v=f075809';
-import { Batch } from './batch.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
-import { ringOf } from '../peanut/frenzy.js?v=f075809';
-import { robeDog } from './doggown.js?v=f075809';
+import { ease, spring } from '../ease.js?v=dc17f8a';
+import { moodColour } from '../mood.js?v=dc17f8a';
+import { part, joint, seal, sealOne, drawnBy, place, newFollow, strideSwing, strideAt, JUMP } from './parts.js?v=dc17f8a';
+import { loadRig, bindRig, followJoints, restOf } from './skin.js?v=dc17f8a';
+import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js?v=dc17f8a';
+import { Batch } from './batch.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { ringOf } from '../peanut/frenzy.js?v=dc17f8a';
+import { robeDog } from './doggown.js?v=dc17f8a';
 
 export const COATS = {
   peanut: { coat: '#c98d52', back: '#b47942', mask: '#231a15', fade: '#4a3324', smudge: '#7a5233', bib: '#f2eee6',

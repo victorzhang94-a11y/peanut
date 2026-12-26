@@ -1,15 +1,15 @@
-import { note, youThink, eventPick, openNear, sendable } from './ownerday.js?v=f075809';
-import { errand, onErrand, atErrand } from './jobs.js?v=f075809';
-import { stepSpot } from './visitor.js?v=f075809';
-import { sayText } from './texts.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { atHome } from './peanut/player.js?v=f075809';
-import { go, next } from './peanut/core.js?v=f075809';
-import { locked } from './checkpoint.js?v=f075809';
-import { los } from './geom.js?v=f075809';
-import { NEXT } from './ownerwords.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { note, youThink, eventPick, openNear, sendable } from './ownerday.js?v=dc17f8a';
+import { errand, onErrand, atErrand } from './jobs.js?v=dc17f8a';
+import { stepSpot } from './visitor.js?v=dc17f8a';
+import { sayText } from './texts.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { atHome } from './peanut/player.js?v=dc17f8a';
+import { go, next } from './peanut/core.js?v=dc17f8a';
+import { locked } from './checkpoint.js?v=dc17f8a';
+import { los } from './geom.js?v=dc17f8a';
+import { NEXT } from './ownerwords.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 const EPS = 1e-6;
 const TAG = 'nextParcel';

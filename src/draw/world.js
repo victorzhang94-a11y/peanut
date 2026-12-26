@@ -1,36 +1,36 @@
-import { addDiscoveries, discoveriesOf } from './discoveries.js?v=f075809';
-import { addToys, toysOf } from './toys.js?v=f075809';
+import { addDiscoveries, discoveriesOf } from './discoveries.js?v=dc17f8a';
+import { addToys, toysOf } from './toys.js?v=dc17f8a';
 import * as THREE from 'three';
-import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js?v=f075809';
-import { ease } from '../ease.js?v=f075809';
-import { Batch, box, rectBox, openBox, post, blob, flat } from './batch.js?v=f075809';
-import { makeFader, fadingMeshes } from './fade.js?v=f075809';
-import { drawDoors, syncDoors, frameFaders, WALL_H } from './doormesh.js?v=f075809';
-import { wallRooms, roomSet } from '../wallrooms.js?v=f075809';
-import { drawDoorways } from './doorways.js?v=f075809';
-import { drawStreet, streetGround } from './street.js?v=f075809';
-import { addStreetBins, streetBinsOf } from './streetbins.js?v=f075809';
-import { ourOutside, neighbourGround, slatsOf } from './neighbours.js?v=f075809';
-import { shrubsOf } from './park.js?v=f075809';
-import { drawHaze } from './haze.js?v=f075809';
-import { makeHomeBackdrop, HOME_HAZE } from './homebackdrop.js?v=f075809';
-import { hisRoof } from './hisroof.js?v=f075809';
-import { addLoot, lootOf } from './homeloot.js?v=f075809';
-import { drawAreas } from './areas.js?v=f075809';
-import { leadRun, skipRun } from './blocks.js?v=f075809';
-import { drawThing, UP, FRIDGE_FRONT } from './furniture.js?v=f075809';
-import { floorMeshes, skirting, windows, gapCaps } from './surfaces.js?v=f075809';
-import { drawDecor, DINING_CHAIRS } from './decor.js?v=f075809';
-import { contactMap, contactShade } from './contact.js?v=f075809';
-import { grainOf, grained } from './grain.js?v=f075809';
-import { lawned, groundMeshes, groundDetail } from './ground.js?v=f075809';
-import { drawYard } from './yard.js?v=f075809';
-import { drawJobs, washOut } from './jobs.js?v=f075809';
-import { bowlFill } from '../jobs.js?v=f075809';
-import { foodPlace, foodFill } from '../feeding.js?v=f075809';
-import { PAL } from './palette.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
-import { binPose, placeOf } from '../daily.js?v=f075809';
+import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js?v=dc17f8a';
+import { ease } from '../ease.js?v=dc17f8a';
+import { Batch, box, rectBox, openBox, post, blob, flat } from './batch.js?v=dc17f8a';
+import { makeFader, fadingMeshes } from './fade.js?v=dc17f8a';
+import { drawDoors, syncDoors, frameFaders, WALL_H } from './doormesh.js?v=dc17f8a';
+import { wallRooms, roomSet } from '../wallrooms.js?v=dc17f8a';
+import { drawDoorways } from './doorways.js?v=dc17f8a';
+import { drawStreet, streetGround } from './street.js?v=dc17f8a';
+import { addStreetBins, streetBinsOf } from './streetbins.js?v=dc17f8a';
+import { ourOutside, neighbourGround, slatsOf } from './neighbours.js?v=dc17f8a';
+import { shrubsOf } from './park.js?v=dc17f8a';
+import { drawHaze } from './haze.js?v=dc17f8a';
+import { makeHomeBackdrop, HOME_HAZE } from './homebackdrop.js?v=dc17f8a';
+import { hisRoof } from './hisroof.js?v=dc17f8a';
+import { addLoot, lootOf } from './homeloot.js?v=dc17f8a';
+import { drawAreas } from './areas.js?v=dc17f8a';
+import { leadRun, skipRun } from './blocks.js?v=dc17f8a';
+import { drawThing, UP, FRIDGE_FRONT } from './furniture.js?v=dc17f8a';
+import { floorMeshes, skirting, windows, gapCaps } from './surfaces.js?v=dc17f8a';
+import { drawDecor, DINING_CHAIRS } from './decor.js?v=dc17f8a';
+import { contactMap, contactShade } from './contact.js?v=dc17f8a';
+import { grainOf, grained } from './grain.js?v=dc17f8a';
+import { lawned, groundMeshes, groundDetail } from './ground.js?v=dc17f8a';
+import { drawYard } from './yard.js?v=dc17f8a';
+import { drawJobs, washOut } from './jobs.js?v=dc17f8a';
+import { bowlFill } from '../jobs.js?v=dc17f8a';
+import { foodPlace, foodFill } from '../feeding.js?v=dc17f8a';
+import { PAL } from './palette.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { binPose, placeOf } from '../daily.js?v=dc17f8a';
 
 export { syncDoors };
 
@@ -844,14 +844,14 @@ export function syncJarGlow(view, game, dt) {
   m.opacity = on ? 1 : G.base + G.empty * v.k + G.pulse * wave;
 }
 
-export function syncPlaceBadge(view, at) {
-  let u = view.placeBadge;
+export function syncPlaceBadge(view, at, slot = 'placeBadge') {
+  let u = view[slot];
   if (!u) {
     if (!at) return;
     const s = TUNE.jarGlow.badge.size, sprite = new THREE.Sprite(new THREE.SpriteMaterial({ color: '#e6e6e6', transparent: true, depthTest: false, depthWrite: false, fog: false }));
-    sprite.name = 'placeBadge'; sprite.scale.set(s, s, 1); sprite.renderOrder = 20;
+    sprite.name = slot; sprite.scale.set(s, s, 1); sprite.renderOrder = 20;
     view.group.add(sprite);
-    u = view.placeBadge = { sprite, maps: new Map(), icon: '' };
+    u = view[slot] = { sprite, maps: new Map(), icon: '' };
   }
   u.sprite.visible = !!at && !view.leaning;
   if (!u.sprite.visible) return;

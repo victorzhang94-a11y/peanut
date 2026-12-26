@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=f075809';
-import * as ZH from './zh/parkwords.js?v=f075809';
+import { overlay } from './lang.js?v=dc17f8a';
+import * as ZH from './zh/parkwords.js?v=dc17f8a';
 
 export const PARK_EN = {
   PEEMAIL: [

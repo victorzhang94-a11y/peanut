@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { makeDog, poseDog } from './dog.js?v=f075809';
-import { drawLead } from './lead.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
+import { makeDog, poseDog } from './dog.js?v=dc17f8a';
+import { drawLead } from './lead.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
 
 const LEAD = new THREE.Color('#2f6fd1');
 

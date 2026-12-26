@@ -1,6 +1,6 @@
 
-import { overlay } from './lang.js?v=f075809';
-import * as ZH from './zh/ownerwords.js?v=f075809';
+import { overlay } from './lang.js?v=dc17f8a';
+import * as ZH from './zh/ownerwords.js?v=dc17f8a';
 
 const VAC_SOCK = 'Robot vacuum: I found a sock. I am keeping it.';
 const VAC_DOG = "Robot vacuum: Cleaning complete. Except the dog. I can't clean the dog.";

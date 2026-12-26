@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=f075809';
-import { guardRing } from '../peanutguard.js?v=f075809';
-import { tellBand, setBand, TELL_ORANGE, TELL_GREEN, TELL_OPACITY } from './dog.js?v=f075809';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { guardRing } from '../peanutguard.js?v=dc17f8a';
+import { tellBand, setBand, TELL_ORANGE, TELL_GREEN, TELL_OPACITY } from './dog.js?v=dc17f8a';
 
 const Y = 0.016;
 const RING = { r: 0, green: false };

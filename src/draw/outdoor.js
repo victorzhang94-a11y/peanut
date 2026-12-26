@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { PAL } from './palette.js?v=f075809';
-import { cushion } from './shapes.js?v=f075809';
+import { PAL } from './palette.js?v=dc17f8a';
+import { cushion } from './shapes.js?v=dc17f8a';
 
 export const WATER_Y = -0.045;
 export const OUTDOOR_UP = { chlorinator: 0.45, meter_box: 0.35, clothesline: 1.5, letterbox: 0.2 };

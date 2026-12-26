@@ -1,13 +1,13 @@
-import { dateRand } from './parkwalk.js?v=f075809';
-import { NEEDS, NEEDS_EN, CHEW } from './ownerwords.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { textLine } from './texts.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { deskFor, startOf } from './work.js?v=f075809';
-import { lunchAt } from './cook.js?v=f075809';
-import { placeOf } from './daily.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
-import { sayable } from './withher.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { NEEDS, NEEDS_EN, CHEW } from './ownerwords.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { textLine } from './texts.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { deskFor, startOf } from './work.js?v=dc17f8a';
+import { lunchAt } from './cook.js?v=dc17f8a';
+import { placeOf } from './daily.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { sayable } from './withher.js?v=dc17f8a';
 
 export const MOMENTS = ['coffee', 'walk', 'meeting', 'lunch', 'call', 'play', 'dinner'];
 const EPS = 1e-6;

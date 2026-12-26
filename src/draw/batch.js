@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { swaying } from './wind.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
+import { swaying } from './wind.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
 
 const topOf = g => {
   const p = g.attributes.position.array;

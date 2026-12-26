@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { PAL } from './palette.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
-import { fliesOf, flied, crowdPoo } from '../poo.js?v=f075809';
-import { handAt } from './person.js?v=f075809';
-import { smoothstep } from '../ease.js?v=f075809';
+import { PAL } from './palette.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { fliesOf, flied, crowdPoo } from '../poo.js?v=dc17f8a';
+import { handAt } from './person.js?v=dc17f8a';
+import { smoothstep } from '../ease.js?v=dc17f8a';
 
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), V = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 const C = new THREE.Color(), DAMP = new THREE.Color('#8f8a3e'), DRY = new THREE.Color('#b8b07a');

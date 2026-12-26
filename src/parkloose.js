@@ -1,12 +1,12 @@
-import { inRect, los } from './geom.js?v=f075809';
-import { jumpedOn, dropCarry, onLadder, createPerson, addPerson } from './people.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { mishap } from './day.js?v=f075809';
-import { dateRand } from './parkwalk.js?v=f075809';
-import { overlay } from './lang.js?v=f075809';
-import { words } from './withher.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
-import * as ZH from './zh/parkloose.js?v=f075809';
+import { inRect, los } from './geom.js?v=dc17f8a';
+import { jumpedOn, dropCarry, onLadder, createPerson, addPerson } from './people.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { mishap } from './day.js?v=dc17f8a';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { overlay } from './lang.js?v=dc17f8a';
+import { words } from './withher.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
+import * as ZH from './zh/parkloose.js?v=dc17f8a';
 
 export const LOOSE_EN = {
   hey: 'Hey!',

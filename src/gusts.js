@@ -1,8 +1,8 @@
-import { dateRand } from './parkwalk.js?v=f075809';
-import { indoorsAt } from './peanut/needs.js?v=f075809';
-import { moodAt } from './lightmood.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { indoorsAt } from './peanut/needs.js?v=dc17f8a';
+import { moodAt } from './lightmood.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 const smooth = t => { const k = Math.min(1, Math.max(0, t)); return k * k * (3 - 2 * k); };
 export const WAY = (() => { const [x, z] = TUNE.daily.sway.dir, l = Math.hypot(x, z); return [x / l, z / l]; })();

@@ -1,5 +1,5 @@
-import { TUNE } from './tune.js?v=f075809';
-import { readFinds } from './finds.js?v=f075809';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { readFinds } from './finds.js?v=dc17f8a';
 
 export const SEEN = 'peanutsDay.loot';
 export const LOOT = [

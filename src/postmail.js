@@ -1,8 +1,8 @@
-import { cue } from './react.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
-import { overlay } from './lang.js?v=f075809';
-import { words } from './withher.js?v=f075809';
-import * as ZH from './zh/calls.js?v=f075809';
+import { cue } from './react.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { overlay } from './lang.js?v=dc17f8a';
+import { words } from './withher.js?v=dc17f8a';
+import * as ZH from './zh/calls.js?v=dc17f8a';
 
 export const MAIL_WORDS_EN = {
   drop: 'Whoa! My letters!', cheers: 'Cheers!', oi: "Oi! That's the mail!",

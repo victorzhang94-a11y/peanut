@@ -1,11 +1,11 @@
-import { inRect, los } from './geom.js?v=f075809';
-import { ripFree } from './lead.js?v=f075809';
-import { startChase, endChase, dropParkDog, wrestleHook } from './parkdogs.js?v=f075809';
-import { createPerson, addPerson, dropPerson, leavePark, wayOut, onLadder, jumpedOn, comeBack, CARRY } from './people.js?v=f075809';
-import { bringAlong, startTrigger } from './parktriggers.js?v=f075809';
-import { cue, fxSlot } from './react.js?v=f075809';
-import { burstBags, quitCrowd } from './poo.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { inRect, los } from './geom.js?v=dc17f8a';
+import { ripFree } from './lead.js?v=dc17f8a';
+import { startChase, endChase, dropParkDog, wrestleHook } from './parkdogs.js?v=dc17f8a';
+import { createPerson, addPerson, dropPerson, leavePark, wayOut, onLadder, jumpedOn, comeBack, CARRY } from './people.js?v=dc17f8a';
+import { bringAlong, startTrigger } from './parktriggers.js?v=dc17f8a';
+import { cue, fxSlot } from './react.js?v=dc17f8a';
+import { burstBags, quitCrowd } from './poo.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 const GOING = new Set(['rush', 'lunge', 'jump']);
 const READY = new Set(['roam', 'loose', 'rush', 'lunge', 'jump', 'hello', 'sniff', 'eat']);

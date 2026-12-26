@@ -1,7 +1,7 @@
-import { TUNE } from './tune.js?v=f075809';
-import { HUD } from './hud.js?v=f075809';
-import { CONTEXT } from './context.js?v=f075809';
-import { BUTTONS } from './peanutcard.js?v=f075809';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { HUD } from './hud.js?v=dc17f8a';
+import { CONTEXT } from './context.js?v=dc17f8a';
+import { BUTTONS } from './peanutcard.js?v=dc17f8a';
 
 const V = TUNE.coach.view, M = TUNE.wants.mark;
 const LABELS = { block: () => HUD.block, pull: () => HUD.pull, sit: () => HUD.sit, treat: () => HUD.treat,

@@ -1,13 +1,13 @@
-import { dateRand } from './parkwalk.js?v=f075809';
-import { MINE, TWIST_THOUGHT } from './ownerwords.js?v=f075809';
-import { textLine } from './texts.js?v=f075809';
-import { said } from './quiet.js?v=f075809';
-import { HER } from './hermoments.js?v=f075809';
-import { surgedAt } from './bikesurge.js?v=f075809';
-import { NAMES } from './helper.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
-import { sayable } from './withher.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { MINE, TWIST_THOUGHT } from './ownerwords.js?v=dc17f8a';
+import { textLine } from './texts.js?v=dc17f8a';
+import { said } from './quiet.js?v=dc17f8a';
+import { HER } from './hermoments.js?v=dc17f8a';
+import { surgedAt } from './bikesurge.js?v=dc17f8a';
+import { NAMES } from './helper.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { sayable } from './withher.js?v=dc17f8a';
 
 const HERS = HER.owner;
 const DAY = {

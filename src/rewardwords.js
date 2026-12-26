@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=f075809';
-import * as ZH from './zh/rewardwords.js?v=f075809';
+import { overlay } from './lang.js?v=dc17f8a';
+import * as ZH from './zh/rewardwords.js?v=dc17f8a';
 
 export const FIRSTS_EN = { go: 'First go: {name}',
   names: { bench: 'bench', lazy: 'lazy spot', longWay: 'long way', find: 'lost toy', friends: 'dog friend' } };

@@ -1,15 +1,15 @@
-import { note, youThink, openNear, sendable, ownerDayHooks, potPlace } from './ownerday.js?v=f075809';
-import { errand, onErrand, atErrand, addJob, jobDone } from './jobs.js?v=f075809';
-import { atHigh, islandTop, parcelHook } from './nextparcel.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { go, next } from './peanut/core.js?v=f075809';
-import { putLeadOn } from './peanut.js?v=f075809';
-import { stashAt } from './peanutschemes.js?v=f075809';
-import { locked } from './checkpoint.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { los } from './geom.js?v=f075809';
-import { FOILED } from './ownerwords.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { note, youThink, openNear, sendable, ownerDayHooks, potPlace } from './ownerday.js?v=dc17f8a';
+import { errand, onErrand, atErrand, addJob, jobDone } from './jobs.js?v=dc17f8a';
+import { atHigh, islandTop, parcelHook } from './nextparcel.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { go, next } from './peanut/core.js?v=dc17f8a';
+import { putLeadOn } from './peanut.js?v=dc17f8a';
+import { stashAt } from './peanutschemes.js?v=dc17f8a';
+import { locked } from './checkpoint.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { los } from './geom.js?v=dc17f8a';
+import { FOILED } from './ownerwords.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 const EPS = 1e-6;
 const TAG = 'foiled';

@@ -1,13 +1,13 @@
-import { note, youThink, eventPick, openNear } from './ownerday.js?v=f075809';
-import { gaming, stopGame } from './couchgame.js?v=f075809';
-import { dockNow } from './things.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { atHome } from './peanut/player.js?v=f075809';
-import { go, next } from './peanut/core.js?v=f075809';
-import { locked } from './checkpoint.js?v=f075809';
-import { POWER } from './ownerwords.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
-import { openCell } from './route.js?v=f075809';
+import { note, youThink, eventPick, openNear } from './ownerday.js?v=dc17f8a';
+import { gaming, stopGame } from './couchgame.js?v=dc17f8a';
+import { dockNow } from './things.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { atHome } from './peanut/player.js?v=dc17f8a';
+import { go, next } from './peanut/core.js?v=dc17f8a';
+import { locked } from './checkpoint.js?v=dc17f8a';
+import { POWER } from './ownerwords.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { openCell } from './route.js?v=dc17f8a';
 
 const FACE = { ways: [Math.PI, Math.PI / 2, -Math.PI / 2], along: [0.25, 0.5, 0.75] };
 

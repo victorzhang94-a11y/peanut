@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=f075809';
-import * as ZH from './zh/finds.js?v=f075809';
+import { overlay } from './lang.js?v=dc17f8a';
+import * as ZH from './zh/finds.js?v=dc17f8a';
 
 export const FOUND_EN = { today: 'New today: {n}. Found so far: {m} of {of}.', far: 'Found so far: {m} of {of}.', only: 'Found today: {n}.',
   all: 'All {of} found. Peanut would like a word.', card: '{m} of {of} found' };

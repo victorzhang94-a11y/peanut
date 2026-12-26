@@ -1,8 +1,8 @@
-import { segHits } from './geom.js?v=f075809';
-import { findPath, smooth, wayOut } from './nav.js?v=f075809';
-import { dogCanOpen } from './doors.js?v=f075809';
-import { OPEN as CRATE_OPEN } from './crate.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { segHits } from './geom.js?v=dc17f8a';
+import { findPath, smooth, wayOut } from './nav.js?v=dc17f8a';
+import { dogCanOpen } from './doors.js?v=dc17f8a';
+import { OPEN as CRATE_OPEN } from './crate.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 export const LOOK = 0.18;
 const REPATH = 0.4;

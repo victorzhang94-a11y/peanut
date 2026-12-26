@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=f075809';
+import { TUNE } from '../tune.js?v=dc17f8a';
 
 const Y = 0.03, FAR = 90;
 const OFFSET = [-1, -4];

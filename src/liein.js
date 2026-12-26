@@ -1,9 +1,9 @@
-import { inRect } from './geom.js?v=f075809';
-import { clockHours, clockRunning } from './day.js?v=f075809';
-import { intoBed } from './owner.js?v=f075809';
-import { errand, onErrand, atErrand } from './jobs.js?v=f075809';
-import { locked } from './checkpoint.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { inRect } from './geom.js?v=dc17f8a';
+import { clockHours, clockRunning } from './day.js?v=dc17f8a';
+import { intoBed } from './owner.js?v=dc17f8a';
+import { errand, onErrand, atErrand } from './jobs.js?v=dc17f8a';
+import { locked } from './checkpoint.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 const EPS = 1e-9;
 const PERCH = { x: 0, y: 0, z: 0, curl: true }, FLOOR = [0, 0], LOOK = [0, 0];

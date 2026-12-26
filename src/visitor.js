@@ -1,12 +1,12 @@
-import { los } from './geom.js?v=f075809';
-import { easeAngle } from './ease.js?v=f075809';
-import { toggleDoor } from './doors.js?v=f075809';
-import { createPerson, addPerson, dropPerson, WHO } from './people.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
-import { overlay } from './lang.js?v=f075809';
-import * as ZH from './zh/visitor.js?v=f075809';
+import { los } from './geom.js?v=dc17f8a';
+import { easeAngle } from './ease.js?v=dc17f8a';
+import { toggleDoor } from './doors.js?v=dc17f8a';
+import { createPerson, addPerson, dropPerson, WHO } from './people.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { overlay } from './lang.js?v=dc17f8a';
+import * as ZH from './zh/visitor.js?v=dc17f8a';
 
 export const ROSTER = ['wilson', 'tradie', 'mum', 'wilson', 'courier', 'sho', 'wilson', 'abby', 'mum', 'lina'];
 export const VISITORS_EN = {

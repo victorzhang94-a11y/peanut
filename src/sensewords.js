@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=f075809';
-import * as ZH from './zh/sensewords.js?v=f075809';
+import { overlay } from './lang.js?v=dc17f8a';
+import * as ZH from './zh/sensewords.js?v=dc17f8a';
 
 export const HER_EN = {
   cat: 'Cat went this way. Over the fence. Coward.',

@@ -1,16 +1,16 @@
 import * as THREE from 'three';
-import { box, rectBox, flat, disc, blob, post, strip, hipRoof, triangles } from './batch.js?v=f075809';
-import { tree, sniffMarks, LAWN, MULCH, LIMESTONE, EDGE } from './park.js?v=f075809';
-import { drawCar } from './parkedges.js?v=f075809';
-import { windowOn, doorOn, gutters, bins, letterbox, potPlant, doormat, porchHood, wallLight, GLASS, FRAME } from './details.js?v=f075809';
-import { GRAIN } from './grain.js?v=f075809';
-import { PATH_W } from '../scenery.js?v=f075809';
-import { makeCar, syncOne } from './cars.js?v=f075809';
-import { makeBackdrop } from './farbackdrop.js?v=f075809';
-import { vary, front, pick, gable, sheet, grow, pane } from './housebits.js?v=f075809';
-import { three } from './numberthree.js?v=f075809';
-import { FAR, FARSTREET } from '../farstreet.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
+import { box, rectBox, flat, disc, blob, post, strip, hipRoof, triangles } from './batch.js?v=dc17f8a';
+import { tree, sniffMarks, LAWN, MULCH, LIMESTONE, EDGE } from './park.js?v=dc17f8a';
+import { drawCar } from './parkedges.js?v=dc17f8a';
+import { windowOn, doorOn, gutters, bins, letterbox, potPlant, doormat, porchHood, wallLight, GLASS, FRAME } from './details.js?v=dc17f8a';
+import { GRAIN } from './grain.js?v=dc17f8a';
+import { PATH_W } from '../scenery.js?v=dc17f8a';
+import { makeCar, syncOne } from './cars.js?v=dc17f8a';
+import { makeBackdrop } from './farbackdrop.js?v=dc17f8a';
+import { vary, front, pick, gable, sheet, grow, pane } from './housebits.js?v=dc17f8a';
+import { three } from './numberthree.js?v=dc17f8a';
+import { FAR, FARSTREET } from '../farstreet.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
 
 const KERB = '#d8d5cc', GUTTER = '#b4afa4', TIMBER = '#8a6b4a', STUMP = '#7d6248', CUT = '#c9a877', WHITE = '#f3f1ea', RED = '#c8402f', DARK = '#2b2d30', STEEL = '#8e9698';
 const PALE = ['#a3815b', '#957452', '#ab8a63', '#8c6c4b'], WEED = ['#7f9a4e', '#93a352', '#6d8c4a'], WARM = '#ffc56b';

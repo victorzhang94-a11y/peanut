@@ -1,13 +1,13 @@
-import { TUNE } from './tune.js?v=f075809';
-import { los } from './geom.js?v=f075809';
-import { dateRand } from './parkwalk.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { said } from './quiet.js?v=f075809';
-import { atHome } from './peanut/player.js?v=f075809';
-import { acting } from './doing.js?v=f075809';
-import { FUNNY, DOG_WHO } from './funnywords.js?v=f075809';
-import { frenzied } from './speech.js?v=f075809';
-import { hereWith, hears, sayable, fresh, once } from './withher.js?v=f075809';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { los } from './geom.js?v=dc17f8a';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { said } from './quiet.js?v=dc17f8a';
+import { atHome } from './peanut/player.js?v=dc17f8a';
+import { acting } from './doing.js?v=dc17f8a';
+import { FUNNY, DOG_WHO } from './funnywords.js?v=dc17f8a';
+import { frenzied } from './speech.js?v=dc17f8a';
+import { hereWith, hears, sayable, fresh, once } from './withher.js?v=dc17f8a';
 
 const EPS = 1e-9;
 const X = () => TUNE.funny;

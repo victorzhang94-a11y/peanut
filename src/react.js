@@ -1,5 +1,5 @@
-import { TUNE } from './tune.js?v=f075809';
-import { toiletAt } from './peanut/needs.js?v=f075809';
+import { TUNE } from './tune.js?v=dc17f8a';
+import { toiletAt } from './peanut/needs.js?v=dc17f8a';
 
 const DIGS = new Set(['sand', 'garden', 'pot']);
 const NOSE = 0.45;

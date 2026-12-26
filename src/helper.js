@@ -1,13 +1,13 @@
-import { toggleDoor } from './doors.js?v=f075809';
-import { easeAngle } from './ease.js?v=f075809';
-import { createPerson, addPerson } from './people.js?v=f075809';
-import { clockHours } from './day.js?v=f075809';
-import { outfitAt } from './outfits.js?v=f075809';
-import { deskFor } from './work.js?v=f075809';
-import { POSES } from './jobs.js?v=f075809';
-import { thingsOf } from './things.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { toggleDoor } from './doors.js?v=dc17f8a';
+import { easeAngle } from './ease.js?v=dc17f8a';
+import { createPerson, addPerson } from './people.js?v=dc17f8a';
+import { clockHours } from './day.js?v=dc17f8a';
+import { outfitAt } from './outfits.js?v=dc17f8a';
+import { deskFor } from './work.js?v=dc17f8a';
+import { POSES } from './jobs.js?v=dc17f8a';
+import { thingsOf } from './things.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 export const OTHER = { victor: 'emily', emily: 'victor' };
 export const NAMES = { victor: 'Victor', emily: 'Emily' };

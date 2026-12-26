@@ -1,5 +1,5 @@
-import { overlay } from './lang.js?v=f075809';
-import * as ZH from './zh/farwords.js?v=f075809';
+import { overlay } from './lang.js?v=dc17f8a';
+import * as ZH from './zh/farwords.js?v=dc17f8a';
 
 export const FAR_WORDS_EN = {
   watch: ["I'm not watching. I'm watering.", "That's twice you've been past. I keep a count.", "Third couch that yard's had. I've got a list."],

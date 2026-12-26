@@ -1,10 +1,10 @@
-import { dateRand } from './parkwalk.js?v=f075809';
-import { youThink } from './ownerday.js?v=f075809';
-import { openCell } from './route.js?v=f075809';
-import { inRect } from './geom.js?v=f075809';
-import { cue } from './react.js?v=f075809';
-import { YOU, HER } from './discoverwords.js?v=f075809';
-import { TUNE } from './tune.js?v=f075809';
+import { dateRand } from './parkwalk.js?v=dc17f8a';
+import { youThink } from './ownerday.js?v=dc17f8a';
+import { openCell } from './route.js?v=dc17f8a';
+import { inRect } from './geom.js?v=dc17f8a';
+import { cue } from './react.js?v=dc17f8a';
+import { YOU, HER } from './discoverwords.js?v=dc17f8a';
+import { TUNE } from './tune.js?v=dc17f8a';
 
 export const KINDS = {
   coin: { areas: ['house', 'street'], her: 'sniff' },

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { Batch, box, blob, post } from './batch.js?v=f075809';
-import { TUNE } from '../tune.js?v=f075809';
-import { birdWalk } from '../birdwalk.js?v=f075809';
+import { Batch, box, blob, post } from './batch.js?v=dc17f8a';
+import { TUNE } from '../tune.js?v=dc17f8a';
+import { birdWalk } from '../birdwalk.js?v=dc17f8a';
 
 export const LOOKS = {
   lizard: () => {
