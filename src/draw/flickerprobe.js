@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import { createRig, aim } from './rig.js?v=49f6089';
-import { followSun } from './world.js?v=49f6089';
-import { updateFade } from './fade.js?v=49f6089';
-import { createWarm, renderWarm } from './warm.js?v=49f6089';
-import { groundAt } from '../cammath.js?v=49f6089';
-import { TUNE } from '../tune.js?v=49f6089';
+import { createRig, aim } from './rig.js?v=0da81a3';
+import { followSun } from './world.js?v=0da81a3';
+import { updateFade } from './fade.js?v=0da81a3';
+import { createWarm, renderWarm } from './warm.js?v=0da81a3';
+import { groundAt } from '../cammath.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=0da81a3';
 
 const NUDGE = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 const SETTLE = 10;

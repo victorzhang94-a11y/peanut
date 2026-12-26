@@ -1,15 +1,15 @@
-import { TUNE } from './tune.js?v=49f6089';
-import { overlay } from './lang.js?v=49f6089';
-import * as ZH from './zh/coach.js?v=49f6089';
-import { busyHands } from './game.js?v=49f6089';
-import { said } from './quiet.js?v=49f6089';
-import { partsAhead, nextStop } from './skip.js?v=49f6089';
-import { atDesk } from './work.js?v=49f6089';
-import { fenceLocked } from './peanut/social.js?v=49f6089';
-import { couldGoFor } from './peanut/frenzy.js?v=49f6089';
-import { atHome } from './peanut/player.js?v=49f6089';
-import { inRect } from './geom.js?v=49f6089';
-import { hidden, nearestHide, shouting } from './parkuproar.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
+import { overlay } from './lang.js?v=0da81a3';
+import * as ZH from './zh/coach.js?v=0da81a3';
+import { busyHands } from './game.js?v=0da81a3';
+import { said } from './quiet.js?v=0da81a3';
+import { partsAhead, nextStop } from './skip.js?v=0da81a3';
+import { atDesk } from './work.js?v=0da81a3';
+import { fenceLocked } from './peanut/social.js?v=0da81a3';
+import { couldGoFor } from './peanut/frenzy.js?v=0da81a3';
+import { atHome } from './peanut/player.js?v=0da81a3';
+import { inRect } from './geom.js?v=0da81a3';
+import { hidden, nearestHide, shouting } from './parkuproar.js?v=0da81a3';
 
 export const COACH_EN = {
   frenzy: "She's wound up. Tap {block} when the ring goes green.",

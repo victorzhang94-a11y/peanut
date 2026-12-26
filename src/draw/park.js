@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import { box, post, blob, flat, disc, strip, hipRoof } from './batch.js?v=49f6089';
-import { PATH_W, LOOP_W, distToPath } from '../scenery.js?v=49f6089';
-import { sniffSpots } from '../parkwalk.js?v=49f6089';
-import { drawPlayground, drawCourt, bench } from './playground.js?v=49f6089';
-import { TUNE } from '../tune.js?v=49f6089';
-import { GRAIN } from './grain.js?v=49f6089';
+import { box, post, blob, flat, disc, strip, hipRoof } from './batch.js?v=0da81a3';
+import { PATH_W, LOOP_W, distToPath } from '../scenery.js?v=0da81a3';
+import { sniffSpots } from '../parkwalk.js?v=0da81a3';
+import { drawPlayground, drawCourt, bench } from './playground.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=0da81a3';
+import { GRAIN } from './grain.js?v=0da81a3';
 
 export const LAWN = ['#8db45b', '#94bb60'];
 const STRIPE = 2.4, DARK = '#78a24b', DRY = '#a9ad69', GREEN = '#7aa64c';

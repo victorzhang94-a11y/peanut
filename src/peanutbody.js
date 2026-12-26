@@ -1,5 +1,5 @@
-import { segGap } from './peanutchaos.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
+import { segGap } from './peanutchaos.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
 
 const GUILTY = new Set(['stare', 'sigh', 'shout', 'chase', 'reach', 'stumble']);
 const SLINK_ON = ['caught:took', 'caught:got', 'caught:unstash', 'caught:accident'];

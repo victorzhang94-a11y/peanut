@@ -1,12 +1,12 @@
-import { easeAngle } from '../ease.js?v=49f6089';
-import { inRect } from '../geom.js?v=49f6089';
-import { ACCEL, STOP, go, next, move, seek, tune, wrap, isClose } from './core.js?v=49f6089';
-import { pickPeemail, walkPlaces, retireeIn } from '../parkwalk.js?v=49f6089';
-import { FAR_WORDS } from '../farwords.js?v=49f6089';
-import { HEEL, MISSING, PEEMAIL } from '../parkwords.js?v=49f6089';
-import { drinkAt, arrived } from './wants.js?v=49f6089';
-import { dropCarry } from './outing.js?v=49f6089';
-import { friendCome } from '../parkdogs.js?v=49f6089';
+import { easeAngle } from '../ease.js?v=0da81a3';
+import { inRect } from '../geom.js?v=0da81a3';
+import { ACCEL, STOP, go, next, move, seek, tune, wrap, isClose } from './core.js?v=0da81a3';
+import { pickPeemail, walkPlaces, retireeIn } from '../parkwalk.js?v=0da81a3';
+import { FAR_WORDS } from '../farwords.js?v=0da81a3';
+import { HEEL, MISSING, PEEMAIL } from '../parkwords.js?v=0da81a3';
+import { drinkAt, arrived } from './wants.js?v=0da81a3';
+import { dropCarry } from './outing.js?v=0da81a3';
+import { friendCome } from '../parkdogs.js?v=0da81a3';
 
 const TUG = 0.5;
 const THOUGHT = 4;

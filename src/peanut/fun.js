@@ -1,9 +1,9 @@
-import { go, next, move, tune, STOP, wrap } from './core.js?v=49f6089';
-import { easeAngle } from '../ease.js?v=49f6089';
-import { eaten } from './treats.js?v=49f6089';
-import { openCell } from '../route.js?v=49f6089';
-import { cue } from '../react.js?v=49f6089';
-import { TOSS } from '../smallfunwords.js?v=49f6089';
+import { go, next, move, tune, STOP, wrap } from './core.js?v=0da81a3';
+import { easeAngle } from '../ease.js?v=0da81a3';
+import { eaten } from './treats.js?v=0da81a3';
+import { openCell } from '../route.js?v=0da81a3';
+import { cue } from '../react.js?v=0da81a3';
+import { TOSS } from '../smallfunwords.js?v=0da81a3';
 
 const STILL = [0, 0];
 const line = (ctx, how) => { if (ctx.msg) { ctx.msg.text = TOSS[how]; ctx.msg.left = tune(ctx).game.msgSeconds; ctx.msg.key = null; } };

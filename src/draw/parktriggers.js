@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { TUNE } from '../tune.js?v=49f6089';
+import { TUNE } from '../tune.js?v=0da81a3';
 
 const COAT = '#3b3836', DARK = '#262423', EYES = '#c8d24a';
 const FLICK = 3.2, FLICK_A = 0.45;

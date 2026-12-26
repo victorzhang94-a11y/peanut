@@ -1,8 +1,8 @@
-import { BOSS } from './bosswords.js?v=49f6089';
-import { bossOn, skipShows } from './boss.js?v=49f6089';
-import { needOf, inReach } from './bossfight.js?v=49f6089';
-import { aim, open } from './bossgoons.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
+import { BOSS } from './bosswords.js?v=0da81a3';
+import { bossOn, skipShows } from './boss.js?v=0da81a3';
+import { needOf, inReach } from './bossfight.js?v=0da81a3';
+import { aim, open } from './bossgoons.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
 
 const HEART = '<svg viewBox="0 0 22 20"><path d="M11 18.6C4.6 14 1.2 10.7 1.2 6.6 1.2 3.6 3.5 1.4 6.3 1.4c1.9 0 3.7 1 4.7 2.7 1-1.7 2.8-2.7 4.7-2.7 2.8 0 5.1 2.2 5.1 5.2 0 4.1-3.4 7.4-9.8 12z"/></svg>';
 const ICONS = ['🩴', '🩴', '📱', '📱', '🪢'];

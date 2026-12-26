@@ -1,15 +1,15 @@
-import { TUNE } from './tune.js?v=49f6089';
-import { inRect } from './geom.js?v=49f6089';
-import { binsOut } from './daily.js?v=49f6089';
-import { atHome } from './peanut/player.js?v=49f6089';
-import { penShut, stashAt, stashable } from './peanutschemes.js?v=49f6089';
-import { said } from './quiet.js?v=49f6089';
-import { hearer, speak } from './speech.js?v=49f6089';
-import { MISCHIEF_HINTS, CHAIN_HINTS, OUT_HINTS, GIVEAWAY, OWNER_LINES, fillWho } from './peanutwords.js?v=49f6089';
-import { hidden, nearestHide, shouting } from './parkuproar.js?v=49f6089';
-import { NAMES } from './helper.js?v=49f6089';
-import { walkOpen, hintDue } from './herwalks.js?v=49f6089';
-import { reachedAt, onLeadReach } from './herloop.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
+import { inRect } from './geom.js?v=0da81a3';
+import { binsOut } from './daily.js?v=0da81a3';
+import { atHome } from './peanut/player.js?v=0da81a3';
+import { penShut, stashAt, stashable } from './peanutschemes.js?v=0da81a3';
+import { said } from './quiet.js?v=0da81a3';
+import { hearer, speak } from './speech.js?v=0da81a3';
+import { MISCHIEF_HINTS, CHAIN_HINTS, OUT_HINTS, GIVEAWAY, OWNER_LINES, fillWho } from './peanutwords.js?v=0da81a3';
+import { hidden, nearestHide, shouting } from './parkuproar.js?v=0da81a3';
+import { NAMES } from './helper.js?v=0da81a3';
+import { walkOpen, hintDue } from './herwalks.js?v=0da81a3';
+import { reachedAt, onLeadReach } from './herloop.js?v=0da81a3';
 
 export const MISCHIEF_KINDS = ['sock', 'bins', 'pot', 'shoe', 'stash', 'box'];
 export const AHEAD_KINDS = ['goalWake', 'goalLead', 'goalAgain', 'free', 'stayfree'];
@@ -130,7 +130,7 @@ const bitLead = (game, d) => d.grabbing === 'lead' || game.events.includes('tug:
 const AHEAD = {
   goalWake: {
     due: (M, game) => game.owner.inBed,
-    can: (game, P) => penShut(game) && WAKE_PHASES.has(phaseOf(P)),
+    can: (game, P) => penShut(game) && game.owner.inBed && WAKE_PHASES.has(phaseOf(P)),
     spend: (game, P, d) => !AHEAD.goalWake.can(game, P, d),
     once: false,
     say: game => game.owner.inBed,
@@ -141,7 +141,8 @@ const AHEAD = {
     due: () => true,
     can: (game, P, d) => {
       const L = leadOf(P);
-      if (!L || game.owner.inBed || penShut(game) || d.onLead || d.collar || !LEAD_PHASES.has(phaseOf(P)) || !atHome(game, d.x, d.z)) return false;
+      if (!L || game.owner.inBed || d.onLead
+         || d.collar || !LEAD_PHASES.has(phaseOf(P)) || !atHome(game, d.x, d.z)) return false;
       return P.carry === L || (game.leadAt === 'her' && L.state === 'lying') || (onHook(game, P) && empty(game, P));
     },
     spend: (game, P) => !leadOf(P) || (game.leadAt !== 'hook' && game.leadAt !== 'her') || !(phaseOf(P) === 'bed' || LEAD_PHASES.has(phaseOf(P))),

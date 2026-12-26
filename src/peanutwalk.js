@@ -1,15 +1,15 @@
-import { inRect } from './geom.js?v=49f6089';
-import { giveIn, endGiveIn, endKeep } from './ownerbrain.js?v=49f6089';
-import { reachPlace, placesOf, startSniff, foundAs } from './peanut/walk.js?v=49f6089';
-import { scentFor } from './parkwalk.js?v=49f6089';
-import { ourLot } from './peanut/outing.js?v=49f6089';
-import { tapBowl } from './parkplaces.js?v=49f6089';
-import { go } from './peanut/core.js?v=49f6089';
-import { jumpedOn } from './people.js?v=49f6089';
-import { loseSandwich } from './peanutchaos.js?v=49f6089';
-import { RETIREE, RETIREE_OUT, POCKETS } from './parkwords.js?v=49f6089';
-import { yardSniff } from './nextdoor.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
+import { inRect } from './geom.js?v=0da81a3';
+import { giveIn, endGiveIn, endKeep } from './ownerbrain.js?v=0da81a3';
+import { reachPlace, placesOf, startSniff, foundAs } from './peanut/walk.js?v=0da81a3';
+import { scentFor } from './parkwalk.js?v=0da81a3';
+import { ourLot } from './peanut/outing.js?v=0da81a3';
+import { tapBowl } from './parkplaces.js?v=0da81a3';
+import { go } from './peanut/core.js?v=0da81a3';
+import { jumpedOn } from './people.js?v=0da81a3';
+import { loseSandwich } from './peanutchaos.js?v=0da81a3';
+import { RETIREE, RETIREE_OUT, POCKETS } from './parkwords.js?v=0da81a3';
+import { yardSniff } from './nextdoor.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
 
 export function createHerWalk() {
   return { plantT: 0, whines: [], gaveIn: false, places: [], read: 0, overMarked: new Set(), scent: null, tricks: 0,

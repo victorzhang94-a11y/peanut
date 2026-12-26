@@ -1,13 +1,13 @@
-import { dateRand } from './parkwalk.js?v=49f6089';
-import { NEEDS, NEEDS_EN, CHEW } from './ownerwords.js?v=49f6089';
-import { cue } from './react.js?v=49f6089';
-import { textLine } from './texts.js?v=49f6089';
-import { clockHours } from './day.js?v=49f6089';
-import { deskFor, startOf } from './work.js?v=49f6089';
-import { lunchAt } from './cook.js?v=49f6089';
-import { placeOf } from './daily.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
-import { sayable } from './withher.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=0da81a3';
+import { NEEDS, NEEDS_EN, CHEW } from './ownerwords.js?v=0da81a3';
+import { cue } from './react.js?v=0da81a3';
+import { textLine } from './texts.js?v=0da81a3';
+import { clockHours } from './day.js?v=0da81a3';
+import { deskFor, startOf } from './work.js?v=0da81a3';
+import { lunchAt } from './cook.js?v=0da81a3';
+import { placeOf } from './daily.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
+import { sayable } from './withher.js?v=0da81a3';
 
 export const MOMENTS = ['coffee', 'walk', 'meeting', 'lunch', 'call', 'play', 'dinner'];
 const EPS = 1e-6;
@@ -32,7 +32,7 @@ const thingAt = (game, id) => { const t = game.world.things.find(x => x.id === i
 export function needPlace(game, kind) {
   switch (kind) {
     case 'coffee': return thingAt(game, 'coffee_machine');
-    case 'walk': return [...game.world.leadHook];
+    case 'walk': return [...game.hook];
     case 'meeting': { const d = deskFor(game.world, game.who); return [d.x, d.z]; }
     case 'lunch': if (game.handsOnOn) return [...lunchAt(game)];
     case 'dinner': return [...TUNE.ownerDay.cook.at];

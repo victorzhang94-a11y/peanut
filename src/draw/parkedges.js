@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { box, rectBox, flat, post, blob, disc } from './batch.js?v=49f6089';
-import { CAR_LOOK as CAR } from './cars.js?v=49f6089';
-import { TUNE } from '../tune.js?v=49f6089';
+import { box, rectBox, flat, post, blob, disc } from './batch.js?v=0da81a3';
+import { CAR_LOOK as CAR } from './cars.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=0da81a3';
 
 const STUMP = '#7d6248', CUT = '#c9a877', STEEL = '#8e9698', WIRE = '#a4acae', KERB = '#dedbd2', KERB_SIDE = '#c3bfb4', JOINT = '#a7a297';
 const PALING = '#9b8263', PALING_DARK = '#836c50', SCRUB = ['#5b7f43', '#4c7038', '#6d8c4a'], TALL = '#7f9a4e';

@@ -1,18 +1,18 @@
-import { dateRand } from './parkwalk.js?v=49f6089';
-import { sayText } from './texts.js?v=49f6089';
-import { YARD } from './jobs.js?v=49f6089';
-import { clockHours } from './day.js?v=49f6089';
-import { los } from './geom.js?v=49f6089';
-import { surgedAt } from './bikesurge.js?v=49f6089';
-import { startVisit } from './visitor.js?v=49f6089';
-import { go } from './peanut/core.js?v=49f6089';
-import { NEXT } from './ownerwords.js?v=49f6089';
-import { GREET } from './parkwords.js?v=49f6089';
-import { MESSAGES, msgKey } from './game.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
-import { overlay } from './lang.js?v=49f6089';
-import { sayable, words, fresh, once } from './withher.js?v=49f6089';
-import * as ZH from './zh/talk.js?v=49f6089';
+import { dateRand } from './parkwalk.js?v=0da81a3';
+import { sayText } from './texts.js?v=0da81a3';
+import { YARD } from './jobs.js?v=0da81a3';
+import { clockHours } from './day.js?v=0da81a3';
+import { los } from './geom.js?v=0da81a3';
+import { surgedAt } from './bikesurge.js?v=0da81a3';
+import { startVisit } from './visitor.js?v=0da81a3';
+import { go } from './peanut/core.js?v=0da81a3';
+import { NEXT } from './ownerwords.js?v=0da81a3';
+import { GREET } from './parkwords.js?v=0da81a3';
+import { MESSAGES, msgKey } from './game.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
+import { overlay } from './lang.js?v=0da81a3';
+import { sayable, words, fresh, once } from './withher.js?v=0da81a3';
+import * as ZH from './zh/talk.js?v=0da81a3';
 
 const EPS = 1e-6;
 

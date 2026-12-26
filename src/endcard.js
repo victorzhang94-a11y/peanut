@@ -1,12 +1,12 @@
-import { rate } from './rating.js?v=49f6089';
-import { callsLine } from './calls.js?v=49f6089';
-import { skippedShort } from './skip.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
-import { lang, overlay } from './lang.js?v=49f6089';
-import * as G from './zh/grammar.js?v=49f6089';
-import * as ZH from './zh/endcard.js?v=49f6089';
-import { addShare, canShare } from './share.js?v=49f6089';
-import { shareCard } from './draw/sharecard.js?v=49f6089';
+import { rate } from './rating.js?v=0da81a3';
+import { callsLine } from './calls.js?v=0da81a3';
+import { skippedShort } from './skip.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
+import { lang, overlay } from './lang.js?v=0da81a3';
+import * as G from './zh/grammar.js?v=0da81a3';
+import * as ZH from './zh/endcard.js?v=0da81a3';
+import { addShare, canShare } from './share.js?v=0da81a3';
+import { shareCard } from './draw/sharecard.js?v=0da81a3';
 
 export const RATING_NAMES_EN = { happy: 'Happy', calm: 'Calm', tired: 'Tired out', home: 'House jobs' };
 const RATING_NAMES = overlay(RATING_NAMES_EN, ZH.RATINGS);

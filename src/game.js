@@ -1,109 +1,109 @@
-import { los, inRect, slideOn } from './geom.js?v=49f6089';
-import { buildGrid, markDoors, markShape, wayOut } from './nav.js?v=49f6089';
-import { dailyFor, stepDaily } from './daily.js?v=49f6089';
-import { makeDoors, updateDoors, toggleDoor, dogCanOpen, occupied } from './doors.js?v=49f6089';
-import { backDoor, backLatch, backKeep, openBack, screenKeep } from './peanut/backdoor.js?v=49f6089';
-import { herPull, myPull, applyLead, holdLead, gripK, squatHolds } from './lead.js?v=49f6089';
-import { createStall, wedged } from './unstick.js?v=49f6089';
-import { createOwner, getUp, stepOwner, bitten, heal } from './owner.js?v=49f6089';
-import { afterLead } from './ownerbrain.js?v=49f6089';
+import { los, inRect, slideOn } from './geom.js?v=0da81a3';
+import { buildGrid, markDoors, markShape, wayOut } from './nav.js?v=0da81a3';
+import { dailyFor, stepDaily } from './daily.js?v=0da81a3';
+import { makeDoors, updateDoors, toggleDoor, dogCanOpen, occupied } from './doors.js?v=0da81a3';
+import { backDoor, backLatch, backKeep, openBack, screenKeep } from './peanut/backdoor.js?v=0da81a3';
+import { herPull, myPull, applyLead, holdLead, gripK, squatHolds } from './lead.js?v=0da81a3';
+import { createStall, wedged } from './unstick.js?v=0da81a3';
+import { createOwner, getUp, stepOwner, bitten, heal } from './owner.js?v=0da81a3';
+import { afterLead } from './ownerbrain.js?v=0da81a3';
 import { createPeanut, stepPeanut, comingIn, actTreat, actSit, actPull, putLeadOn, actPat, canPat, actOkay, createMeal,
-  pickBreakfast, react } from './peanut.js?v=49f6089';
-import { keepApart } from './bodies.js?v=49f6089';
-import { startOffers, offer, benchAt, benchFree } from './offers.js?v=49f6089';
-import { walkClear, herRects, LOOK } from './route.js?v=49f6089';
-import { cratePose, crateParts, crateHas, cratePoint } from './crate.js?v=49f6089';
-import { ease } from './ease.js?v=49f6089';
-import { SAY } from './thingwords.js?v=49f6089';
-import { sceneryLayout, PARK_SPOT } from './scenery.js?v=49f6089';
-import { openWorld, carsFor, tyreSpots } from './parkedges.js?v=49f6089';
-import { areaRects, areaAt } from './areas.js?v=49f6089';
-import { startAreas, stepAreas } from './areapeople.js?v=49f6089';
-import { sniffSpots } from './parkwalk.js?v=49f6089';
-import { createXmas, stepXmas } from './xmas.js?v=49f6089';
-import { neighbourLayout, lotSolids, POLE_RADIUS } from './neighbours.js?v=49f6089';
-import { createDay, stepDay, mishap, tuckIn, clockRunning, clockHours, MOMENTS } from './day.js?v=49f6089';
-import { countDay } from './rating.js?v=49f6089';
-import { answer, HINTS, COOL } from './peanut/wants.js?v=49f6089';
-import { setOff, fenceLocked, fenceTug } from './peanut/social.js?v=49f6089';
-import { bondAbout, bondK } from './bond.js?v=49f6089';
-import { createFx, stepFx, cue } from './react.js?v=49f6089';
-import { createPoo, landed, pickUp, binIt, stepPoo, pooOffer, bagsHeld, tally as pooTally } from './poo.js?v=49f6089';
-import { PARK_CAST, addPerson, stepPeople, placePeople, retireeAbout, hourCast, kidFetch } from './people.js?v=49f6089';
-import { createNextDoor, stepNextDoor } from './nextdoor.js?v=49f6089';
-import { PARK_DOGS, addParkDog, createFenceDog, stepParkDogs, leashDogs, keepGap, friendCome } from './parkdogs.js?v=49f6089';
-import { createTraffic, stepTraffic } from './cars.js?v=49f6089';
-import { createDrives, stepDrives, settleDrives, parkedRects } from './drives.js?v=49f6089';
-import { startBump, startLieDown, stepFade, locked, sitsDown } from './checkpoint.js?v=49f6089';
-import { ROSTER, startVisit, stepVisitor } from './visitor.js?v=49f6089';
-import { addHelper, startHelper, stepHelper, heardHi } from './helper.js?v=49f6089';
-import { outfitAt } from './outfits.js?v=49f6089';
-import { startThings, resetThings, tapThing, stepThings, tally, treatSpot } from './things.js?v=49f6089';
-import { createTreats } from './peanut/treats.js?v=49f6089';
-import { handTreat, atHome, bedSide } from './peanut/player.js?v=49f6089';
-import { startChat, tapChat, stepChat } from './chat.js?v=49f6089';
-import { createWork, stepWork, atDesk, workTap } from './work.js?v=49f6089';
-import { createCalls, stepCalls } from './calls.js?v=49f6089';
-import { createMoments, stepMoments } from './moments.js?v=49f6089';
-import { createParkTriggers, stepTriggers } from './parktriggers.js?v=49f6089';
-import { createLadder, stepLadder, ripped } from './ladder.js?v=49f6089';
-import { stepParkLoose } from './parkloose.js?v=49f6089';
-import { createQuiet } from './quiet.js?v=49f6089';
-import { createTalk } from './talk.js?v=49f6089';
-import { createOwnerDay, stepOwnerDay, lookBehind, doze, wakeUp, note, youThink, movePot, letFinish, potRects } from './ownerday.js?v=49f6089';
-import { lateHits } from './payoffs.js?v=49f6089';
-import { pickUpLost, lostBlocks, lostLine } from './lostthings.js?v=49f6089';
-import { takeParcel, shelfParcel, dropParcel, parcelHeld } from './nextparcel.js?v=49f6089';
-import { freeVac, shutFridge } from './household.js?v=49f6089';
-import { sendVac } from './vacrun.js?v=49f6089';
-import { practise, showMe } from './tricks.js?v=49f6089';
-import { startCook, grabBit, startLunch, chopLunch, eatLunch } from './cook.js?v=49f6089';
-import { drinkCup } from './coffee.js?v=49f6089';
-import { waveTowel } from './stove.js?v=49f6089';
-import { startGame, stopGame, giveIn, nudging } from './couchgame.js?v=49f6089';
-import { createJobs, stepJobs, tapJob, holdJob, sitChair, upChair, chairMove, startStretch, endStretch } from './jobs.js?v=49f6089';
-import { stepWheels } from './wheelie.js?v=49f6089';
-import { createFeed, stepFeed, foodStep, putFood, handsFull } from './feeding.js?v=49f6089';
-import { createGrubby, stepGrubby } from './grubby.js?v=49f6089';
-import { createGarden, stepGarden } from './gardenbed.js?v=49f6089';
-import { createDiscover, stepDiscover } from './discoveries.js?v=49f6089';
-import { createTouch, stepTouch } from './touch.js?v=49f6089';
-import { createToys, stepToys } from './toys.js?v=49f6089';
-import { ownerTouchOffers, tapOwnerTouch, stepOwnerTouch, OT_KEYS } from './ownertouch.js?v=49f6089';
-import { timedOf, startDoing, landDoing, reach, quick, stepLines } from './doing.js?v=49f6089';
-import { createShower, stepShower } from './shower.js?v=49f6089';
-import { createGusts, stepGusts } from './gusts.js?v=49f6089';
-import { createMarks, stepMarks } from './grassmarks.js?v=49f6089';
-import { stepLightMood } from './lightmood.js?v=49f6089';
-import { createInUse, stepInUse } from './inuse.js?v=49f6089';
-import { stepDominoes } from './dominoes.js?v=49f6089';
-import { stepMess } from './mess.js?v=49f6089';
-import { createHouseDay, stepHouseDay } from './houseday.js?v=49f6089';
-import { createOwnLife, stepOwnLife } from './ownlife.js?v=49f6089';
-import { stepNotice } from './notice.js?v=49f6089';
-import { createGown, gownOffers, changeGown, stepGown } from './gown.js?v=49f6089';
-import { createFunny, stepFunny } from './funny.js?v=49f6089';
-import { createHabits, habitsBefore, stepHabits } from './habits.js?v=49f6089';
-import { stepHoseBite, hoseLead, hoseTugged } from './hosebite.js?v=49f6089';
-import { funOffers, stepFun, callHer, tossHer } from './smallfun.js?v=49f6089';
-import { cuddle, backToBed, stepLieIn } from './liein.js?v=49f6089';
-import { createMatch, tapMatch, stepMatch, aiSide } from './tugmatch.js?v=49f6089';
-import { go, next } from './peanut/core.js?v=49f6089';
-import { walkOver } from './peanut/walk.js?v=49f6089';
-import { dropCarry, dropSandwich, ourLot, prizeAbout, balkOver, homeArrival, arriveOff, inArms } from './peanut/outing.js?v=49f6089';
-import { createPicnic, stepPicnic, courtAbout, lapAbout, tapBowl } from './parkplaces.js?v=49f6089';
-import { stepMorning } from './morningpark.js?v=49f6089';
-import { stepLife } from './lifehour.js?v=49f6089';
-import { TANGLE, PARK_EN } from './parkwords.js?v=49f6089';
-import { wrapHold } from './catwrap.js?v=49f6089';
-import { overlay } from './lang.js?v=49f6089';
-import { sayable, words } from './withher.js?v=49f6089';
-import * as ZH from './zh/game.js?v=49f6089';
-import { dodgyOffers, dealTap } from './dodgydeal.js?v=49f6089';
-import { shooed } from './dodgyyard.js?v=49f6089';
-import { laneOffers, openLane, laneStop } from './dodgylane.js?v=49f6089';
-import { bossOn, stepBoss, bossGate, knockOffers, knock, limping } from './boss.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
+  pickBreakfast, react } from './peanut.js?v=0da81a3';
+import { keepApart } from './bodies.js?v=0da81a3';
+import { startOffers, offer, benchAt, benchFree } from './offers.js?v=0da81a3';
+import { walkClear, herRects, LOOK } from './route.js?v=0da81a3';
+import { cratePose, crateParts, crateHas, cratePoint } from './crate.js?v=0da81a3';
+import { ease } from './ease.js?v=0da81a3';
+import { SAY } from './thingwords.js?v=0da81a3';
+import { sceneryLayout, PARK_SPOT } from './scenery.js?v=0da81a3';
+import { openWorld, carsFor, tyreSpots } from './parkedges.js?v=0da81a3';
+import { areaRects, areaAt } from './areas.js?v=0da81a3';
+import { startAreas, stepAreas } from './areapeople.js?v=0da81a3';
+import { sniffSpots } from './parkwalk.js?v=0da81a3';
+import { createXmas, stepXmas } from './xmas.js?v=0da81a3';
+import { neighbourLayout, lotSolids, POLE_RADIUS } from './neighbours.js?v=0da81a3';
+import { createDay, stepDay, mishap, tuckIn, clockRunning, clockHours, MOMENTS } from './day.js?v=0da81a3';
+import { countDay } from './rating.js?v=0da81a3';
+import { answer, HINTS, COOL } from './peanut/wants.js?v=0da81a3';
+import { setOff, fenceLocked, fenceTug } from './peanut/social.js?v=0da81a3';
+import { bondAbout, bondK } from './bond.js?v=0da81a3';
+import { createFx, stepFx, cue } from './react.js?v=0da81a3';
+import { createPoo, landed, pickUp, binIt, stepPoo, pooOffer, bagsHeld, tally as pooTally } from './poo.js?v=0da81a3';
+import { PARK_CAST, addPerson, stepPeople, placePeople, retireeAbout, hourCast, kidFetch } from './people.js?v=0da81a3';
+import { createNextDoor, stepNextDoor } from './nextdoor.js?v=0da81a3';
+import { PARK_DOGS, addParkDog, createFenceDog, stepParkDogs, leashDogs, keepGap, friendCome } from './parkdogs.js?v=0da81a3';
+import { createTraffic, stepTraffic } from './cars.js?v=0da81a3';
+import { createDrives, stepDrives, settleDrives, parkedRects } from './drives.js?v=0da81a3';
+import { startBump, startLieDown, stepFade, locked, sitsDown } from './checkpoint.js?v=0da81a3';
+import { ROSTER, startVisit, stepVisitor } from './visitor.js?v=0da81a3';
+import { addHelper, startHelper, stepHelper, heardHi } from './helper.js?v=0da81a3';
+import { outfitAt } from './outfits.js?v=0da81a3';
+import { startThings, resetThings, tapThing, stepThings, tally, treatSpot } from './things.js?v=0da81a3';
+import { createTreats } from './peanut/treats.js?v=0da81a3';
+import { handTreat, atHome, bedSide } from './peanut/player.js?v=0da81a3';
+import { startChat, tapChat, stepChat } from './chat.js?v=0da81a3';
+import { createWork, stepWork, atDesk, workTap } from './work.js?v=0da81a3';
+import { createCalls, stepCalls } from './calls.js?v=0da81a3';
+import { createMoments, stepMoments } from './moments.js?v=0da81a3';
+import { createParkTriggers, stepTriggers } from './parktriggers.js?v=0da81a3';
+import { createLadder, stepLadder, ripped } from './ladder.js?v=0da81a3';
+import { stepParkLoose } from './parkloose.js?v=0da81a3';
+import { createQuiet } from './quiet.js?v=0da81a3';
+import { createTalk } from './talk.js?v=0da81a3';
+import { createOwnerDay, stepOwnerDay, lookBehind, doze, wakeUp, note, youThink, movePot, letFinish, potRects } from './ownerday.js?v=0da81a3';
+import { lateHits } from './payoffs.js?v=0da81a3';
+import { pickUpLost, lostBlocks, lostLine } from './lostthings.js?v=0da81a3';
+import { takeParcel, shelfParcel, dropParcel, parcelHeld } from './nextparcel.js?v=0da81a3';
+import { freeVac, shutFridge } from './household.js?v=0da81a3';
+import { sendVac } from './vacrun.js?v=0da81a3';
+import { practise, showMe } from './tricks.js?v=0da81a3';
+import { startCook, grabBit, startLunch, chopLunch, eatLunch } from './cook.js?v=0da81a3';
+import { drinkCup } from './coffee.js?v=0da81a3';
+import { waveTowel } from './stove.js?v=0da81a3';
+import { startGame, stopGame, giveIn, nudging } from './couchgame.js?v=0da81a3';
+import { createJobs, stepJobs, tapJob, holdJob, sitChair, upChair, chairMove, startStretch, endStretch } from './jobs.js?v=0da81a3';
+import { stepWheels } from './wheelie.js?v=0da81a3';
+import { createFeed, stepFeed, foodStep, putFood, handsFull } from './feeding.js?v=0da81a3';
+import { createGrubby, stepGrubby } from './grubby.js?v=0da81a3';
+import { createGarden, stepGarden } from './gardenbed.js?v=0da81a3';
+import { createDiscover, stepDiscover } from './discoveries.js?v=0da81a3';
+import { createTouch, stepTouch } from './touch.js?v=0da81a3';
+import { createToys, stepToys } from './toys.js?v=0da81a3';
+import { ownerTouchOffers, tapOwnerTouch, stepOwnerTouch, OT_KEYS } from './ownertouch.js?v=0da81a3';
+import { timedOf, startDoing, landDoing, reach, quick, stepLines } from './doing.js?v=0da81a3';
+import { createShower, stepShower } from './shower.js?v=0da81a3';
+import { createGusts, stepGusts } from './gusts.js?v=0da81a3';
+import { createMarks, stepMarks } from './grassmarks.js?v=0da81a3';
+import { stepLightMood } from './lightmood.js?v=0da81a3';
+import { createInUse, stepInUse } from './inuse.js?v=0da81a3';
+import { stepDominoes } from './dominoes.js?v=0da81a3';
+import { stepMess } from './mess.js?v=0da81a3';
+import { createHouseDay, stepHouseDay } from './houseday.js?v=0da81a3';
+import { createOwnLife, stepOwnLife } from './ownlife.js?v=0da81a3';
+import { stepNotice } from './notice.js?v=0da81a3';
+import { createGown, gownOffers, changeGown, stepGown } from './gown.js?v=0da81a3';
+import { createFunny, stepFunny } from './funny.js?v=0da81a3';
+import { createHabits, habitsBefore, stepHabits } from './habits.js?v=0da81a3';
+import { stepHoseBite, hoseLead, hoseTugged } from './hosebite.js?v=0da81a3';
+import { funOffers, stepFun, callHer, canToss, tossHer } from './smallfun.js?v=0da81a3';
+import { cuddle, backToBed, stepLieIn } from './liein.js?v=0da81a3';
+import { createMatch, tapMatch, stepMatch, aiSide } from './tugmatch.js?v=0da81a3';
+import { go, next } from './peanut/core.js?v=0da81a3';
+import { walkOver } from './peanut/walk.js?v=0da81a3';
+import { dropCarry, dropSandwich, ourLot, prizeAbout, balkOver, homeArrival, arriveOff, inArms } from './peanut/outing.js?v=0da81a3';
+import { createPicnic, stepPicnic, courtAbout, lapAbout, tapBowl } from './parkplaces.js?v=0da81a3';
+import { stepMorning } from './morningpark.js?v=0da81a3';
+import { stepLife } from './lifehour.js?v=0da81a3';
+import { TANGLE, PARK_EN } from './parkwords.js?v=0da81a3';
+import { wrapHold } from './catwrap.js?v=0da81a3';
+import { overlay } from './lang.js?v=0da81a3';
+import { sayable, words } from './withher.js?v=0da81a3';
+import * as ZH from './zh/game.js?v=0da81a3';
+import { dodgyOffers, dealTap } from './dodgydeal.js?v=0da81a3';
+import { shooed } from './dodgyyard.js?v=0da81a3';
+import { laneOffers, openLane, laneStop } from './dodgylane.js?v=0da81a3';
+import { bossOn, stepBoss, bossGate, knockOffers, knock, limping } from './boss.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
 
 export { dropCarry };
 
@@ -181,7 +181,7 @@ export function createGame(world, { rand = Math.random, cast, parkDogs, cars = t
     safe: { ox: owner.x, oz: owner.z, dx: dog.x, dz: dog.z },
     bedside: { x: bed.x + bed.w / 2 + TUNE.peanut.hi.gap, z: bed.z },
     people: [[owner.x, owner.z]], dogs: [[dog.x, dog.z]], places: Object.entries(world.rooms), inside: new Set(world.indoor),
-    hook: world.leadHook, bodies: [owner, dog], offers: null, showing: { offer: null, at: 0 }, leadBase, leadRects: leadBase,
+    hook: parkChaos && world.leadOut ? world.leadOut : world.leadHook, bodies: [owner, dog], offers: null, showing: { offer: null, at: 0 }, leadBase, leadRects: leadBase,
     pat: false, patAt: -Infinity, day: null, flags: {}, fade: 0, cast: [], parkDogs: [], fenceDog: createFenceDog(world, !!daily), nextDoor: null,
     traffic: createTraffic(world, rand, { flowing: cars !== false }), drives: createDrives(world), fading: null, bump: null, puddle: null,
     breakfast: null, meal: createMeal(world), visit: null, visitorId: ROSTER[0], parcel: null, helper: null,
@@ -456,6 +456,7 @@ function tick(game, dt, move, first = false) {
   wrapHold(game, dt);
   carryAbout(game);
   if (game.leadAt === 'hook' && !o.inBed && Math.hypot(o.x - game.hook[0], o.z - game.hook[1]) <= TUNE.game.grabReach &&
+    (!game.parkChaosOn || los(o.x, o.z, game.hook[0], game.hook[1], game.leadRects)) &&
     (!game.asPeanut || !game.daily || afterLead(game, game.asPeanut.brain))) {
     game.leadAt = 'hand';
     ev.push('gotLead');
@@ -804,13 +805,14 @@ function act(game, a, landing = false) {
   if (!landing && quick(a) && !game.asPeanut && (a === game.context || a === game.beside)) reach(game);
   if (a === 'pickUp') { pickUp(game); return; }
   if (a === 'binIt') { binIt(game); return; }
-  if (busyHands(game) && (a === 'treat' || a === 'tossHer' || a === 'pat' || a === 'use:ball' || a === 'practise' || a === 'showMe')) return;
+  if (busyHands(game) && (a === 'treat' || a === 'pat' || a === 'use:ball' || a === 'practise' || a === 'showMe')) return;
   if (a === 'treat' && d.player) {
     const r = handTreat(d, game);
     ev.push('treat:' + r);
     if (MESSAGES['treat:' + r]) sayLine(game, 'treat:' + r);
     return;
   }
+  if (a === 'treat' && canToss(game)) { tossHer(game); return; }
   if (a === 'treat') {
     const at = game.pouch > 0 ? treatSpot(game, _spot) : null, balked = d.state === 'balk';
     const r = at ? actTreat(d, game, at[0], at[1]) : actTreat(d, game);
@@ -836,7 +838,6 @@ function act(game, a, landing = false) {
   if (a === 'stretch') { startStretch(game); return; }
   if (a === 'stretchUp') { endStretch(game); return; }
   if (a === 'callHer') { if (game.beside === a) callHer(game); return; }
-  if (a === 'tossHer') { if (game.beside === a) tossHer(game); return; }
   if (a === 'gownOn' || a === 'gownOff') { if (game.context === a) changeGown(game, 'you'); return; }
   if (a === 'gownHers' || a === 'gownHersOff') { if (game.beside === a) changeGown(game, 'her'); return; }
   if (a === 'bossKnock') { if (game.context === a) knock(game); return; }

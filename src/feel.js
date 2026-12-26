@@ -1,13 +1,13 @@
-import { TUNE } from './tune.js?v=49f6089';
-import { pokeSpot } from './touch.js?v=49f6089';
-import { surfaceAt } from './soundmap.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
+import { pokeSpot } from './touch.js?v=0da81a3';
+import { surfaceAt } from './soundmap.js?v=0da81a3';
 
 export const SEEN = {
   'opened:': 'door', 'closed:': 'door', 'leftOpen:': 'door', 'call:postie': 'bed', 'call:sprinklers': 'bed', 'call:gardener': 'bed',
   'rain:start': 'bed', 'rain:stop': 'bed', 'vac:auto': 'bed',
   thought: 'words', 'my:': 'words', 'quiet:thought': 'words', 'talk:': 'words', 'lost:need': 'words', 'discover:spot': 'words',
   'work:': 'words', 'calls:back': 'words', 'stash:none': 'words', dayEnd: 'words', 'dinner:late': 'words',
-  caught: 'drawn', 'caught:away': 'drawn',
+  caught: 'drawn', 'caught:away': 'drawn', 'caught:stare': 'drawn',
   unsnagged: 'drawn',
   'lost:found': 'words',
   'boss:': 'drawn',

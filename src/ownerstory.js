@@ -1,7 +1,7 @@
-import { TUNE } from './tune.js?v=49f6089';
-import { STORY, TITLES, LOST_NAMES, fillWho } from './peanutwords.js?v=49f6089';
-import { TRICKS } from './tricks.js?v=49f6089';
-import { stashList } from './ownerday.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
+import { STORY, TITLES, LOST_NAMES, fillWho } from './peanutwords.js?v=0da81a3';
+import { TRICKS } from './tricks.js?v=0da81a3';
+import { stashList } from './ownerday.js?v=0da81a3';
 
 export function fill(line, who, extra = {}) {
   return fillWho(line

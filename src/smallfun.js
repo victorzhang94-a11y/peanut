@@ -1,14 +1,15 @@
-import { TUNE } from './tune.js?v=49f6089';
-import { react } from './peanut.js?v=49f6089';
-import { openCell, plan, createNav } from './route.js?v=49f6089';
-import { dateRand } from './parkwalk.js?v=49f6089';
-import { LOOK, WHINE, CAVE } from './smallfunwords.js?v=49f6089';
-import { sees, busy } from './ownerbrain.js?v=49f6089';
-import { flick } from './peanut/treats.js?v=49f6089';
-import { go } from './peanut/core.js?v=49f6089';
-import { cue } from './react.js?v=49f6089';
-import { handsFull } from './feeding.js?v=49f6089';
-import { bagsHeld } from './poo.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
+import { react } from './peanut.js?v=0da81a3';
+import { los } from './geom.js?v=0da81a3';
+import { openCell, plan, createNav } from './route.js?v=0da81a3';
+import { dateRand } from './parkwalk.js?v=0da81a3';
+import { LOOK, WHINE, CAVE } from './smallfunwords.js?v=0da81a3';
+import { sees, busy } from './ownerbrain.js?v=0da81a3';
+import { flick } from './peanut/treats.js?v=0da81a3';
+import { go } from './peanut/core.js?v=0da81a3';
+import { cue } from './react.js?v=0da81a3';
+import { handsFull } from './feeding.js?v=0da81a3';
+import { bagsHeld } from './poo.js?v=0da81a3';
 
 const EPS = 1e-9;
 export const FUN_RANK = 9;
@@ -26,18 +27,17 @@ export function canCall(game) {
 const TOSS_FROM = new Set(['roam', 'follow', 'sit', 'plant', 'ask', 'content', 'watch', 'comeSit', 'wanderIn', 'lean']);
 export function canToss(game) {
   const F = funOf(game), d = game.dog, o = game.owner;
-  return free(game) && game.pouch > 0 && !(F.tossT > EPS) && TOSS_FROM.has(d.state) && !d.frenzy && !d.loose &&
-    (d.zoom || 0) < TUNE.frenzy.at - EPS && bagsHeld(game) === 0 && !(game.handsOnOn && handsFull(game) && o.hands !== 'coffee') &&
-    !o.couch && !o.swimming && gap(game) >= TUNE.smallFun.toss.near - EPS;
+  return free(game) && game.pouch > 0 && !(F.tossT > EPS) && TOSS_FROM.has(d.state) && !d.frenzy && !d.loose && !d.onLead &&
+    (d.zoom || 0) < TUNE.smallFun.call.riled - EPS && bagsHeld(game) === 0 && !(game.handsOnOn && handsFull(game) && o.hands !== 'coffee') &&
+    !o.couch && !o.swimming && gap(game) >= TUNE.smallFun.toss.near - EPS && gap(game) <= TUNE.smallFun.toss.far + EPS &&
+    los(o.x, o.z, d.x, d.z, game.world.walls);
 }
 
 export function funOffers(game) {
   if (!game.parkChaosOn) return;
-  const me = [0, 0], her = [0, 0];
+  const me = [0, 0];
   game.offers.push({ key: 'callHer', beside: true, reach: Infinity, sight: false, rank: FUN_RANK, when: canCall,
     at: g => { me[0] = g.owner.x; me[1] = g.owner.z; return me; } });
-  game.offers.push({ key: 'tossHer', beside: true, reach: TUNE.smallFun.toss.far, sight: true, rank: FUN_RANK, when: canToss,
-    at: g => { her[0] = g.dog.x; her[1] = g.dog.z; return her; } });
 }
 
 export function tossHer(game) {

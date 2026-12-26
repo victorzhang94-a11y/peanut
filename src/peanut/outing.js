@@ -1,12 +1,12 @@
-import { easeAngle } from '../ease.js?v=49f6089';
-import { inRect } from '../geom.js?v=49f6089';
-import { LOOK, walkClear, herRects, plan, openCell } from '../route.js?v=49f6089';
-import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=49f6089';
-import { inPark } from './escape.js?v=49f6089';
-import { indoorsAt } from './needs.js?v=49f6089';
-import { munchFind } from './walk.js?v=49f6089';
-import { drinkAt, waterSpot, COOL, bowlWet } from './wants.js?v=49f6089';
-import { tableGap, tableEdge, familySays, tapWater, tapBowl } from '../parkplaces.js?v=49f6089';
+import { easeAngle } from '../ease.js?v=0da81a3';
+import { inRect } from '../geom.js?v=0da81a3';
+import { LOOK, walkClear, herRects, plan, openCell } from '../route.js?v=0da81a3';
+import { ACCEL, STOP, go, next, seek, move, tune, wrap } from './core.js?v=0da81a3';
+import { inPark } from './escape.js?v=0da81a3';
+import { indoorsAt } from './needs.js?v=0da81a3';
+import { munchFind } from './walk.js?v=0da81a3';
+import { drinkAt, waterSpot, COOL, bowlWet } from './wants.js?v=0da81a3';
+import { tableGap, tableEdge, familySays, tapWater, tapBowl } from '../parkplaces.js?v=0da81a3';
 
 const PICKS = new Set(['follow', 'roam', 'loose']);
 const BRINGS = new Set(['follow', 'roam']);

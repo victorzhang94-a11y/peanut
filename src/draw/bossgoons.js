@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { makePerson, posePerson } from './person.js?v=49f6089';
-import { makeStars, poseStars } from './people.js?v=49f6089';
-import { TUNE } from '../tune.js?v=49f6089';
+import { makePerson, posePerson } from './person.js?v=0da81a3';
+import { makeStars, poseStars } from './people.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=0da81a3';
 
 export const GOON_PIECES = 5;
 const TAU = Math.PI * 2, sm = u => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u)), show = (m, on) => { if (m && m.visible !== on) m.visible = on; return on; };

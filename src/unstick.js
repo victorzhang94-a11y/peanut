@@ -1,5 +1,5 @@
-import { slide } from './geom.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
+import { slide } from './geom.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
 
 export const createStall = () => ({ x: NaN, z: NaN, t: 0, side: 0, sx: 0, sz: 0 });
 

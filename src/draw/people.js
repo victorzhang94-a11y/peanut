@@ -1,12 +1,12 @@
 import * as THREE from 'three';
-import { ease } from '../ease.js?v=49f6089';
-import { TUNE } from '../tune.js?v=49f6089';
-import { makePerson, posePerson } from './person.js?v=49f6089';
-import { drawnBy } from './parts.js?v=49f6089';
-import { popCopy } from './pop.js?v=49f6089';
-import { discInHand } from './ballplay.js?v=49f6089';
-import { TOOL_PROPS } from './dodgylooks.js?v=49f6089';
-import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js?v=49f6089';
+import { ease } from '../ease.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=0da81a3';
+import { makePerson, posePerson } from './person.js?v=0da81a3';
+import { drawnBy } from './parts.js?v=0da81a3';
+import { popCopy } from './pop.js?v=0da81a3';
+import { discInHand } from './ballplay.js?v=0da81a3';
+import { TOOL_PROPS } from './dodgylooks.js?v=0da81a3';
+import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js?v=0da81a3';
 
 const STARS = 5, RING = 0.22, SIZE = 0.08, SPIN = 3.2, RATE = 6;
 const SHOWN = 0.02, GROW = 3;

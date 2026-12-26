@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
-export { makeDog, poseDog, dressDog, mouthFull } from './dog.js?v=49f6089';
-export { followJoints } from './skin.js?v=49f6089';
-export { makePerson, poseOwner } from './person.js?v=49f6089';
-export { drawLead } from './lead.js?v=49f6089';
+export { makeDog, poseDog, dressDog, mouthFull } from './dog.js?v=0da81a3';
+export { followJoints } from './skin.js?v=0da81a3';
+export { makePerson, poseOwner } from './person.js?v=0da81a3';
+export { drawLead } from './lead.js?v=0da81a3';
 
 const _p = new THREE.Vector3();
 

@@ -1,8 +1,8 @@
 
-import { DEFS } from './thingwords.js?v=49f6089';
-import { LOST, LOST_EN } from './ownerwords.js?v=49f6089';
-import { overlayLabels } from './lang.js?v=49f6089';
-import * as ZH from './zh/context.js?v=49f6089';
+import { DEFS } from './thingwords.js?v=0da81a3';
+import { LOST, LOST_EN } from './ownerwords.js?v=0da81a3';
+import { overlayLabels } from './lang.js?v=0da81a3';
+import * as ZH from './zh/context.js?v=0da81a3';
 
 export const CONTEXT_EN = {
   getUp: ['🛏️', 'Get up'],
@@ -14,7 +14,7 @@ export const CONTEXT_EN = {
   letHerOut: ['🚪', 'Let her out'], letHerIn: ['🚪', 'Let her in'],
   leadOn: ['🦮', 'Lead on'], leadOff: ['🦮', 'Lead off'],
   feed: ['🥣', 'Feed her'], okay: ['👌', 'OK'],
-  callHer: ['📣', 'Peanut!'], tossHer: ['🍪', 'Toss to her'],
+  callHer: ['📣', 'Peanut!'],
   foodUp: ['🥣', 'Food bowl'], foodFill: ['🦴', 'Fill with biscuits'], foodDown: ['🥣', 'Put it down'],
   sayHi: ['👋', 'Say hi'], hug: ['🤗', 'Hug'],
   nap: ['😴', 'Doze off'], napUp: ['😴', 'Wake up'],

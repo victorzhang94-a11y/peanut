@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { box, blob, post } from './batch.js?v=49f6089';
-import { LOOT } from '../homeloot.js?v=49f6089';
+import { box, blob, post } from './batch.js?v=0da81a3';
+import { LOOT } from '../homeloot.js?v=0da81a3';
 
 const cyl = (r0, r1, h, n = 12) => new THREE.CylinderGeometry(r0, r1, h, n), rod = (a, c, r, n = 6) => { const v = new THREE.Vector3(c[0] - a[0], c[1] - a[1], c[2] - a[2]), len = v.length(); return cyl(r, r, len, n).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize())).translate((a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2); };
 const lay = (g, x, y, z, rx = 0, rz = 0) => g.rotateX(rx).rotateZ(rz).translate(x, y, z);

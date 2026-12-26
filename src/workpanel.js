@@ -28,7 +28,7 @@ const STYLE = `
 /* (Language Switch) Chinese: the title not spaced out */
 .work-head .title:lang(zh) { letter-spacing: 0; }
 `;
-import { WORK } from './thingwords.js?v=49f6089';
+import { WORK } from './thingwords.js?v=0da81a3';
 
 const MOST = 3;
 const STOP = ['pointerdown', 'pointermove', 'pointerup', 'pointercancel'];

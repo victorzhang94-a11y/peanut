@@ -1,4 +1,4 @@
-import { TUNE } from '../tune.js?v=49f6089';
+import { TUNE } from '../tune.js?v=0da81a3';
 
 const A = TUNE.asPeanut;
 
@@ -77,7 +77,7 @@ export const HINTS = { breakfast: '去吃早饭', walk: 'Peanut想出去遛弯�
 export const MISCHIEF_HINTS = { sock: '晾衣绳上那只袜子。它在看我。', bins: '倒垃圾日。寻宝日。', pot: '后院那盆花。里面肯定埋着什么。大概吧。',
   shoe: '{his}鞋。没人看着。', stash: '沙发后面。从来没人看沙发后面。', box: '门口台阶上有个大箱子。肯定是给我的。',
   free: '又是这根牵绳。咬住它，拔河赢了，我就自由了。', stayfree: '{he}追过来了。钻进灌木丛，等{he}放弃。',
-  goalWake: '该散步了。{he}还在睡。', goalLead: '牵绳挂在钩子上。叼去给{Name}。', goalGive: '把牵绳交给{Name}。',
+  goalWake: '该散步了。{he}还在睡。', goalLead: '牵绳挂在露台上。叼去给{Name}。', goalGive: '把牵绳交给{Name}。',
   goalAgain: '无聊了？把牵绳叼给{Name}。' };
 export const CHAIN_HINTS = {
   chainBin: '{he}在忙着收拾垃圾桶。{his}吃的没人看着。', chainWindow: '{he}趴在窗边看个没完。沙发归我了。',

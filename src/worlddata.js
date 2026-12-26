@@ -1,6 +1,6 @@
 import raw from '../data/world.json' with { type: 'json' };
-import { overlay } from './lang.js?v=49f6089';
-import * as ZH from './zh/worlddata.js?v=49f6089';
+import { overlay } from './lang.js?v=0da81a3';
+import * as ZH from './zh/worlddata.js?v=0da81a3';
 
 export const DROPPED = new Set(['bar_stool']);
 
@@ -17,7 +17,10 @@ export const cleanKit = { mop: { x: 9.55, z: 9.52, stand: [9.4, 9.85] }, pan: { 
 
 export const frontHose = { x: 9.3, z: -1.4, r: 0.26, turns: 3, tube: 0.024, reel: [9.66, -0.8] };
 
-export const LEAD_SHOWN = [8.9, 6.24];
+const deckBed = raw.things.find(t => t.id === 'dog_bed');
+export const LEAD_SHOWN = [deckBed.x, deckBed.z];
+export const LEAD_HOOK = [deckBed.x, Math.round(deckBed.z * 100) / 100];
+export const LEAD_IN = [8.9, 6.24];
 
 const island = raw.things.find(t => t.id === 'island');
 const cm = v => Math.round(v * 100) / 100, basinZ = cm(island.z + island.d / 2 - 0.5625), front = island.z - island.d / 2;
@@ -48,8 +51,8 @@ export const MAPNAMES_EN = {
   dining: 'Dining', living: 'Living', garage: 'Garage', alfresco: 'Deck', pool_area: 'Pool', front_yard: 'Front yard',
   rear_yard: 'Back yard', park: 'Park', farstreet: 'The back street',
 };
-export const MAPNAME_AT = { alfresco: [12.1, 6.75], kitchen: [8.2, 4.85], dining: [8.0, 8.4], living: [3.2, 9.6] };
+export const MAPNAME_AT = { alfresco: [11.85, 6.85], kitchen: [8.2, 4.85], dining: [8.0, 8.4], living: [3.2, 9.6] };
 export const MAPNAMES = overlay(MAPNAMES_EN, ZH.MAPNAMES);
 
 export default { ...raw, things: raw.things.filter(t => !DROPPED.has(t.kind)).map(t => (MOVED[t.id] ? { ...t, ...MOVED[t.id] } : t)), biscuitTub, washBasket,
-  cleanKit, frontHose, kitchenSink, smokeAlarm, leadShown: LEAD_SHOWN, openings: OPENINGS, exits: EXITS, openPlan: OPEN_PLAN };
+  cleanKit, frontHose, kitchenSink, smokeAlarm, leadShown: LEAD_SHOWN, leadIn: LEAD_IN, leadOut: LEAD_HOOK, openings: OPENINGS, exits: EXITS, openPlan: OPEN_PLAN };

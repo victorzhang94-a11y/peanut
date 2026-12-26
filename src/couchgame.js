@@ -1,11 +1,11 @@
-import { TUNE } from './tune.js?v=49f6089';
-import { clockHours, clockRunning, MOMENTS } from './day.js?v=49f6089';
-import { couchSeat, couchFront, sitDown, LAP } from './owner.js?v=49f6089';
-import { go, next } from './peanut/core.js?v=49f6089';
-import { ownerOn, comeable, note, openNear, STOPS } from './ownerday.js?v=49f6089';
-import { locked } from './checkpoint.js?v=49f6089';
-import { powerOut } from './powercut.js?v=49f6089';
-import { handsFull } from './feeding.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
+import { clockHours, clockRunning, MOMENTS } from './day.js?v=0da81a3';
+import { couchSeat, couchFront, sitDown, LAP } from './owner.js?v=0da81a3';
+import { go, next } from './peanut/core.js?v=0da81a3';
+import { ownerOn, comeable, note, openNear, STOPS } from './ownerday.js?v=0da81a3';
+import { locked } from './checkpoint.js?v=0da81a3';
+import { powerOut } from './powercut.js?v=0da81a3';
+import { handsFull } from './feeding.js?v=0da81a3';
 
 const EPS = 1e-9;
 const T = () => TUNE.ownerDay.couchGame;

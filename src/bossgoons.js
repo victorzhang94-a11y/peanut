@@ -1,4 +1,4 @@
-import { TUNE } from './tune.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
 
 const T = () => TUNE.boss.goons, YARD = TUNE.farStreet.yard, MID = [(YARD[0] + YARD[2]) / 2, (YARD[1] + YARD[3]) / 2];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);

@@ -1,4 +1,4 @@
-import { slide } from './geom.js?v=49f6089';
+import { slide } from './geom.js?v=0da81a3';
 
 const SWEEPS = 4;
 const EPS = 1e-9;

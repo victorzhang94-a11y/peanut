@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { COUCH_SEAT } from './furniture.js?v=49f6089';
+import { COUCH_SEAT } from './furniture.js?v=0da81a3';
 
 const DENT = [0.3, 0.22];
 const HAIRS = [[-0.12, 0.04, 0.4], [0.05, -0.07, 1.9], [0.14, 0.05, 0.9], [-0.03, 0.09, 2.6], [0.09, -0.01, 1.2]];

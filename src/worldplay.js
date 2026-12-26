@@ -1,6 +1,6 @@
-import { createFirsts, stepFirsts, firstGo } from './firsts.js?v=49f6089';
-import { createFind, stepFind, leaveFind, findHook } from './parkfind.js?v=49f6089';
-import { createFriends, stepFriends, leaveFriends, friendsHook } from './friends.js?v=49f6089';
+import { createFirsts, stepFirsts, firstGo } from './firsts.js?v=0da81a3';
+import { createFind, stepFind, leaveFind, findHook } from './parkfind.js?v=0da81a3';
+import { createFriends, stepFriends, leaveFriends, friendsHook } from './friends.js?v=0da81a3';
 
 export function createWorldPlay(game) {
   if (!game.rewardWorldOn) return null;

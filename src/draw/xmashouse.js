@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, blob, post } from './batch.js?v=49f6089';
+import { box, blob, post } from './batch.js?v=0da81a3';
 
 const COLS = ['#ff4d4d', '#ffd23f', '#3fd97a', '#4fa8ff', '#ff8a2a'], RED = '#d8322a', WHITE = '#f7f4ec', DARK = '#2a2c2f';
 const cyl = (r0, r1, h, n = 10) => new THREE.CylinderGeometry(r0, r1, h, n);

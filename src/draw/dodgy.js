@@ -1,14 +1,14 @@
 import * as THREE from 'three';
-import { Batch, box } from './batch.js?v=49f6089';
-import { DODGY_LOOKS, CRATE } from './dodgylooks.js?v=49f6089';
-import { makeLane, syncLane } from './dodgylane.js?v=49f6089';
-import { PLACES, dodge } from '../dodgyhouse.js?v=49f6089';
-import { clothes, puffing, SOCKS } from '../dodgydrama.js?v=49f6089';
-import { dealAt, FIX_AT, hatOn, snagsOn, spannerOn } from '../dodgydeal.js?v=49f6089';
-import { bossOn, yardClosed, yardFree } from '../boss.js?v=49f6089';
-import { BOSS } from '../bosswords.js?v=49f6089';
-import { FAR } from '../farstreet.js?v=49f6089';
-import { TUNE } from '../tune.js?v=49f6089';
+import { Batch, box } from './batch.js?v=0da81a3';
+import { DODGY_LOOKS, CRATE } from './dodgylooks.js?v=0da81a3';
+import { makeLane, syncLane } from './dodgylane.js?v=0da81a3';
+import { PLACES, dodge } from '../dodgyhouse.js?v=0da81a3';
+import { clothes, puffing, SOCKS } from '../dodgydrama.js?v=0da81a3';
+import { dealAt, FIX_AT, hatOn, snagsOn, spannerOn } from '../dodgydeal.js?v=0da81a3';
+import { bossOn, yardClosed, yardFree } from '../boss.js?v=0da81a3';
+import { BOSS } from '../bosswords.js?v=0da81a3';
+import { FAR } from '../farstreet.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=0da81a3';
 
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(1, 1, 1), V = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), E = new THREE.Euler();
 const show = (m, on) => { if (m && m.visible !== on) m.visible = on; return on; };

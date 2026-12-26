@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, blob, post } from './batch.js?v=49f6089';
+import { box, blob, post } from './batch.js?v=0da81a3';
 
 export const PAINT = {
   small: { walls: '#7cc3b8', roof: '#cf9468', door: '#e8573f' },

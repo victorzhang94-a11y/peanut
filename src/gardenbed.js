@@ -1,10 +1,10 @@
-import { inRect } from './geom.js?v=49f6089';
-import { clockHours } from './day.js?v=49f6089';
-import { errand, onErrand, atErrand, jobSpots, YARD } from './jobs.js?v=49f6089';
-import { sendable, openNear } from './ownerday.js?v=49f6089';
-import { go, next } from './peanut/core.js?v=49f6089';
-import { cue } from './react.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
+import { inRect } from './geom.js?v=0da81a3';
+import { clockHours } from './day.js?v=0da81a3';
+import { errand, onErrand, atErrand, jobSpots, YARD } from './jobs.js?v=0da81a3';
+import { sendable, openNear } from './ownerday.js?v=0da81a3';
+import { go, next } from './peanut/core.js?v=0da81a3';
+import { cue } from './react.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
 
 const EPS = 1e-6;
 const NOSE = 0.45;

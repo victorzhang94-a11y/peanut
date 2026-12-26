@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { rng } from './surfaces.js?v=49f6089';
+import { rng } from './surfaces.js?v=0da81a3';
 
 export const BOARD = 0.15;
 const GAP = 0.018;

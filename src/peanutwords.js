@@ -1,7 +1,7 @@
-import { TUNE } from './tune.js?v=49f6089';
-import { lang, overlay, ZH_PRONOUN } from './lang.js?v=49f6089';
-import * as G from './zh/grammar.js?v=49f6089';
-import * as ZH from './zh/peanutwords.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
+import { lang, overlay, ZH_PRONOUN } from './lang.js?v=0da81a3';
+import * as G from './zh/grammar.js?v=0da81a3';
+import * as ZH from './zh/peanutwords.js?v=0da81a3';
 
 const PRONOUN = { victor: { him: 'him', he: 'he', his: 'his' }, emily: { him: 'her', he: 'she', his: 'her' } };
 export function fillWho(line, who) {
@@ -134,7 +134,7 @@ export const MISCHIEF_HINTS_EN = { sock: "That sock on the line. It's looking at
   pot: "The pot out the back. Something's buried in there. Probably.", shoe: '{His} shoe. Unguarded.',
   stash: 'Behind the couch. Nobody ever looks behind the couch.', box: 'A big box on the front step. Must be for me.',
   free: "This lead again. Bite it, win the tug, and I'm free.", stayfree: "{He}'s coming. Into the bushes till {he} gives up.",
-  goalWake: "Walk time. {He}'s still asleep.", goalLead: "The lead's on its hook. Take it to {Name}.",
+  goalWake: "Walk time. {He}'s still asleep.", goalLead: "The lead's out on the deck. Take it to {Name}.",
   goalGive: 'Bring {Name} the lead.',
   goalAgain: 'Bored? Bring {Name} the lead.' };
 export const MISCHIEF_HINTS = overlay(MISCHIEF_HINTS_EN, ZH.MISCHIEF_HINTS);

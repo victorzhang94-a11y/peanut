@@ -4,7 +4,7 @@ export const CONTEXT = {
   openCrate: '开狗笼', closeCrate: '关狗笼', leadOn: '拴上牵绳', leadOff: '解开牵绳',
   letHerOut: '放她出去', letHerIn: '放她进来',
   feed: '喂她', okay: '吃吧',
-  callHer: '叫她', tossHer: '抛给她',
+  callHer: '叫她',
   foodUp: '拿起她的碗', foodFill: '装狗粮', foodDown: '放下',
   sayHi: '打招呼', hug: '抱一下',
   nap: '打个盹', napUp: '醒来',

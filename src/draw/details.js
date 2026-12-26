@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { box, blob, post } from './batch.js?v=49f6089';
+import { box, blob, post } from './batch.js?v=0da81a3';
 
 export const GLASS = '#2b3540', FRAME = '#f2efe8', GUTTER = '#d6d3cb';
 const BLIND = '#e9e4d6', CURTAIN = '#d9cfc0';

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { spring } from '../ease.js?v=49f6089';
-import { stickToWorld, swingYaw, steadyFor, LOOK_Y, camAim, camPull, lift, lookAt, camAt } from '../cammath.js?v=49f6089';
-import { TUNE } from '../tune.js?v=49f6089';
+import { spring } from '../ease.js?v=0da81a3';
+import { stickToWorld, swingYaw, steadyFor, LOOK_Y, camAim, camPull, lift, lookAt, camAt } from '../cammath.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=0da81a3';
 
 const _eye = new THREE.Vector3(), _at = new THREE.Vector3();
 

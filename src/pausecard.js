@@ -1,6 +1,6 @@
-import { overlay } from './lang.js?v=49f6089';
-import { PAUSE } from './zh/cards.js?v=49f6089';
-import { cardIn, cardOut } from './cardease.js?v=49f6089';
+import { overlay } from './lang.js?v=0da81a3';
+import { PAUSE } from './zh/cards.js?v=0da81a3';
+import { cardIn, cardOut } from './cardease.js?v=0da81a3';
 
 export const COPY_EN = { title: 'Paused', carryOn: 'Carry on', howTo: 'How to play', menu: 'Main menu', leaveQ: "Leave this day? It won't be saved.",
   leave: 'Leave', stay: 'Stay' };

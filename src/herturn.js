@@ -1,4 +1,4 @@
-import { KEY as FINDS } from './finds.js?v=49f6089';
+import { KEY as FINDS } from './finds.js?v=0da81a3';
 
 export const KEY = 'peanutsDay.herTurn';
 const WHO = 'peanutsDay.who', AS_KEY = 'peanutsDay.as';

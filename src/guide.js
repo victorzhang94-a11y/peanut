@@ -1,5 +1,5 @@
-import { inRect } from './geom.js?v=49f6089';
-import { sceneryLayout } from './scenery.js?v=49f6089';
+import { inRect } from './geom.js?v=0da81a3';
+import { sceneryLayout } from './scenery.js?v=0da81a3';
 
 export const LINES = {
   catchHer: 'catch Peanut', grab: 'grab the lead', leadOn: 'put the lead on Peanut', door: 'open the front door',
@@ -40,7 +40,7 @@ export function guide(game, out = { key: '', text: '', at: null }, leg = null) {
 
 function lead(game, out, k) {
   if (game.dog.onLead) return null;
-  if (game.leadAt === 'hook') return say(out, 'grab', k.hook[0], k.hook[1]);
+  if (game.leadAt === 'hook') return say(out, 'grab', game.hook[0], game.hook[1]);
   return say(out, 'leadOn', game.dog.x, game.dog.z);
 }
 
@@ -69,7 +69,7 @@ function spots(game) {
   if (!k) {
     const w = game.world, lay = sceneryLayout(w), park = w.street.park;
     const door = game.doors.find(q => q.manual && q.kind === 'door'), gate = game.doors.find(q => q.kind === 'gate');
-    k = { door, gate, yard: w.rooms.front_yard, park, hook: w.leadHook, across: [gate.cx, park[3] - 1.5],
+    k = { door, gate, yard: w.rooms.front_yard, park, across: [gate.cx, park[3] - 1.5],
       mulch: lay.beds.filter(b => b.kind === 'mulch' && inRect(b.x, b.z, park)), lush: lay.lush };
     SPOTS.set(game, k);
   }

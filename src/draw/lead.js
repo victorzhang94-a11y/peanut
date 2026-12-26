@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { ease, smoothstep } from '../ease.js?v=49f6089';
-import { drawnBy } from './parts.js?v=49f6089';
-import { aiSide } from '../tugmatch.js?v=49f6089';
-import { TUNE } from '../tune.js?v=49f6089';
+import { ease, smoothstep } from '../ease.js?v=0da81a3';
+import { drawnBy } from './parts.js?v=0da81a3';
+import { aiSide } from '../tugmatch.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=0da81a3';
 
 const SEG = 20, RAD = 6, R = 0.02;
 const SAG = 8, TINT = 10;

@@ -1,25 +1,25 @@
-import { TUNE } from './tune.js?v=49f6089';
-import { overlay } from './lang.js?v=49f6089';
-import * as ZH from './zh/hints.js?v=49f6089';
-import { needOver, outWithHer } from './ownerneeds.js?v=49f6089';
-import { clockHours } from './day.js?v=49f6089';
-import { handsFull, foodNext, foodDue } from './feeding.js?v=49f6089';
-import { bowlNext, stepNext, KINDS as JOB_KINDS } from './jobs.js?v=49f6089';
-import { lunchAt } from './cook.js?v=49f6089';
-import { nextBox } from './nextparcel.js?v=49f6089';
-import { wantSpot as ownerSpot } from './peanut/wants.js?v=49f6089';
-import { wantSpot as herSpot } from './peanutwants.js?v=49f6089';
-import { createSpeech, stepSpeech, speechLine, hearer, nag, textable } from './speech.js?v=49f6089';
-import { createHerMischief, stepHerMischief, stepHerAhead, stepHerChain, stepHerOut, stepHerUrge, stepOwnerLines, lessonShown, MISCHIEF_ICONS } from './herhints.js?v=49f6089';
-import { createLoop, stepLoopPick, loopBubble, loopHeld, reachedAt, onLeadReach } from './herloop.js?v=49f6089';
-import { couchFront } from './owner.js?v=49f6089';
-import { createRoasts, stepRoasts } from './roasts.js?v=49f6089';
-import { said, noisy } from './quiet.js?v=49f6089';
-import { NAG, NAG_MORE } from './ownerwords.js?v=49f6089';
-import { dateRand } from './parkwalk.js?v=49f6089';
-import { backWant, backDoor } from './peanut/backdoor.js?v=49f6089';
-import { inRect } from './geom.js?v=49f6089';
-import { sayable, words } from './withher.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
+import { overlay } from './lang.js?v=0da81a3';
+import * as ZH from './zh/hints.js?v=0da81a3';
+import { needOver, outWithHer } from './ownerneeds.js?v=0da81a3';
+import { clockHours } from './day.js?v=0da81a3';
+import { handsFull, foodNext, foodDue } from './feeding.js?v=0da81a3';
+import { bowlNext, stepNext, KINDS as JOB_KINDS } from './jobs.js?v=0da81a3';
+import { lunchAt } from './cook.js?v=0da81a3';
+import { nextBox } from './nextparcel.js?v=0da81a3';
+import { wantSpot as ownerSpot } from './peanut/wants.js?v=0da81a3';
+import { wantSpot as herSpot } from './peanutwants.js?v=0da81a3';
+import { createSpeech, stepSpeech, speechLine, hearer, nag, textable } from './speech.js?v=0da81a3';
+import { createHerMischief, stepHerMischief, stepHerAhead, stepHerChain, stepHerOut, stepHerUrge, stepOwnerLines, lessonShown, MISCHIEF_ICONS } from './herhints.js?v=0da81a3';
+import { createLoop, stepLoopPick, loopBubble, loopHeld, reachedAt, onLeadReach } from './herloop.js?v=0da81a3';
+import { couchFront } from './owner.js?v=0da81a3';
+import { createRoasts, stepRoasts } from './roasts.js?v=0da81a3';
+import { said, noisy } from './quiet.js?v=0da81a3';
+import { NAG, NAG_MORE } from './ownerwords.js?v=0da81a3';
+import { dateRand } from './parkwalk.js?v=0da81a3';
+import { backWant, backDoor } from './peanut/backdoor.js?v=0da81a3';
+import { inRect } from './geom.js?v=0da81a3';
+import { sayable, words } from './withher.js?v=0da81a3';
 
 export const HINTS_EN = {
   getUp: "Time to get up. Peanut's been awake since 5 am.",
@@ -142,7 +142,7 @@ export function stepHints(h, game, dt, held = false, cv = null) {
     const near = h.her && game.parkChaosOn ? reachedAt(game, me.x, me.z, v.at[0], v.at[1])
       : Math.hypot(me.x - v.at[0], me.z - v.at[1]) <= TUNE.wants.mark.reach + 1e-6;
     v.arrow = !near && !v.noArrow && !v.held && ((t0 !== undefined && h.t - t0 < T.arrowFor - EPS) || h.still >= T.stillFor - EPS);
-    const hk = game.world.leadHook;
+    const hk = game.hook;
     if (!near && hk && game.leadAt === 'hook' && Math.hypot(v.at[0] - hk[0], v.at[1] - hk[1]) < T.same) v.hookIcon = MARKS.walk;
   }
   delete v.noArrow;
@@ -334,8 +334,8 @@ function owner(h, game, v, dt) {
   let best = null, bx = 0, bz = 0, bd = Infinity;
   for (const k of FREE) {
     if (!open.has(k)) continue;
-    const x = k === 'breakfast' ? game.meal.x : game.leadAt === 'hook' ? W.leadHook[0] : d.x;
-    const z = k === 'breakfast' ? game.meal.z : game.leadAt === 'hook' ? W.leadHook[1] : d.z;
+    const x = k === 'breakfast' ? game.meal.x : game.leadAt === 'hook' ? game.hook[0] : d.x;
+    const z = k === 'breakfast' ? game.meal.z : game.leadAt === 'hook' ? game.hook[1] : d.z;
     mark(h, v, MARKS[k], x, z);
     const dd = Math.hypot(o.x - x, o.z - z);
     if (dd < bd) { bd = dd; best = k; bx = x; bz = z; }
@@ -392,7 +392,7 @@ function nudgeTarget(game, v) {
     if (d < bd) { bd = d; best = j; }
   }
   if (best) return { kind: 'job', icon: (JOB_KINDS[best.kind] && JOB_KINDS[best.kind].icon) || MARKS.hands, at: [best.spot.at[0], best.spot.at[1]], key: null, glow: ['job:' + best.id] };
-  const hk = game.world.leadHook;
+  const hk = game.hook;
   if (game.leadAt === 'hook' && hk) return { kind: 'walk', icon: MARKS.walk, at: [hk[0], hk[1]], key: null, glow: ['leadOn'] };
   if (game.dog.onLead) { const g = gateAt(game, [0, 0]); return { kind: 'walk', icon: MARKS.walk, at: g, key: null, glow: ['openGate'] }; }
   return null;

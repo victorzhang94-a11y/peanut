@@ -1,11 +1,11 @@
 import * as THREE from 'three';
-import { box, rectBox, flat, blob, post, strip } from './batch.js?v=49f6089';
-import { windowOn, doorOn, GLASS } from './details.js?v=49f6089';
-import { vary, front, pick, gable, pane } from './housebits.js?v=49f6089';
-import { paintedOn } from './painted.js?v=49f6089';
-import { laneStill } from './dodgylane.js?v=49f6089';
-import { VERANDAH } from '../farstreet.js?v=49f6089';
-import { DODGY } from '../dodgywords.js?v=49f6089';
+import { box, rectBox, flat, blob, post, strip } from './batch.js?v=0da81a3';
+import { windowOn, doorOn, GLASS } from './details.js?v=0da81a3';
+import { vary, front, pick, gable, pane } from './housebits.js?v=0da81a3';
+import { paintedOn } from './painted.js?v=0da81a3';
+import { laneStill } from './dodgylane.js?v=0da81a3';
+import { VERANDAH } from '../farstreet.js?v=0da81a3';
+import { DODGY } from '../dodgywords.js?v=0da81a3';
 
 const STEEL = '#8e9698', DARK = '#2b2d30', FOIL = ['#c9d0d4', '#dfe5e8', '#aeb7bc', '#eef2f3'], RUBBER = '#26282b', WEED = ['#7f9a4e', '#93a352', '#6d8c4a', '#b0a45c'], BOARD = '#d9c69a', PAINT = '#b3261e', BRASS = '#d6a93a', LEAD = '#ff7a1a';
 export const TINT = { x: -2.65, y: 1.42, w: 1.9, h: 1.15 };

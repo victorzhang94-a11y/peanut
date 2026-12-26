@@ -1,13 +1,13 @@
-import { CONTEXT } from './context.js?v=49f6089';
-import { PLACES } from './statusline.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
-import { overlay, overlayLabels, labelLen } from './lang.js?v=49f6089';
-import * as ZH from './zh/hud.js?v=49f6089';
-import { ease } from './ease.js?v=49f6089';
-import { MAP } from './draw/minimap.js?v=49f6089';
-import { createWorkPanel, renderWork } from './workpanel.js?v=49f6089';
+import { CONTEXT } from './context.js?v=0da81a3';
+import { PLACES } from './statusline.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
+import { overlay, overlayLabels, labelLen } from './lang.js?v=0da81a3';
+import * as ZH from './zh/hud.js?v=0da81a3';
+import { ease } from './ease.js?v=0da81a3';
+import { MAP } from './draw/minimap.js?v=0da81a3';
+import { createWorkPanel, renderWork } from './workpanel.js?v=0da81a3';
 
-export { PLACES } from './statusline.js?v=49f6089';
+export { PLACES } from './statusline.js?v=0da81a3';
 export const HUD_EN = {
   soundOn: 'Sound on', soundOff: 'Sound off', pause: 'Pause', skip: 'Skip ahead', jump: 'Jump to', hint: 'Jump to any part of the day',
   pat: 'Pat her', treat: 'Throw treat', pull: 'PULL', block: 'BLOCK', sit: 'Sit', call: 'Sit!',

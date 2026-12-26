@@ -1,10 +1,10 @@
-import { los, inRect } from '../geom.js?v=49f6089';
-import { easeAngle } from '../ease.js?v=49f6089';
-import { ACCEL, STOP, ARRIVE, go, next, seek, move, tune, wrap, isClose, bringClose } from './core.js?v=49f6089';
-import { bondK } from '../bond.js?v=49f6089';
-import { jumpedOn } from '../people.js?v=49f6089';
-import { greetable } from '../parkdogs.js?v=49f6089';
-import { myPull, gripK } from '../lead.js?v=49f6089';
+import { los, inRect } from '../geom.js?v=0da81a3';
+import { easeAngle } from '../ease.js?v=0da81a3';
+import { ACCEL, STOP, ARRIVE, go, next, seek, move, tune, wrap, isClose, bringClose } from './core.js?v=0da81a3';
+import { bondK } from '../bond.js?v=0da81a3';
+import { jumpedOn } from '../people.js?v=0da81a3';
+import { greetable } from '../parkdogs.js?v=0da81a3';
+import { myPull, gripK } from '../lead.js?v=0da81a3';
 
 const REACT = new Set(['roam', 'follow', 'loose', 'ask', 'content']);
 const PATTED = new Set(['sit', ...REACT]);

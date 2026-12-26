@@ -1,12 +1,12 @@
-import { TUNE } from './tune.js?v=49f6089';
-import { dateRand } from './parkwalk.js?v=49f6089';
-import { atDesk, deskFor } from './work.js?v=49f6089';
-import { gaming } from './couchgame.js?v=49f6089';
-import { comeable, openNear, note } from './ownerday.js?v=49f6089';
-import { indoorsAt } from './peanut/needs.js?v=49f6089';
-import { go, next } from './peanut/core.js?v=49f6089';
-import { tapThing, thingsOf } from './things.js?v=49f6089';
-import { openCell } from './route.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
+import { dateRand } from './parkwalk.js?v=0da81a3';
+import { atDesk, deskFor } from './work.js?v=0da81a3';
+import { gaming } from './couchgame.js?v=0da81a3';
+import { comeable, openNear, note } from './ownerday.js?v=0da81a3';
+import { indoorsAt } from './peanut/needs.js?v=0da81a3';
+import { go, next } from './peanut/core.js?v=0da81a3';
+import { tapThing, thingsOf } from './things.js?v=0da81a3';
+import { openCell } from './route.js?v=0da81a3';
 
 const EPS = 1e-9;
 const T = () => TUNE.ownerDay.around;

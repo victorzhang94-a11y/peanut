@@ -1,8 +1,8 @@
-import { inRect } from '../geom.js?v=49f6089';
-import { sceneryLayout, distToPath, PATH_W } from '../scenery.js?v=49f6089';
-import { STOP, go, next, move, tune } from './core.js?v=49f6089';
-import { dateRand } from '../parkwalk.js?v=49f6089';
-import { areaRects } from '../areas.js?v=49f6089';
+import { inRect } from '../geom.js?v=0da81a3';
+import { sceneryLayout, distToPath, PATH_W } from '../scenery.js?v=0da81a3';
+import { STOP, go, next, move, tune } from './core.js?v=0da81a3';
+import { dateRand } from '../parkwalk.js?v=0da81a3';
+import { areaRects } from '../areas.js?v=0da81a3';
 
 const REACT = new Set(['roam', 'follow', 'loose']);
 const FRENZY = new Set(['growl', 'frenzy']);

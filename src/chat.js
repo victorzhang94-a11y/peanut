@@ -1,11 +1,11 @@
-import { slide, inRect } from './geom.js?v=49f6089';
-import { easeAngle } from './ease.js?v=49f6089';
-import { joinHug } from './peanut.js?v=49f6089';
-import { LINES } from './chatwords.js?v=49f6089';
-import { named } from './lang.js?v=49f6089';
-import { myRects } from './game.js?v=49f6089';
-import { sayInPerson } from './helper.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
+import { slide, inRect } from './geom.js?v=0da81a3';
+import { easeAngle } from './ease.js?v=0da81a3';
+import { joinHug } from './peanut.js?v=0da81a3';
+import { LINES } from './chatwords.js?v=0da81a3';
+import { named } from './lang.js?v=0da81a3';
+import { myRects } from './game.js?v=0da81a3';
+import { sayInPerson } from './helper.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
 
 const AWAY = ['bath', 'ens', 'powder', 'front_yard', 'driveway', 'verge'];
 const TURN = 10, STILL = 0.05;

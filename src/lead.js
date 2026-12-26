@@ -1,6 +1,6 @@
-import { TUNE } from './tune.js?v=49f6089';
-import { slide } from './geom.js?v=49f6089';
-import { bagsHeld } from './poo.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
+import { slide } from './geom.js?v=0da81a3';
+import { bagsHeld } from './poo.js?v=0da81a3';
 
 const SLACK = 0.02;
 

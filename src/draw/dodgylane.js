@@ -1,10 +1,10 @@
 import * as THREE from 'three';
-import { Batch, box, rectBox, flat, blob, post } from './batch.js?v=49f6089';
-import { TINT } from './numberthree.js?v=49f6089';
-import { PLACES } from '../dodgyhouse.js?v=49f6089';
-import { FAR } from '../farstreet.js?v=49f6089';
-import { TUNE } from '../tune.js?v=49f6089';
-import * as BOSSES from '../boss.js?v=49f6089';
+import { Batch, box, rectBox, flat, blob, post } from './batch.js?v=0da81a3';
+import { TINT } from './numberthree.js?v=0da81a3';
+import { PLACES } from '../dodgyhouse.js?v=0da81a3';
+import { FAR } from '../farstreet.js?v=0da81a3';
+import { TUNE } from '../tune.js?v=0da81a3';
+import * as BOSSES from '../boss.js?v=0da81a3';
 
 const L0 = FAR.lane, DARK = '#26282b', cyl = (r0, r1, h, n = 10) => new THREE.CylinderGeometry(r0, r1, h, n), BULBS = ['#ff4d5e', '#ffd23f', '#3fd98a', '#4fa8ff', '#ff8a2a', '#ff6fb5', '#f4f1e2'];
 const vary = (x, k = 0) => { const v = Math.sin(x * 12.9898 + k * 78.233) * 43758.5453; return v - Math.floor(v); };

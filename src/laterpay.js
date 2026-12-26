@@ -1,14 +1,14 @@
-import { TUNE } from './tune.js?v=49f6089';
-import { inRect } from './geom.js?v=49f6089';
-import { note, youThink, comeable, openNear } from './ownerday.js?v=49f6089';
-import { cooking } from './cook.js?v=49f6089';
-import { errand, onErrand, atErrand } from './jobs.js?v=49f6089';
-import { showTo } from './tricks.js?v=49f6089';
-import { cue } from './react.js?v=49f6089';
-import { clockHours } from './day.js?v=49f6089';
-import { atDesk } from './work.js?v=49f6089';
-import { go, next } from './peanut/core.js?v=49f6089';
-import { LATER } from './ownerwords.js?v=49f6089';
+import { TUNE } from './tune.js?v=0da81a3';
+import { inRect } from './geom.js?v=0da81a3';
+import { note, youThink, comeable, openNear } from './ownerday.js?v=0da81a3';
+import { cooking } from './cook.js?v=0da81a3';
+import { errand, onErrand, atErrand } from './jobs.js?v=0da81a3';
+import { showTo } from './tricks.js?v=0da81a3';
+import { cue } from './react.js?v=0da81a3';
+import { clockHours } from './day.js?v=0da81a3';
+import { atDesk } from './work.js?v=0da81a3';
+import { go, next } from './peanut/core.js?v=0da81a3';
+import { LATER } from './ownerwords.js?v=0da81a3';
 
 const EPS = 1e-9;
 export const KINDS = ['walk', 'fed', 'ball', 'trick'];

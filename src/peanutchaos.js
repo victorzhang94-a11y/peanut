@@ -1,32 +1,32 @@
-import { inRect, slide } from './geom.js?v=49f6089';
-import { go } from './peanut/core.js?v=49f6089';
-import { following } from './peanut/player.js?v=49f6089';
-import { onLawn } from './peanut/needs.js?v=49f6089';
-import { sceneryLayout } from './scenery.js?v=49f6089';
-import { neighbourLayout } from './neighbours.js?v=49f6089';
-import { tableEdge, tableGap, familySays, tapBowl, clothPulled } from './parkplaces.js?v=49f6089';
-import { placeOf, binsOut } from './daily.js?v=49f6089';
-import { stashDrop } from './peanutschemes.js?v=49f6089';
-import { walkContext } from './peanutwalk.js?v=49f6089';
-import { soilStep } from './nextdoor.js?v=49f6089';
-import { keepIn, cue, fxSlot } from './react.js?v=49f6089';
-import { grabMail } from './postmail.js?v=49f6089';
-import { knockFlat, onLadder, layDrop, muddy, benchCouple, coupleAbout, wetted, standUp, frisbeeMate, frisbeeAbout, MATE, courtKids, kickabout, kickHours } from './people.js?v=49f6089';
-import { dateRand } from './parkwalk.js?v=49f6089';
-import { clockHours } from './day.js?v=49f6089';
-import { giveBack, parkWreck } from './parkuproar.js?v=49f6089';
-import { grubbyOn } from './grubby.js?v=49f6089';
-import { NAMES } from './helper.js?v=49f6089';
-import { SAY } from './peanutwords.js?v=49f6089';
-import { walkOpen, leadShows } from './herwalks.js?v=49f6089';
-import { areaRects, areaAt } from './areas.js?v=49f6089';
-import { dodgyItems, farBack } from './dodgydeal.js?v=49f6089';
-import { lapAt } from './farstreet.js?v=49f6089';
-import { TUNE } from './tune.js?v=49f6089';
-import { tossing, untoss, pointOf, discY } from './ballplay.js?v=49f6089';
+import { inRect, slide, los } from './geom.js?v=0da81a3';
+import { go } from './peanut/core.js?v=0da81a3';
+import { following } from './peanut/player.js?v=0da81a3';
+import { onLawn } from './peanut/needs.js?v=0da81a3';
+import { sceneryLayout } from './scenery.js?v=0da81a3';
+import { neighbourLayout } from './neighbours.js?v=0da81a3';
+import { tableEdge, tableGap, familySays, tapBowl, clothPulled } from './parkplaces.js?v=0da81a3';
+import { placeOf, binsOut } from './daily.js?v=0da81a3';
+import { stashDrop } from './peanutschemes.js?v=0da81a3';
+import { walkContext } from './peanutwalk.js?v=0da81a3';
+import { soilStep } from './nextdoor.js?v=0da81a3';
+import { keepIn, cue, fxSlot } from './react.js?v=0da81a3';
+import { grabMail } from './postmail.js?v=0da81a3';
+import { knockFlat, onLadder, layDrop, muddy, benchCouple, coupleAbout, wetted, standUp, frisbeeMate, frisbeeAbout, MATE, courtKids, kickabout, kickHours } from './people.js?v=0da81a3';
+import { dateRand } from './parkwalk.js?v=0da81a3';
+import { clockHours } from './day.js?v=0da81a3';
+import { giveBack, parkWreck } from './parkuproar.js?v=0da81a3';
+import { grubbyOn } from './grubby.js?v=0da81a3';
+import { NAMES } from './helper.js?v=0da81a3';
+import { SAY } from './peanutwords.js?v=0da81a3';
+import { walkOpen, leadShows } from './herwalks.js?v=0da81a3';
+import { areaRects, areaAt } from './areas.js?v=0da81a3';
+import { dodgyItems, farBack } from './dodgydeal.js?v=0da81a3';
+import { lapAt } from './farstreet.js?v=0da81a3';
+import { TUNE } from './tune.js?v=0da81a3';
+import { tossing, untoss, pointOf, discY } from './ballplay.js?v=0da81a3';
 const smooth = x => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
-import { overlay } from './lang.js?v=49f6089';
-import * as ZH from './zh/peanutchaos.js?v=49f6089';
+import { overlay } from './lang.js?v=0da81a3';
+import * as ZH from './zh/peanutchaos.js?v=0da81a3';
 
 export const CRASH_EN = { you: 'Oof! Peanut!', kid: 'Hee hee! Peanut!', visitor: 'Ha! Hello to you too!' };
 export const CRASH = overlay(CRASH_EN, ZH.CRASH);
@@ -81,7 +81,7 @@ export function createChaos(game) {
     { state: 'hidden', reach: LYING_REACH, place: 'park', kind: 'thing', from: PICNIC, hers: false, n: 0, lx: 0, lz: 0,
       pts: Array.from({ length: Math.ceil(A.uproar.wreck.clothLen / A.uproar.wreck.clothEvery) + 1 }, () => ({ x: 0, z: 0 })) }) : null;
   if (cloth) items.push(cloth);
-  const lead = game.parkChaosOn && w.leadHook ? item('lead', 'lead', w.leadHook[0], w.leadHook[1], { reach: A.leadGrab, counted: true, fresh: false }) : null;
+  const lead = game.parkChaosOn && game.hook ? item('lead', 'lead', game.hook[0], game.hook[1], { reach: A.leadGrab, counted: true, fresh: false }) : null;
   if (lead) items.push(lead);
   const park = w.street.park, gate = game.doors.find(q => q.kind === 'gate'), mid = [(park[0] + park[2]) / 2, (park[1] + park[3]) / 2];
   const gums = lay.trees.filter(t => t.kind === 'gum' && inRect(t.x, t.z, park));
@@ -1015,7 +1015,7 @@ export function chaosContext(game, P) {
     if (q.what === 'tp' || q.what === 'food' || (q.state !== 'home' && q.state !== 'lying' && q.state !== 'table') ||
       (q === P.lastDrop && P.dropT > 0) || (q === C.cloth && q.state === 'table') || (q === C.lead && !leadOpen(game, P))) continue;
     const r = q.state === 'home' && q.rect ? rectGap(q.rect, x, z) - A.shoeReach : Math.hypot(q.x - x, q.z - z) - q.reach;
-    if (r <= nd) { nd = r; near = q; }
+    if (r <= nd && (!game.parkChaosOn || los(x, z, q.x, q.z, game.leadRects))) { nd = r; near = q; }
   }
   const bn = ballReach(game, P, x, z);
   if (bn !== null && bn <= nd) { nd = bn; near = C.ball; }

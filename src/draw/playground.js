@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { box, rectBox, post, blob, flat, triangles, hipRoof } from './batch.js?v=49f6089';
-import { PAL } from './palette.js?v=49f6089';
+import { box, rectBox, post, blob, flat, triangles, hipRoof } from './batch.js?v=0da81a3';
+import { PAL } from './palette.js?v=0da81a3';
 
 const SAIL_SEE = 0.85;
 const SLIDE_FOOT = 0.12;
